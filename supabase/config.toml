@@ -10,7 +10,15 @@ port = 54321
 [auth]
 enable_anonymous_sign_ins = true
 site_url = "http://localhost:3000"
+# Guest signup throttle per IP per hour. Enable captcha in the hosted project before launch (needs a provider secret).
+# [auth.captcha]
+# enabled = true
+# provider = "turnstile"
+# secret = "env(TURNSTILE_SECRET)"
 additional_redirect_urls = ["http://127.0.0.1:3000"]
 
 [realtime]
 enabled = true
+
+[auth.rate_limit]
+anonymous_users = 30

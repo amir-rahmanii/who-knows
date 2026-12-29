@@ -18,6 +18,9 @@ create table private.rights_ledger (
 
 alter table private.content_works add constraint content_works_kind_title_key unique (kind, title);
 
+-- A work can carry many questions; identity is (pack_key, version) instead.
+alter table private.question_versions drop constraint question_versions_work_id_version_key;
+
 alter table private.question_versions
   add column pack_key text,
   add column content_hash text,

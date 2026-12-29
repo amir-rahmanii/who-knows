@@ -1,41 +1,129 @@
 "use client";
 
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { Button } from "@/features/ui/Button";
 import { CopyCodeButton } from "@/features/room/CopyCodeButton";
-import { ScoreRow } from "@/features/ui/ScoreRow";
 import { StatePanel } from "@/features/ui/StatePanel";
 import { StatusBanner } from "@/features/ui/StatusBanner";
+import { lobbyView, maxPlayers, minPlayers, type LobbySnapshot, type RoomFailure } from "@/lib/room/commands";
+import { fetchSnapshot, heartbeat, leaveRoom, setReady } from "@/lib/room/gateway";
 
-const options = ["Fullmetal Alchemist: Brotherhood", "Mob Psycho 100", "Cowboy Bebop", "Samurai Champloo"];
+const heartbeatMs = 10_000;
 
 export function RoomShell({ roomId }: { roomId: string }) {
-  return (
-    <main className="mx-auto flex min-h-screen w-full max-w-6xl flex-col gap-8 px-4 py-8 sm:px-6 sm:py-12">
-      <header className="flex flex-wrap items-start justify-between gap-5">
-        <div className="space-y-2">
-          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-indigo-700">WhoKnows room</p>
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Room lobby</h1>
-          <div className="space-y-2"><p className="text-zinc-600">Room ID: <code className="rounded bg-zinc-100 px-1.5 py-0.5 text-sm">{roomId}</code></p><div><p className="mb-1 text-xs font-semibold uppercase tracking-[0.14em] text-zinc-500">Room code · prototype</p><CopyCodeButton code="004207" /></div></div>
+  const router = useRouter();
+  const [snapshot, setSnapshot] = useState<LobbySnapshot | null>(null);
+  const [error, setError] = useState<RoomFailure | null>(null);
+  const [busy, setBusy] = useState(false);
+  const mounted = useRef(true);
+
+  const refresh = useCallback(async () => {
+    const result = await fetchSnapshot(roomId);
+    if (!mounted.current) return;
+    if (result.ok) {
+      setSnapshot(result.snapshot);
+      setError(null);
+    } else setError(result);
+  }, [roomId]);
+
+  useEffect(() => {
+    mounted.current = true;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- initial load from server snapshot
+    void refresh();
+    const timer = window.setInterval(() => void heartbeat(roomId), heartbeatMs);
+    return () => {
+      mounted.current = false;
+      window.clearInterval(timer);
+    };
+  }, [refresh, roomId]);
+
+  async function toggleReady() {
+    if (!snapshot || busy) return;
+    const me = lobbyView(snapshot).self;
+    setBusy(true);
+    const failed = await setReady(roomId, !me?.ready, snapshot.revision);
+    setBusy(false);
+    if (failed) setError(failed);
+    await refresh();
+  }
+
+  async function leave() {
+    await leaveRoom(roomId);
+    router.push("/");
+  }
+
+  if (!snapshot) {
+    return (
+      <main className="mx-auto flex min-h-screen w-full max-w-3xl items-center px-4 py-12">
+        <div className="w-full">
+          {error ? (
+            <StatePanel title="Room unavailable" action={<div className="flex justify-center gap-3"><Button onClick={() => void refresh()} variant="secondary">Retry</Button><Button onClick={() => router.push("/")} variant="quiet">Back home</Button></div>}>
+              <p>{error.message}</p>
+            </StatePanel>
+          ) : (
+            <StatusBanner>Loading room…</StatusBanner>
+          )}
         </div>
-        <StatusBanner>Waiting for the room service</StatusBanner>
+      </main>
+    );
+  }
+
+  const view = lobbyView(snapshot);
+  const total = snapshot.players.length;
+
+  return (
+    <main className="mx-auto flex min-h-screen w-full max-w-3xl flex-col gap-6 px-4 py-8 sm:px-6 sm:py-12">
+      <header className="space-y-3">
+        <p className="text-sm font-semibold uppercase tracking-[0.18em] text-indigo-700">WhoKnows room</p>
+        <h1 className="text-3xl font-semibold tracking-tight">Waiting room</h1>
+        <div>
+          <p className="mb-1 text-xs font-semibold uppercase tracking-[0.14em] text-zinc-500">Room code</p>
+          <CopyCodeButton code={snapshot.code} />
+        </div>
+        {error ? <StatusBanner tone="warning" live="assertive">{error.message}</StatusBanner> : null}
       </header>
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(18rem,0.65fr)]">
-        <section aria-labelledby="round-preview" className="rounded-xl border border-black/10 bg-white p-4 shadow-sm sm:p-6">
-          <div className="flex items-center justify-between gap-3 border-b border-black/10 pb-4">
-            <div><p className="text-xs font-semibold uppercase tracking-[0.16em] text-zinc-500">Round 1 of 10</p><h2 className="mt-1 text-xl font-semibold" id="round-preview">Anime &amp; Series Quiz</h2></div>
-            <div aria-label="15 seconds remaining" className="rounded-lg bg-indigo-50 px-3 py-2 text-right"><span className="block font-mono text-lg font-bold tabular-nums text-indigo-950">15.0s</span><span className="text-xs text-indigo-700">remaining</span></div>
-          </div>
-          <div className="py-8 text-center sm:py-12"><p className="text-sm text-zinc-500">Question prompt</p><p className="mt-2 text-2xl font-semibold tracking-tight">Which series is this character from?</p></div>
-          <div aria-label="Answer choices" className="grid gap-3 sm:grid-cols-2">
-            {options.map((option, index) => <Button className="justify-start text-left" key={option} variant="secondary"><span aria-hidden="true" className="mr-2 font-mono text-xs text-zinc-500">{String.fromCharCode(65 + index)}</span>{option}</Button>)}
-          </div>
-          <p className="mt-4 text-center text-xs text-zinc-500">Choose one answer. Your selection will lock after submission.</p>
-        </section>
-        <aside className="space-y-6" aria-label="Room information">
-          <section aria-labelledby="players-heading" className="rounded-xl border border-black/10 bg-white p-5 shadow-sm"><div className="flex items-center justify-between"><h2 className="font-semibold" id="players-heading">Players</h2><span className="text-sm text-zinc-500">3 / 8</span></div><div className="mt-4 space-y-2"><ScoreRow current name="You · Host" rank={1} score={0} /><ScoreRow name="Mina" rank={2} score={0} /><ScoreRow name="Alex" rank={3} score={0} /></div></section>
-          <StatePanel title="Disconnected state"><p>You can retry without losing this room context.</p><Button className="mt-4" variant="secondary">Retry connection</Button></StatePanel>
-        </aside>
+
+      <section aria-labelledby="players-heading" className="rounded-xl border border-black/10 bg-white p-5 shadow-sm">
+        <div className="flex items-center justify-between">
+          <h2 className="font-semibold" id="players-heading">Players</h2>
+          <span className="text-sm text-zinc-500">{total} / {maxPlayers} · {view.readyCount} ready</span>
+        </div>
+        <ol className="mt-4 space-y-2">
+          {snapshot.players.map((p) => (
+            <li className="flex items-center justify-between rounded-lg border border-black/10 px-3 py-2.5 text-sm" key={p.seatId}>
+              <span className="font-medium">
+                {p.nickname}
+                {p.isSelf ? " (you)" : ""}
+                {p.seatId === snapshot.hostSeatId ? " · Host" : ""}
+              </span>
+              <span className={p.ready ? "font-semibold text-emerald-700" : "text-zinc-500"}>
+                {!p.connected ? "Reconnecting…" : p.ready ? "Ready" : "Not ready"}
+              </span>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section aria-labelledby="settings-heading" className="rounded-xl border border-black/10 bg-white p-5 shadow-sm">
+        <h2 className="font-semibold" id="settings-heading">Game settings</h2>
+        <dl className="mt-3 grid grid-cols-2 gap-2 text-sm">
+          <dt className="text-zinc-500">Mode</dt><dd>Anime &amp; Series Quiz</dd>
+          <dt className="text-zinc-500">Rounds</dt><dd>{snapshot.settings.rounds}</dd>
+          <dt className="text-zinc-500">Seconds per question</dt><dd>{snapshot.settings.secondsPerQuestion}</dd>
+          <dt className="text-zinc-500">Choices</dt><dd>{snapshot.settings.choicesPerQuestion}</dd>
+        </dl>
+      </section>
+
+      <div className="flex flex-wrap items-center gap-3">
+        <Button disabled={busy} onClick={() => void toggleReady()} variant={view.self?.ready ? "secondary" : "primary"}>
+          {view.self?.ready ? "Not ready" : "I'm ready"}
+        </Button>
+        {view.showStart ? <Button disabled={!view.canStart} title={view.canStart ? undefined : `Needs ${minPlayers}–${maxPlayers} players, all ready`}>Start game</Button> : null}
+        <Button onClick={() => void refresh()} variant="quiet">Refresh</Button>
+        <Button onClick={() => void leave()} variant="quiet">Leave room</Button>
       </div>
+      {view.showStart && !view.canStart ? <p className="text-xs text-zinc-500">Start unlocks when {minPlayers}–{maxPlayers} players are all ready.</p> : null}
     </main>
   );
 }
