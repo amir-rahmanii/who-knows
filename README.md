@@ -50,3 +50,15 @@ pnpm test
 pnpm test:e2e
 pnpm build
 ```
+
+### Local Supabase
+
+The Supabase CLI is pinned as a development dependency. With Docker Desktop or a compatible Docker daemon running, use:
+
+```bash
+pnpm supabase:start
+pnpm supabase:reset
+pnpm supabase:stop
+```
+
+The local stack requires the Docker engine to be healthy. If Docker cannot create container leases, the CLI cannot start the stack even though the migration files remain valid and can be applied to a connected project.
