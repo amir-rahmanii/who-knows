@@ -1,0 +1,357 @@
+{
+  "packVersion": 1,
+  "name": "Pilot deck",
+  "rights": [
+    {
+      "id": "own-001",
+      "owner": "WhoKnows project",
+      "provenance": "original",
+      "evidence": "Original question wording written by the project team. Facts only; no quoted text, art or audio.",
+      "permittedUses": [
+        "gameplay",
+        "testing"
+      ],
+      "territories": [
+        "worldwide"
+      ],
+      "credit": "WhoKnows team",
+      "reviewedAt": "2026-12-29",
+      "reviewExpiresAt": "2027-12-29",
+      "withdrawn": false
+    }
+  ],
+  "questions": [
+    {
+      "key": "pilot-001",
+      "work": {
+        "title": "Cowboy Bebop",
+        "aliases": [],
+        "kind": "anime"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "Cowboy Bebop (1998), opening episode",
+      "rightsId": "own-001",
+      "prompt": "Where does the bounty-hunting crew of the Bebop mostly travel?",
+      "options": [
+        {
+          "label": "The Solar System",
+          "correct": true
+        },
+        {
+          "label": "A single Mars colony",
+          "correct": false
+        },
+        {
+          "label": "Earth only",
+          "correct": false
+        },
+        {
+          "label": "Another galaxy",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Series set in 2071 across the solar system."
+    },
+    {
+      "key": "pilot-002",
+      "work": {
+        "title": "Death Note",
+        "aliases": [],
+        "kind": "anime"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "Death Note (2006)",
+      "rightsId": "own-001",
+      "prompt": "What is the name of the shinigami who drops the notebook into the human world?",
+      "options": [
+        {
+          "label": "Ryuk",
+          "correct": true
+        },
+        {
+          "label": "Rem",
+          "correct": false
+        },
+        {
+          "label": "Gelus",
+          "correct": false
+        },
+        {
+          "label": "Sidoh",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Ryuk drops the notebook in episode 1. Rem and Sidoh are other shinigami; Gelus is a minor one."
+    },
+    {
+      "key": "pilot-003",
+      "work": {
+        "title": "Fullmetal Alchemist: Brotherhood",
+        "aliases": [],
+        "kind": "anime"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "Fullmetal Alchemist: Brotherhood (2009)",
+      "rightsId": "own-001",
+      "prompt": "What is the core principle of alchemy in Fullmetal Alchemist?",
+      "options": [
+        {
+          "label": "Equivalent exchange",
+          "correct": true
+        },
+        {
+          "label": "Eternal return",
+          "correct": false
+        },
+        {
+          "label": "Absolute conservation",
+          "correct": false
+        },
+        {
+          "label": "Balanced creation",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Equivalent exchange is stated repeatedly as the first law."
+    },
+    {
+      "key": "pilot-004",
+      "work": {
+        "title": "Spirited Away",
+        "aliases": [],
+        "kind": "anime"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "Spirited Away (2001)",
+      "rightsId": "own-001",
+      "prompt": "What does the witch Yubaba take from Chihiro to control her?",
+      "options": [
+        {
+          "label": "Her name",
+          "correct": true
+        },
+        {
+          "label": "Her voice",
+          "correct": false
+        },
+        {
+          "label": "Her shoes",
+          "correct": false
+        },
+        {
+          "label": "Her memory",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Yubaba takes the name; Chihiro becomes Sen."
+    },
+    {
+      "key": "pilot-005",
+      "work": {
+        "title": "Breaking Bad",
+        "aliases": [],
+        "kind": "series"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "Breaking Bad (2008-2013)",
+      "rightsId": "own-001",
+      "prompt": "What subject does Walter White teach before turning to crime?",
+      "options": [
+        {
+          "label": "High school chemistry",
+          "correct": true
+        },
+        {
+          "label": "College physics",
+          "correct": false
+        },
+        {
+          "label": "Middle school math",
+          "correct": false
+        },
+        {
+          "label": "High school biology",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Pilot episode: high school chemistry teacher."
+    },
+    {
+      "key": "pilot-006",
+      "work": {
+        "title": "Game of Thrones",
+        "aliases": [],
+        "kind": "series"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "Game of Thrones (2011-2019)",
+      "rightsId": "own-001",
+      "prompt": "Which house uses the words \"Winter Is Coming\"?",
+      "options": [
+        {
+          "label": "House Stark",
+          "correct": true
+        },
+        {
+          "label": "House Lannister",
+          "correct": false
+        },
+        {
+          "label": "House Targaryen",
+          "correct": false
+        },
+        {
+          "label": "House Baratheon",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Official Stark motto."
+    },
+    {
+      "key": "pilot-007",
+      "work": {
+        "title": "Attack on Titan",
+        "aliases": [
+          "Shingeki no Kyojin"
+        ],
+        "kind": "anime"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "Attack on Titan (2013)",
+      "rightsId": "own-001",
+      "prompt": "What are the three concentric walls of the main setting named after, from outermost to innermost?",
+      "options": [
+        {
+          "label": "Maria, Rose, Sina",
+          "correct": true
+        },
+        {
+          "label": "Sina, Rose, Maria",
+          "correct": false
+        },
+        {
+          "label": "Rose, Maria, Sina",
+          "correct": false
+        },
+        {
+          "label": "Maria, Sina, Rose",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Wall Maria outer, Wall Rose middle, Wall Sina inner."
+    },
+    {
+      "key": "pilot-008",
+      "work": {
+        "title": "Stranger Things",
+        "aliases": [],
+        "kind": "series"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "Stranger Things (2016)",
+      "rightsId": "own-001",
+      "prompt": "In which fictional Indiana town is Stranger Things set?",
+      "options": [
+        {
+          "label": "Hawkins",
+          "correct": true
+        },
+        {
+          "label": "Derry",
+          "correct": false
+        },
+        {
+          "label": "Castle Rock",
+          "correct": false
+        },
+        {
+          "label": "Twin Peaks",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Hawkins, Indiana. Others are fictional towns from different works."
+    },
+    {
+      "key": "pilot-009",
+      "work": {
+        "title": "Naruto",
+        "aliases": [],
+        "kind": "anime"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "Naruto (2002)",
+      "rightsId": "own-001",
+      "prompt": "Which creature is sealed inside Naruto Uzumaki?",
+      "options": [
+        {
+          "label": "The Nine-Tailed Fox",
+          "correct": true
+        },
+        {
+          "label": "The One-Tailed Tanuki",
+          "correct": false
+        },
+        {
+          "label": "The Eight-Tailed Ox",
+          "correct": false
+        },
+        {
+          "label": "The Ten-Tailed Beast",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Kurama, the Nine-Tailed Fox, from episode 1 backstory."
+    },
+    {
+      "key": "pilot-010",
+      "work": {
+        "title": "The Office",
+        "aliases": [],
+        "kind": "series"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "The Office US (2005-2013)",
+      "rightsId": "own-001",
+      "prompt": "What paper company employs the staff in the US version of The Office?",
+      "options": [
+        {
+          "label": "Dunder Mifflin",
+          "correct": true
+        },
+        {
+          "label": "Sabre Paper",
+          "correct": false
+        },
+        {
+          "label": "Vance Refrigeration",
+          "correct": false
+        },
+        {
+          "label": "Prestige Paper",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Dunder Mifflin, Scranton branch."
+    }
+  ]
+}

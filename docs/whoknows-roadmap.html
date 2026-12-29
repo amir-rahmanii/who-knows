@@ -1792,7 +1792,7 @@ function warning(){$('save').textContent='Browser storage unavailable. Export JS
 try{saved=JSON.parse(localStorage.getItem(key))||{}}catch{warning()}
 const done=t=>t.status==='Done',count=a=>a.filter(done).length,wait=t=>t.dependencies.filter(x=>!done(by[x])),ready=t=>!wait(t).length&&t.status==='Not Started'
 for(const t of tasks){
-['PROD-001','PROD-002','PROD-003','PROD-004','PROD-005','PROD-006','FOUND-001','FOUND-002','FOUND-003','FOUND-004','FOUND-005','FOUND-006','UX-001','UX-002','UX-003','UX-004','UX-005','UX-006','DB-001','DB-002','DB-003','DB-004','DB-005','DB-006','DB-007','DB-008','DB-009','DB-010','DB-011','DB-012'].includes(t.id)?'Done':(states.includes(saved[t.id])?saved[t.id]:(t.status||states[0]))
+['PROD-001','PROD-002','PROD-003','PROD-004','PROD-005','PROD-006','FOUND-001','FOUND-002','FOUND-003','FOUND-004','FOUND-005','FOUND-006','UX-001','UX-002','UX-003','UX-004','UX-005','UX-006','DB-001','DB-002','DB-003','DB-004','DB-005','DB-006','DB-007','DB-008','DB-009','DB-010','DB-011','DB-012','CONTENT-001','CONTENT-002','CONTENT-003','CONTENT-004'].includes(t.id)?'Done':(states.includes(saved[t.id])?saved[t.id]:(t.status||states[0]))
 t.unlocks=tasks.filter(a=>a.dependencies.includes(t.id)).map(a=>a.id)
 t.parallel=t.dependencies.length?'Parallel after prerequisites. Coordinate shared changes with other ready tasks.':'Independent start. Can run in parallel.'
 t.definitionOfDone='Verify the listed outcome and acceptance criteria. '+evidence[t.type]
