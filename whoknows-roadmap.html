@@ -1,0 +1,1845 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WhoKnows · Product roadmap</title>
+<style>
+[hidden]{display:none!important}*{box-sizing:border-box}html{scroll-padding-top:18px}body{margin:0;background:#f7f8fc;color:#192339;font:15px/1.55 system-ui,sans-serif;--line:#dfe3ed;--muted:#58667d;--blue:#5143bd;--soft:#efedff}
+aside{position:fixed;inset:0 auto 0 0;width:243px;background:white;border-right:1px solid var(--line);padding:24px 16px;overflow:auto}
+main{margin-left:243px;padding:0 clamp(20px,4vw,70px) 80px}article{max-width:1180px;margin:auto}
+a{color:var(--blue)}nav a,.brand{display:flex;align-items:center;text-decoration:none;gap:10px;padding:7px 10px;border-radius:7px;font-size:14px;font-weight:500;color:#42506a}nav a:hover,nav a.active{background:var(--soft);color:var(--blue)}
+.brand{font-size:21px;color:#141c32;font-weight:780;letter-spacing:-.7px;padding-top:0}.mark{background:var(--blue);color:white;border-radius:10px;display:grid;place-items:center;width:34px;height:34px;font-size:23px}
+small,.muted,header{color:var(--muted);font-size:13px}.label,nav h3,dt{font-weight:720;letter-spacing:1.3px;font-size:11px;text-transform:uppercase;color:var(--muted)}nav h3{margin:24px 10px 6px}
+nav span,code,.mono{font:12px ui-monospace,monospace;color:#59677d}nav small{margin-left:auto;font-size:11px}
+header,.flex,.spread,.summary,.line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.spread,header{justify-content:space-between}header{padding:18px 0;border-bottom:1px solid var(--line)}
+h1,h2,h3,p{margin:0 0 10px}h1{font-size:clamp(30px,3.5vw,43px);line-height:1.16;letter-spacing:-1.6px;margin-top:28px}h2{font-size:23px;letter-spacing:-.6px;margin-top:32px}h3{font-size:16px}p,li,dd{color:#455369}p{max-width:88ch}li+li{margin-top:7px}
+button,input,select{font:inherit;font-size:13px;color:inherit;background:white;border:1px solid #cfd5e1;border-radius:7px;padding:9px 11px;max-width:100%}button,select,summary,input[type=checkbox]{cursor:pointer}button{font-weight:610}button:hover,select:hover{border-color:var(--blue);color:var(--blue)}button.primary{background:var(--blue);color:white;border-color:var(--blue)}:focus-visible{outline:3px solid #8675ee;outline-offset:3px}
+.card,details.phase,details.brief{background:white;border:1px solid var(--line);border-radius:13px;margin:12px 0;box-shadow:0 2px 3px #22305504}.pad,.inside{padding:20px}.metrics,.cols,.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.metrics{grid-template-columns:1.5fr repeat(3,1fr);margin:23px 0 0}.metrics>div+div,.cols>div+div{border-left:1px solid var(--line);padding-left:20px}.big{font-size:29px;font-weight:720;letter-spacing:-1px;display:block;font-variant-numeric:tabular-nums}progress{display:block;width:100%;height:7px;border:0;background:#e8eaf2;border-radius:8px;overflow:hidden;accent-color:var(--blue);margin-top:7px}progress::-webkit-progress-bar{background:#e8eaf2}progress::-webkit-progress-value{background:var(--blue);border-radius:7px}
+.cols p{font-size:14px;margin:8px 0 0}.tag,.num{white-space:nowrap;display:inline-block;font-size:12px;font-weight:650;border-radius:6px;padding:3px 8px;color:#485773;background:#eef1f7}.Required,.Done{color:#076b56;background:#def6eb}.Optional,.num,.In{background:var(--soft);color:var(--blue)}.Critical,.Blocked{color:#a12743;background:#ffeaef}.High{color:#925511;background:#fff2d6}
+summary{list-style:none}summary::-webkit-details-marker{display:none}summary:before{content:'›';font:22px/1 system-ui;color:#717d93;display:inline-block;transition:transform .12s}details[open]>summary:before{transform:rotate(90deg)}
+.summary{padding:16px 19px;font-weight:660}.summary small{margin-left:auto;font-weight:500}.inside{border-top:1px solid var(--line);font-size:14px}.inside h3:not(:first-child){margin-top:19px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}.filters input{flex:2 1 190px;min-width:0}.filters select{flex:auto;min-width:0}.filters+div{margin-top:13px}
+.line{border-top:1px solid #e8ebf2;padding:12px 17px;flex-wrap:nowrap}.line:hover{background:#fafbff}.line details{flex:1;min-width:0}.line summary{display:flex;align-items:center;gap:11px;font-size:14px;font-weight:600}.line summary:before{font-size:17px}.line select{width:125px;font-size:12px;padding:7px}.line:has(details[open]){align-items:flex-start;background:#fafbff}.line:has(details[open])>details{order:3;flex:1 0 100%}.line:has(details[open]){flex-wrap:wrap}.line:has(details[open]) select{margin-left:auto}input[type=checkbox]{width:17px;height:17px;accent-color:var(--blue);flex:none}.title{flex:1}.done .title{text-decoration:line-through;color:var(--muted)}
+dl{display:grid;grid-template-columns:125px 1fr;gap:10px;margin:18px 0 6px;font-size:14px}dd{margin:0}dt{padding-top:3px}.jump{color:var(--blue);background:var(--soft);padding:4px 7px;border:0;font:12px monospace;margin:2px}.jump:hover{text-decoration:underline}.jump.ok{background:#def6eb;color:#076b56}
+table{width:100%;border-collapse:collapse;font-size:14px;text-align:left}td,th{padding:12px;vertical-align:top;border-bottom:1px solid var(--line)}th{background:#f4f6fb;color:#47536b;font-size:12px}.scroll{overflow:auto}.check{padding:12px 0;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center}.check label{flex:1}.note{border-left:3px solid #8978eb;background:#f4f3ff;padding:12px 16px;margin:14px 0;color:#403783}.path{line-height:2.4;color:#8490a6}.focus{outline:2px solid #9487e5}.mobile{display:none}
+@media(max-width:1100px){aside{width:207px;padding:16px 8px}main{margin-left:207px;padding:0 18px 60px}.line{flex-wrap:wrap}.line details{flex:1 0 85%}.line select{margin-left:auto}.cols,.metrics{gap:10px}.cols>div+div,.metrics>div+div{padding-left:10px}}
+@media(max-width:840px){aside{position:static;width:auto;border:0;padding:14px 16px 0}.brand{padding:0}.mobile{display:block;margin-left:auto}nav{display:none}nav.show{display:block}main{margin:0}.metrics{grid-template-columns:1fr 1fr}.metrics>div:nth-child(3){border:0;padding:0}.cols,.grid{grid-template-columns:1fr}.cols>div+div{padding:12px 0 0;border:0;border-top:1px solid var(--line)}.summary{padding:13px;gap:7px}.summary small{font-size:11px}header>span{display:none}header{padding:12px 0}.line{padding:12px;gap:6px}.line summary{flex-wrap:wrap;gap:6px}.title{flex-basis:100%}.line details{flex-basis:80%}.line select{width:112px}.pad,.inside{padding:14px}dl{display:block}dt{margin-top:12px}.filters select{width:45%}.filters input{flex-basis:100%}.check{flex-wrap:wrap}td{min-width:115px}.scroll table{min-width:615px}}
+@media print{aside,header,.filters,.controls,.line>select,.line>input,.mobile,summary:before{display:none!important}main{margin:0;padding:0}body,.inside,table,dl,.line summary{font-size:10pt;background:white}.card,details.phase,details.brief{box-shadow:none;border:0}.line,tr,.check{break-inside:avoid}.scroll{overflow:visible}.summary,h2,h3{break-after:avoid}.inside,.pad{padding:6px}.line{padding:8px}.jump{padding:2px;color:black}dl{gap:4px}.cols,.metrics{display:block}.cols>div,.metrics>div{border:0!important;padding:0!important}.metrics>div{display:inline-block;width:24%}.line details{order:0!important}.line .tag{font-size:9pt}.line summary{flex-wrap:wrap}.title{flex:1}a{color:inherit}}
+</style></head>
+<body><aside><div class="brand"><span class="mark">?</span>WhoKnows<button class="mobile" id="menu" aria-expanded="false">Menu</button></div>
+<nav id="nav" aria-label="Roadmap"><h3>Workspace</h3><a href="#overview" class="active">Overview</a><a href="#plan">Scope &amp; decisions</a><a href="#tasks">Task tracker</a><a href="#graph">Dependency map</a><a href="#risks">Risk register</a><a href="#launch">Launch checklist</a><h3>Phases</h3><div id="index"></div></nav></aside>
+<main><article id="overview"><header><span>WhoKnows &nbsp; / &nbsp; Delivery plan</span><div class="flex"><button id="print">Print roadmap</button><button class="primary" id="export">↓ &nbsp; Export JSON</button></div></header>
+<h1>Product roadmap</h1>
+<p>Take a private party quiz from starter project to launch. Friends join with six digits, race the clock across ten rounds and share a final leaderboard.</p>
+<div id="metrics" class="card pad metrics" aria-live="polite"></div><small id="save">Progress saves in this browser. Export a copy before moving the file or clearing site data.</small>
+<h2 id="plan">MVP scope</h2>
+<div class="card pad cols">
+<div><span class="tag Required">Required</span><p><b>Anime &amp; Series Quiz</b> with original text. Guest rooms for 2–8, host settings, ready states, synchronized rounds, speed scoring, reconnect and final results.</p></div>
+<div><span class="tag Optional">Optional for launch</span><p><b>OP Battle</b>, <b>Who’s Talking?</b> and image prompts after clearance and playback tests. Defer motion polish and funnel analytics if time is tight.</p></div>
+<div><span class="tag">Post-MVP</span><p>Durable accounts, history, stats, achievements, friends, moderated discovery, rankings, custom rules and additional packs or modes.</p></div>
+</div><details class="brief" id="rules"><summary class="summary">Rules, permissions &amp; open decisions<small>Phase 00</small></summary><div class="inside">
+<h3>Confirmed experience</h3><p>Private rooms use six decimal digits including leading zeros. The playing host configures the match. Two to eight players independently submit one of four options per question. Everyone sees the same prompt on a shared 15-second schedule. Default length is ten rounds. The server validates every choice, claim, deadline and award.</p>
+<h3>Proposed interpretation of the scoring baseline</h3>
+<table><thead><tr><th>Server elapsed time</th><th>Correct</th></tr></thead><tbody><tr><td>0 to under 3 s</td><td>1,000</td></tr><tr><td>3 to under 6 s</td><td>800</td></tr><tr><td>6 to under 10 s</td><td>600</td></tr><tr><td>10 to 15 s inclusive</td><td>400</td></tr></tbody></table>
+<p>Wrong or missing answers score zero. Use unrounded server submission time for the base award. Accept submissions through the authoritative 15-second deadline, including exactly 15 seconds, and reject later writes. If all active players answer, the server may settle early after confirming the complete roster. Buzz is excluded from MVP and documented separately as post-MVP.</p>
+<h3>Decisions to validate before implementation</h3><p>These are working assumptions. Record approval or a replacement in the linked product tasks before freezing tests.</p>
+<div class="scroll"><table><thead><tr><th>Question</th><th>Recommended default and reason</th><th>Validate</th></tr></thead><tbody>
+<tr><td>How should Buzz be handled?</td><td>It is excluded from MVP. Future work must decide atomic claims, the three-second window, expiry and penalties without changing normal answer scoring.</td><td data-links="PROD-003"></td></tr>
+<tr><td>Which command wins a race?</td><td>Sample database time after the answer row lock. The first valid answer receipt wins for that player. No client timestamps or latency credit. Settle early only after every active seat has an immutable answer.</td><td data-links="PROD-002"></td></tr>
+<tr><td>How do ties and presets work?</td><td>Share first place and use ranks 1, 1, 3. Offer 5 or 10 rounds, Buzz off by default. Restart with a new room after results. Keep 3 s countdown and 5 s reveal fixed for pilot.</td><td data-links="PROD-002"></td></tr>
+<tr><td>Who controls a room?</td><td>Guest creates or joins by code. Members ready themselves and may request due transitions. Host also edits settings and starts. No mid-match joins, kicks, pauses or score edits. Only an operator may publish.</td><td data-links="PROD-004"></td></tr>
+<tr><td>What if a player leaves?</td><td>The ready roster freezes at start. Missing seats score zero. Continue with one connected player. After 30 s elect earliest connected member, breaking ties by seat ID. Same Auth ID resumes, second tab shares one seat. Losing browser identity loses the seat.</td><td data-links="PROD-004"></td></tr>
+<tr><td>How long is data kept?</td><td>Expire after 30 min idle. Propose purging expired game records and unused guests within 24 h. Confirm launch regions, minimum audience age, retention and deletion process before pilot.</td><td data-links="SHIP-006"></td></tr>
+<tr><td>Is the pilot ready?</td><td>Target 4 of 5 groups finishing unaided, zero divergent boards or leaked keys, p95 rendered start spread ≤500 ms per room and recovery ≤5 s after connectivity returns. Test 64 seats at ≤150 ms RTT. Propose US$25 monthly pilot ceiling, alert at 80% and revise with measured usage.</td><td data-links="PROD-005 QA-009"></td></tr>
+</tbody></table></div></div></details>
+<details class="brief"><summary class="summary">Repository audit &amp; architecture<small>Stack decisions</small></summary><div class="inside">
+<h3>Observed in the starting checkout</h3>
+<p>Next.js 16.5.3 App Router, React and React DOM 19.3.1, strict TypeScript 5 with @/* at root, Tailwind 4.3.3 via Turbopack, flat ESLint 10 with Next vitals and TypeScript rules. Reuse app/layout.tsx, Geist fonts, app/globals.css and the routing shell. Replace starter branding, sample app/page.tsx and placeholder assets during implementation.</p>
+<p>Use pnpm 11.6.0 and pnpm-lock.yaml despite generic README examples. Existing scripts are dev, build, start and lint. pnpm-workspace.yaml disables builds for sharp and unrs-resolver. Verify native tooling and Google font access in CI. Follow AGENTS.md and installed Next guides before changes. Preserve feedback settings and review CLI upgrade reminders.</p>
+<p>No gameplay modules, Supabase SDK, migrations, env template, tests, CI or hosting manifests were found in tracked files. External projects and credentials remain unverified. next.config.ts enables cacheComponents and partialPrefetching. Keep the public shell cacheable and load private snapshots after browser authentication. Never serialize keys into React props, static HTML or shared caches.</p>
+<h3>One authoritative write path</h3>
+<div class="note">React client → authenticated PostgreSQL RPC → locked transaction → revision notice → member snapshot → React render</div>
+<ol>
+<li><b>UI.</b> Use Server Components for the public shell and small client boundaries for forms, timers, storage and sockets. Build native controls with Tailwind tokens. Add individual shadcn/ui primitives only for complex interactions. Start with CSS and a room reducer. Consider Motion for tested transitions and Zustand only if independent screens need shared transient state. Neither owns scores.</li>
+<li><b>Identity and inputs.</b> Use Supabase anonymous sign-in for stable guest IDs. Guests have the authenticated role, so also check membership on every call. Validate network shapes using Zod in TypeScript and repeat invariants in SQL. Commands carry request UUID, target and minimal arguments. Use expected revision for setup and progression, round ID for answers so unrelated revisions cannot reject valid input.</li>
+<li><b>Database.</b> Keep raw tables private. Use invoker functions where possible and restricted definer helpers when table access is necessary. Lock room before round, check authority and database wall time, commit mutation with replay receipt. Do not send choices back with correctness flags. Keep the key and future deck server-only. No Edge runtime or dedicated WebSocket server needed for the first release.</li>
+<li><b>Synchronization.</b> Subscribe to a private per-room topic with membership epoch. Revision notices only invalidate local state. Read a fresh snapshot after subscription and on gaps. All online seats can nudge a due transition. SQL enforces time even if no notification arrives. If everyone sleeps, settle the overdue round on return, issue a fresh reveal window and schedule the next round from there. Abandon expired rooms. No continuous timer process.</li>
+<li><b>Mode contract.</b> A pack declares version, prompt kind, target kind, eligible pool and presentation requirements. The registry renders text, audio or image plus four opaque choices. Validate work IDs for openings, character IDs for voices and the declared entity or fact for trivia at publish time. During play compare the selected option ID to the private immutable key. Future modes add adapters under the same lifecycle.</li>
+<li><b>Operations.</b> Use local Supabase with a container runtime, isolated staging and hosted production. Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY per environment. Keep database connection strings, deployment tokens and any secret API key in restricted migration or operator environments. Use Node-compatible hosting such as Vercel. No permanent admin credential in the game client.</li>
+</ol>
+<p>Technical references for review when online include <a href="https://supabase.com/docs/guides/auth/auth-anonymous">guest Auth</a>, <a href="https://supabase.com/docs/guides/database/functions">database functions</a>, <a href="https://www.postgresql.org/docs/current/explicit-locking.html">row locks</a>, <a href="https://supabase.com/docs/guides/realtime/authorization">Realtime authorization</a> and <a href="https://supabase.com/docs/guides/storage/buckets/fundamentals">private Storage</a>.</p>
+</div></details>
+<details class="brief"><summary class="summary">Content rights &amp; takedowns<small>Publication gate</small></summary><div class="inside">
+<p><b>Launch with original writing.</b> Check facts against reliable sources, write fresh clues and distractors and retain editorial notes. Avoid copied dialogue, lyrics, screenshots, logos and fan art. Use original abstract graphics. Public availability, a YouTube link, attribution or a short excerpt alone provides no clearance to download, host or redistribute.</p>
+<ul><li><b>Opening and ending music.</b> Document permission for the composition and the specific recording, including applicable interactive use, excerpting, streaming and territories. Confirm terms with rights holders. Prefer commissioned work with written grants for original packs.</li>
+<li><b>Dialogue and voice.</b> Check script, performance and recording permissions separately. For original material obtain performer releases covering editing and distribution. Avoid unapproved character impersonations.</li>
+<li><b>Character images, posters and promotional art.</b> Check underlying character, illustration, photograph, branding and promotional-use restrictions. Confirm resizing, cropping and credits. For video also review footage, soundtrack and performer rights. Defer video.</li>
+<li><b>Storage and distribution.</b> Record proof, scope, hosts, expiry, regions, commercial terms and credit placement before publishing. Reject uncertain rights. Use opaque private objects, short signed links and restricted caching. Links can be copied until expiry. Block affected regions or omit the asset if enforcement is unavailable.</li>
+<li><b>Withdrawal.</b> Log claimant, work and affected version privately. Suspend draws and grants immediately, void affected rounds, remove derivatives and purge controllable caches. Track outstanding URLs to expiry and prevent backup restoration from republishing. Preserve evidence, notify the reporter and document review before reinstatement.</li></ul>
+<p>Confirm release-specific permissions with qualified counsel for launch territories. For US background see the <a href="https://www.copyright.gov/help/faq/faq-fairuse.html">Copyright Office permission FAQ</a> and <a href="https://www.copyright.gov/music-modernization/educational-materials/">music education materials</a>.</p>
+</div></details>
+<div class="spread" id="tasks"><h2>Task tracker</h2><div class="controls"><button id="expand">Expand all</button> <button id="collapse">Collapse all</button></div></div>
+<div class="card pad controls"><div class="filters"><input type="search" id="search" placeholder="Search title, ID or detail" aria-label="Search tasks"><select id="priority" aria-label="Priority"></select><select id="type" aria-label="Type"></select><select id="status" aria-label="Status"></select><select id="phase" aria-label="Phase"></select><select id="scope" aria-label="Scope"></select><button id="clear">Clear</button></div>
+<div class="spread"><small id="count" aria-live="polite"></small><label class="muted"><input type="checkbox" id="ready"> Ready to start only</label></div></div>
+<div id="list"></div>
+<h2 id="graph">Dependency map &amp; critical path</h2>
+<div class="card pad"><h3>Recommended sequence</h3>
+<ol><li>Approve rules alongside a clean build. Start guest identity, schema, wireframes and original writing as soon as their inputs land.</li>
+<li>Test the permission boundary early. Split lobby work from publishing and private channel setup. Prove a safe two-browser snapshot before adding timers.</li>
+<li>Run one ten-question text match. Stress answer submission and settlement first, then connect automatic recovery. Add launch content while testing.</li>
+<li>Converge on device, contention and capacity gates. Prepare hosting in parallel, rehearse recovery, then smoke-test the live build. Postpone every Optional and Later row without delaying the text release.</li></ol>
+<h3>Longest required chain</h3><p class="muted">Relative effort units use XS 1, S 2, M 4, L 8 and XL 13. This is one longest dependency path to launch assuming parallel capacity. Use it to sequence work. Calendar time depends on staffing and task estimates. A solo developer should take ready critical work first.</p>
+<div id="path" class="path"></div><h3>Explore direct dependencies</h3><select id="node" aria-label="Inspect task"></select><div id="neighbors" class="note"></div>
+<p class="muted">Select an ID to open its task and clear filters. Green links are complete. Each row lists prerequisites and direct successors. A ready task has all prerequisites done. Manual status changes stay editable for planning.</p>
+<div id="bottlenecks"></div></div>
+<h2 id="risks">Risk register</h2><div class="card scroll"><table><thead><tr><th>Risk</th><th>Probability</th><th>Impact</th><th>Mitigation and trigger</th><th>Tasks</th></tr></thead><tbody id="riskrows"></tbody></table></div>
+<h2 id="launch">Launch checklist</h2><p>Each check updates its linked task. Complete the underlying acceptance criteria before signing off.</p><div class="card pad" id="checks"></div>
+<h3>Manual QA walk-through</h3><ol><li>On a phone create a room. Paste the code on a second device. Try an invalid code and a ninth player. Verify ready reset, name handling and host-only settings.</li><li>Play the no-Buzz MVP. Submit at each timing boundary, retry a response and verify the deadline, reveal and score bands.</li><li>Disconnect the host, background a phone, return after transfer and refresh after submitting. Compare every device at reveal and final results, including ties.</li><li>Repeat with keyboard, screen reader and reduced motion. Check empty pool, unavailable service, withdrawn prompt, room expiry and privacy notices.</li></ol>
+</article></main><script>
+const tasks=[
+ {
+  "id": "PROD-001",
+  "phase": 0,
+  "title": "Set the release boundary",
+  "description": "Define a private, guest-accessible Anime & Series Quiz MVP with rooms, readiness, synchronized four-choice rounds, speed scoring, reveals and final rankings.",
+  "outcome": "Approved release brief",
+  "acceptance": "A new guest completes Create Room → Join Room → Ready → Play → Results without registration. Explicitly exclude public discovery, profiles, chat, tournaments, payments, uploads and Buzz.",
+  "dependencies": [],
+  "priority": "Critical",
+  "type": "Product",
+  "size": "S",
+  "scope": "Required",
+  "status": "Done"
+ },
+ {
+  "id": "PROD-002",
+  "phase": 0,
+  "title": "Approve timing and points",
+  "description": "Freeze a versioned server-timed scoring policy for 15-second questions, early completion, ties and all exact boundary values.",
+  "outcome": "Versioned scoring rules document",
+  "acceptance": "Record tests for 0, 3, 6, 10 and 15 seconds. Exactly 3, 6 and 10 seconds receive 800, 600 and 400. Exactly 15 seconds is accepted for 400 when committed by the server deadline. No answer or wrong answer scores zero.",
+  "dependencies": [
+   "PROD-001"
+  ],
+  "priority": "Critical",
+  "type": "Product",
+  "size": "S",
+  "scope": "Required",
+  "status": "Done"
+ },
+ {
+  "id": "PROD-003",
+  "phase": 0,
+  "title": "Decide Buzz penalties",
+  "description": "Document Buzz as a post-MVP feature and preserve a clean extension point without including it in MVP decisions.",
+  "outcome": "Post-MVP Buzz decision record",
+  "acceptance": "Buzz has no MVP points, penalties, controls or blocking dependency. Record future atomic-claim scenarios separately.",
+  "dependencies": [],
+  "priority": "Low",
+  "type": "Product",
+  "size": "S",
+  "scope": "Later",
+  "status": "Done"
+ },
+ {
+  "id": "PROD-004",
+  "phase": 0,
+  "title": "Define seat ownership",
+  "description": "Define host, room owner, guest, active player and disconnected-player permissions for an eight-seat private room.",
+  "outcome": "Permission matrix and lifecycle policy",
+  "acceptance": "Cover lobby removal, readiness, host transfer, reconnect grace, preserved scores, multiple tabs, conflicting sessions and a rejected ninth player. Host is an operational role that can transfer while ownership and match history remain explicit.",
+  "dependencies": [
+   "PROD-001"
+  ],
+  "priority": "Critical",
+  "type": "Product",
+  "size": "S",
+  "scope": "Required",
+  "status": "Done"
+ },
+ {
+  "id": "PROD-005",
+  "phase": 0,
+  "title": "Choose launch gates",
+  "description": "Define a pilot scorecard using proposed targets as assumptions until measured in staging and the pilot.",
+  "outcome": "Pilot scorecard with evidence plan",
+  "acceptance": "Track 30 pilot participants, 85% started-game completion, eight-player rooms, core-operation and synchronization P95 below 500 ms, zero known critical bugs, measured costs and a pre-reveal security pass. Mark each target proposed, measured or approved.",
+  "dependencies": [
+   "PROD-001"
+  ],
+  "priority": "High",
+  "type": "Product",
+  "size": "S",
+  "scope": "Required",
+  "status": "Done"
+ },
+ {
+  "id": "PROD-006",
+  "phase": 0,
+  "title": "Specify mode boundaries",
+  "description": "Separate game modes, question types and categories, then define a shared question envelope and adapter contract.",
+  "outcome": "Mode boundary document with three envelopes",
+  "acceptance": "Show audio recognition, image or voice recognition and multiple-choice trivia envelopes. Each uses opaque option IDs and the same answer and scoring interfaces while presentation and target category vary.",
+  "dependencies": [
+   "PROD-001"
+  ],
+  "priority": "High",
+  "type": "Product",
+  "size": "S",
+  "scope": "Required",
+  "status": "Done"
+ },
+ {
+  "id": "FOUND-001",
+  "phase": 1,
+  "title": "Reproduce the starter",
+  "description": "Pin a compatible Node runtime and use the declared pnpm with frozen lockfile. Record build prerequisites.",
+  "outcome": "Setup notes",
+  "acceptance": "Clean checkout runs dev, lint, build and start. Verify font access and workspace build restrictions.",
+  "dependencies": [],
+  "priority": "Critical",
+  "type": "DevOps",
+  "size": "S",
+  "scope": "Required",
+  "status": "Done"
+ },
+ {
+  "id": "FOUND-002",
+  "phase": 1,
+  "title": "Separate routes and features",
+  "description": "Keep app layouts thin. Plan home and room UUID routes with client room controls in features and pure contracts in lib.",
+  "outcome": "Navigable shells",
+  "acceptance": "Direct refresh works and no player state enters shared caches, prefetched markup or route metadata.",
+  "dependencies": [
+   "FOUND-001",
+   "PROD-001"
+  ],
+  "priority": "High",
+  "type": "Frontend",
+  "size": "S",
+  "scope": "Required",
+  "status": "Done"
+ },
+ {
+  "id": "FOUND-003",
+  "phase": 1,
+  "title": "Define environment boundaries",
+  "description": "Document local, preview and live variables with placeholder values. Validate missing values at startup.",
+  "outcome": "Environment template",
+  "acceptance": "Only project URL and publishable key are public. Missing config fails clearly and preview rejects live targets.",
+  "dependencies": [
+   "FOUND-001"
+  ],
+  "priority": "High",
+  "type": "DevOps",
+  "size": "S",
+  "scope": "Required",
+  "status": "Done"
+ },
+ {
+  "id": "FOUND-004",
+  "phase": 1,
+  "title": "Add runtime contracts",
+  "description": "Install supabase-js and Zod. Define typed command, error and snapshot unions with a protocol version.",
+  "outcome": "Shared parser fixtures",
+  "acceptance": "Reject unknown modes, extra score fields, malformed UUIDs and incompatible versions.",
+  "dependencies": [
+   "FOUND-002",
+   "PROD-006"
+  ],
+  "priority": "High",
+  "type": "Frontend",
+  "size": "S",
+  "scope": "Required",
+  "status": "Done"
+ },
+ {
+  "id": "FOUND-005",
+  "phase": 1,
+  "title": "Wire checks and test runners",
+  "description": "Retain flat ESLint. Add typecheck, Vitest and Playwright scripts with one passing sanity case each.",
+  "outcome": "Local check suite",
+  "acceptance": "Each command exits nonzero on a seeded failure and passes after removal.",
+  "dependencies": [
+   "FOUND-001"
+  ],
+  "priority": "High",
+  "type": "DevOps",
+  "size": "S",
+  "scope": "Required",
+  "status": "Done"
+ },
+ {
+  "id": "FOUND-006",
+  "phase": 1,
+  "title": "Gate pull requests",
+  "description": "Run frozen install, lint, types, unit and production build in clean CI. Cache only dependency artifacts.",
+  "outcome": "Required CI job",
+  "acceptance": "A type regression blocks merge and a clean branch passes without live secrets.",
+  "dependencies": [
+   "FOUND-005",
+   "FOUND-003"
+  ],
+  "priority": "High",
+  "type": "DevOps",
+  "size": "S",
+  "scope": "Required",
+  "status": "Done"
+ },
+ {
+  "id": "UX-001",
+  "phase": 2,
+  "title": "Map the first match",
+  "description": "Sketch create and join paths through final ranks at 360 and 1280 pixels.",
+  "outcome": "Annotated screen flow",
+  "acceptance": "Both paths show player count, next action, exit and recovery at every stage.",
+  "dependencies": [
+   "PROD-001",
+   "PROD-004"
+  ],
+  "priority": "High",
+  "type": "Design",
+  "size": "S",
+  "scope": "Required"
+ },
+ {
+  "id": "UX-002",
+  "phase": 2,
+  "title": "Set brand and tokens",
+  "description": "Define a compact WhoKnows wordmark, spacing, text scale, light surfaces and focus, success and danger colors.",
+  "outcome": "Tailwind token sheet",
+  "acceptance": "Body contrast reaches 4.5 to 1 and statuses have text or symbols alongside color.",
+  "dependencies": [
+   "UX-001"
+  ],
+  "priority": "Medium",
+  "type": "Design",
+  "size": "S",
+  "scope": "Required"
+ },
+ {
+  "id": "UX-003",
+  "phase": 2,
+  "title": "Build accessible primitives",
+  "description": "Implement labeled inputs, code field, buttons, status banner and score rows with native elements.",
+  "outcome": "Keyboard-ready component set",
+  "acceptance": "Paste preserves leading zeros. Focus stays visible at 200% zoom and errors associate with fields.",
+  "dependencies": [
+   "UX-002",
+   "FOUND-002"
+  ],
+  "priority": "High",
+  "type": "Frontend",
+  "size": "M",
+  "scope": "Required"
+ },
+ {
+  "id": "UX-004",
+  "phase": 2,
+  "title": "Prototype the round",
+  "description": "Arrange prompt, four stable targets, time, locked answer feedback above safe areas.",
+  "outcome": "Phone and desktop states",
+  "acceptance": "Show submitting, accepted, expired and reveal without moving targets. Specify 44px taps and reduced motion. Do not add Buzz controls to MVP.",
+  "dependencies": [
+   "UX-001"
+  ],
+  "priority": "High",
+  "type": "Design",
+  "size": "S",
+  "scope": "Required"
+ },
+ {
+  "id": "UX-005",
+  "phase": 2,
+  "title": "Handle interrupted screens",
+  "description": "Create shared loading, empty, retry, offline and expired views with focus recovery.",
+  "outcome": "Reusable state panels",
+  "acceptance": "No stale controls during resync. Screen readers hear status changes once and retry preserves room context.",
+  "dependencies": [
+   "UX-003"
+  ],
+  "priority": "High",
+  "type": "Frontend",
+  "size": "S",
+  "scope": "Required"
+ },
+ {
+  "id": "UX-006",
+  "phase": 2,
+  "title": "Polish transitions",
+  "description": "Add CSS feedback for score changes and a copy-code confirmation. Evaluate Motion only if sequences demand it.",
+  "outcome": "Optional feedback layer",
+  "acceptance": "Reduced motion skips animation and interaction never waits on effects.",
+  "dependencies": [
+   "UX-003"
+  ],
+  "priority": "Medium",
+  "type": "Frontend",
+  "size": "S",
+  "scope": "Optional"
+ },
+ {
+  "id": "DB-001",
+  "phase": 3,
+  "title": "Bootstrap local Supabase",
+  "description": "Set up CLI migrations, test seed and reset scripts for local development. Separate exposed API from private data.",
+  "outcome": "Repeatable local stack",
+  "acceptance": "Two clean resets yield the same schema and no production credentials.",
+  "dependencies": [
+   "FOUND-001"
+  ],
+  "priority": "Critical",
+  "type": "DevOps",
+  "size": "S",
+  "scope": "Required"
+ },
+ {
+  "id": "DB-002",
+  "phase": 3,
+  "title": "Establish guest identity",
+  "description": "Enable anonymous Auth and reuse the browser session. Derive actor from verified auth.uid() in every command.",
+  "outcome": "Guest session adapter",
+  "acceptance": "Refresh preserves ID, separate browsers differ and unauthenticated calls fail.",
+  "dependencies": [
+   "DB-001",
+   "FOUND-004"
+  ],
+  "priority": "Critical",
+  "type": "Backend",
+  "size": "M",
+  "scope": "Required"
+ },
+ {
+  "id": "DB-003",
+  "phase": 3,
+  "title": "Store player profiles",
+  "description": "Key profiles by Auth ID. Trim names to 2–24 characters and reject control characters in SQL.",
+  "outcome": "Profile migration and self update",
+  "acceptance": "Blank and overlong names fail. Renaming never changes historical seat labels.",
+  "dependencies": [
+   "DB-002"
+  ],
+  "priority": "High",
+  "type": "Database",
+  "size": "S",
+  "scope": "Required"
+ },
+ {
+  "id": "DB-004",
+  "phase": 3,
+  "title": "Model rooms and seats",
+  "description": "Create rooms with UUID, six-character decimal code, status, host, settings, revision and expiry. Index active codes and unique room/user seats.",
+  "outcome": "Room migration",
+  "acceptance": "Leading zeros survive. Duplicate active codes and seats fail. Host references a seat at commit.",
+  "dependencies": [
+   "DB-001",
+   "PROD-004"
+  ],
+  "priority": "Critical",
+  "type": "Database",
+  "size": "M",
+  "scope": "Required"
+ },
+ {
+  "id": "DB-005",
+  "phase": 3,
+  "title": "Model private questions",
+  "description": "Separate works, characters, versioned prompts, choices, hidden keys and rights references. Keep drafts private.",
+  "outcome": "Catalog migration",
+  "acceptance": "Foreign keys bind key to its own version and published versions cannot change in place.",
+  "dependencies": [
+   "DB-001",
+   "PROD-006"
+  ],
+  "priority": "Critical",
+  "type": "Database",
+  "size": "M",
+  "scope": "Required"
+ },
+ {
+  "id": "DB-006",
+  "phase": 3,
+  "title": "Persist match state",
+  "description": "Model matches, frozen participants and ordered rounds with phase, server deadlines, rules version and question version.",
+  "outcome": "Session migration",
+  "acceptance": "Only one live match per room and one ordinal per match. Reject reversed timestamps and repeated questions.",
+  "dependencies": [
+   "DB-004",
+   "DB-005",
+   "PROD-002"
+  ],
+  "priority": "Critical",
+  "type": "Database",
+  "size": "M",
+  "scope": "Required"
+ },
+ {
+  "id": "DB-007",
+  "phase": 3,
+  "title": "Constrain submissions",
+  "description": "Bind each answer to participant and round with unique pair and immutable receipt.",
+  "outcome": "Answer constraints",
+  "acceptance": "Concurrent inserts produce one immutable answer per player and round. Cross-match seats fail. No claim table or Buzz constraint is required for MVP.",
+  "dependencies": [
+   "DB-006"
+  ],
+  "priority": "Critical",
+  "type": "Database",
+  "size": "S",
+  "scope": "Required"
+ },
+ {
+  "id": "DB-008",
+  "phase": 3,
+  "title": "Close direct data access",
+  "description": "Enable RLS on all app tables. Revoke raw gameplay reads and writes, restrict profile access to self and deny default function execution.",
+  "outcome": "Policy migration",
+  "acceptance": "Guest, outsider and member cannot list rooms, inspect keys, edit scores or mutate other profiles through REST.",
+  "dependencies": [
+   "DB-003",
+   "DB-007"
+  ],
+  "priority": "Critical",
+  "type": "Database",
+  "size": "M",
+  "scope": "Required"
+ },
+ {
+  "id": "DB-009",
+  "phase": 3,
+  "title": "Guard command entry points",
+  "description": "Use narrowly granted RPC wrappers and private helpers with fixed search path, qualified relations and minimal owner privileges.",
+  "outcome": "Actor and role guards",
+  "acceptance": "Anonymous Auth users need a live seat for room actions and host status for setup. Reject spoofed actor IDs and expired seats.",
+  "dependencies": [
+   "DB-008"
+  ],
+  "priority": "Critical",
+  "type": "Backend",
+  "size": "M",
+  "scope": "Required"
+ },
+ {
+  "id": "DB-010",
+  "phase": 3,
+  "title": "Validate room presets",
+  "description": "Enforce mode allowlist, 5 or 10 rounds, 15 seconds, four choices in SQL. Mirror with Zod.",
+  "outcome": "Validated defaults",
+  "acceptance": "Omitted options yield ten rounds and Buzz is absent from the MVP preset. Unknown fields, unavailable packs and invalid values fail.",
+  "dependencies": [
+   "DB-009",
+   "FOUND-004"
+  ],
+  "priority": "Critical",
+  "type": "Backend",
+  "size": "S",
+  "scope": "Required"
+ },
+ {
+  "id": "DB-011",
+  "phase": 3,
+  "title": "Return safe room snapshots",
+  "description": "Project revision, server time, phase, roster and caller receipt. Expose prompt only while live and key plus totals only after settlement.",
+  "outcome": "Member snapshot RPC",
+  "acceptance": "Waiting and playing payload allowlists exclude future prompts, correctness, other answers and private metadata. Outsiders get no data.",
+  "dependencies": [
+   "DB-009"
+  ],
+  "priority": "Critical",
+  "type": "Backend",
+  "size": "M",
+  "scope": "Required"
+ },
+ {
+  "id": "DB-012",
+  "phase": 3,
+  "title": "Deduplicate retried commands",
+  "description": "Scope request UUID receipts to actor, operation and payload digest. Persist with mutation and bound retention.",
+  "outcome": "Replay contract",
+  "acceptance": "Identical retries return the same safe receipt after reauthorization. Changed payload with reused ID fails.",
+  "dependencies": [
+   "DB-009"
+  ],
+  "priority": "Critical",
+  "type": "Backend",
+  "size": "S",
+  "scope": "Required"
+ },
+ {
+  "id": "CONTENT-001",
+  "phase": 4,
+  "title": "Establish a rights ledger",
+  "description": "Track owner, evidence, permitted uses, territories, credits, review date and withdrawal status per item.",
+  "outcome": "Private clearance register",
+  "acceptance": "A missing grant or expired review blocks publication. Original writing has provenance too.",
+  "dependencies": [
+   "PROD-006"
+  ],
+  "priority": "High",
+  "type": "Product",
+  "size": "S",
+  "scope": "Required"
+ },
+ {
+  "id": "CONTENT-002",
+  "phase": 4,
+  "title": "Lint draft packs",
+  "description": "Validate version, work aliases, character links, spoiler level, language, factual source and normalized options before import.",
+  "outcome": "Offline pack checker",
+  "acceptance": "Reject duplicates, ambiguous aliases, missing metadata, fewer or more than four choices and anything except one key.",
+  "dependencies": [
+   "DB-005",
+   "CONTENT-001"
+  ],
+  "priority": "High",
+  "type": "Backend",
+  "size": "M",
+  "scope": "Required"
+ },
+ {
+  "id": "CONTENT-003",
+  "phase": 4,
+  "title": "Write the pilot deck",
+  "description": "Draft ten original fact questions across anime and TV with plausible distractors and verification notes.",
+  "outcome": "First playable pack",
+  "acceptance": "All ten pass lint and a second reading confirms exactly one defensible answer each.",
+  "dependencies": [
+   "CONTENT-002"
+  ],
+  "priority": "High",
+  "type": "Product",
+  "size": "S",
+  "scope": "Required"
+ },
+ {
+  "id": "CONTENT-004",
+  "phase": 4,
+  "title": "Publish reviewed versions",
+  "description": "Provide an operator-only CLI with dry run, atomic import, review flag and retirement by version. Keep keys outside web assets.",
+  "outcome": "Catalog publishing workflow",
+  "acceptance": "Bad row rolls back the batch. Reimport is idempotent and a browser cannot publish.",
+  "dependencies": [
+   "CONTENT-002",
+   "DB-008"
+  ],
+  "priority": "Critical",
+  "type": "Backend",
+  "size": "M",
+  "scope": "Required"
+ },
+ {
+  "id": "CONTENT-005",
+  "phase": 4,
+  "title": "Expand and playtest the deck",
+  "description": "Reach 30 reviewed text items. Check answer distribution, difficulty and spoilers with testers.",
+  "outcome": "Launch pack",
+  "acceptance": "Two distinct ten-question draws are possible without overlap. Correct or retire disputed items and record reviewer.",
+  "dependencies": [
+   "CONTENT-003",
+   "CONTENT-004"
+  ],
+  "priority": "High",
+  "type": "Product",
+  "size": "S",
+  "scope": "Required"
+ },
+ {
+  "id": "CONTENT-006",
+  "phase": 4,
+  "title": "Rehearse withdrawals",
+  "description": "Accept reports via a published address. Suspend flagged versions, exclude from draws and void affected live questions consistently.",
+  "outcome": "Takedown runbook and suspension switch",
+  "acceptance": "A simulated complaint removes the item from play, preserves audit evidence and requires approval to restore.",
+  "dependencies": [
+   "CONTENT-004",
+   "DB-006"
+  ],
+  "priority": "High",
+  "type": "Backend",
+  "size": "S",
+  "scope": "Required"
+ },
+ {
+  "id": "CONTENT-007",
+  "phase": 4,
+  "title": "Isolate private media",
+  "description": "Provision private buckets with operator-only writes. Issue short-lived read grants from a server handler after membership and live-round checks.",
+  "outcome": "Protected object delivery",
+  "acceptance": "Public listing, other-room access and future assets fail. Test expiry, withdrawal and cached copy handling.",
+  "dependencies": [
+   "CONTENT-006",
+   "DB-011"
+  ],
+  "priority": "High",
+  "type": "DevOps",
+  "size": "M",
+  "scope": "Optional"
+ },
+ {
+  "id": "CONTENT-008",
+  "phase": 4,
+  "title": "Prepare media derivatives",
+  "description": "Validate licensed audio duration, level, format and transcript. Resize approved images and posters, strip revealing names and tags.",
+  "outcome": "Reviewed media manifest",
+  "acceptance": "Voice, opening and image fixtures decode on target devices. Reject absent credits, unsafe labels and oversized files.",
+  "dependencies": [
+   "CONTENT-007"
+  ],
+  "priority": "High",
+  "type": "Backend",
+  "size": "S",
+  "scope": "Optional"
+ },
+ {
+  "id": "ROOM-001",
+  "phase": 5,
+  "title": "Allocate unique codes",
+  "description": "Generate zero-padded random digits inside the creation transaction. Retry only active-code conflicts up to five times.",
+  "outcome": "Private allocator",
+  "acceptance": "Forced collision retries successfully. Exhaustion returns a retryable error without a partial room.",
+  "dependencies": [
+   "DB-004"
+  ],
+  "priority": "Critical",
+  "type": "Backend",
+  "size": "S",
+  "scope": "Required"
+ },
+ {
+  "id": "ROOM-002",
+  "phase": 5,
+  "title": "Throttle room discovery",
+  "description": "Apply transactional quotas to create and join attempts per guest, including failures. Configure signup throttling and challenge escalation.",
+  "outcome": "Abuse guard",
+  "acceptance": "Burst tests return retry-after without revealing valid codes. Rejected attempts count even when no seat is created.",
+  "dependencies": [
+   "DB-002",
+   "DB-004"
+  ],
+  "priority": "Critical",
+  "type": "Backend",
+  "size": "S",
+  "scope": "Required"
+ },
+ {
+  "id": "ROOM-003",
+  "phase": 5,
+  "title": "Create room atomically",
+  "description": "Validate presets and profile, allocate code and insert room with ready-off host seat in one RPC.",
+  "outcome": "Creation receipt",
+  "acceptance": "Retry returns the same room and a failed seat insert leaves no code reserved.",
+  "dependencies": [
+   "ROOM-001",
+   "ROOM-002",
+   "DB-010",
+   "DB-012"
+  ],
+  "priority": "Critical",
+  "type": "Backend",
+  "size": "M",
+  "scope": "Required"
+ },
+ {
+  "id": "ROOM-004",
+  "phase": 5,
+  "title": "Join by code",
+  "description": "Lock the active lobby row, check eligibility and count seats before insertion. Resolve returning members first.",
+  "outcome": "Join RPC",
+  "acceptance": "Two users contesting seat eight yield one success. Existing guest resumes during play and newcomers cannot enter.",
+  "dependencies": [
+   "ROOM-002",
+   "DB-009",
+   "DB-012"
+  ],
+  "priority": "Critical",
+  "type": "Backend",
+  "size": "M",
+  "scope": "Required"
+ },
+ {
+  "id": "ROOM-005",
+  "phase": 5,
+  "title": "Connect create form",
+  "description": "Collect nickname and defaults, establish guest session and navigate using returned room UUID.",
+  "outcome": "Host entry screen",
+  "acceptance": "Double click sends one logical request. Refresh shows the same host and copyable six digits.",
+  "dependencies": [
+   "ROOM-003",
+   "UX-003",
+   "DB-011"
+  ],
+  "priority": "High",
+  "type": "Frontend",
+  "size": "S",
+  "scope": "Required"
+ },
+ {
+  "id": "ROOM-006",
+  "phase": 5,
+  "title": "Recover creation errors",
+  "description": "Map quota, invalid settings, timeout and collision exhaustion to actionable states.",
+  "outcome": "Create failure paths",
+  "acceptance": "Retry after unknown commit uses the original request ID. Edited input uses a new ID and retains name.",
+  "dependencies": [
+   "ROOM-005",
+   "UX-005"
+  ],
+  "priority": "High",
+  "type": "Frontend",
+  "size": "S",
+  "scope": "Required"
+ },
+ {
+  "id": "ROOM-007",
+  "phase": 5,
+  "title": "Connect join form",
+  "description": "Use a numeric keyboard with text input, paste normalization and a generic unavailable-room response.",
+  "outcome": "Guest entry screen",
+  "acceptance": "Valid leading-zero code opens the lobby. Malformed input, offline and full-room paths allow safe retry.",
+  "dependencies": [
+   "ROOM-004",
+   "UX-005",
+   "DB-011"
+  ],
+  "priority": "High",
+  "type": "Frontend",
+  "size": "S",
+  "scope": "Required"
+ },
+ {
+  "id": "ROOM-008",
+  "phase": 5,
+  "title": "Persist readiness and settings",
+  "description": "Allow self-ready and host-only preset edits in lobby under room lock. Reset readiness on changes.",
+  "outcome": "Lobby command pair",
+  "acceptance": "Non-host settings fail, stale revisions conflict and changing mode clears all ready flags.",
+  "dependencies": [
+   "DB-010",
+   "DB-012"
+  ],
+  "priority": "High",
+  "type": "Backend",
+  "size": "S",
+  "scope": "Required"
+ },
+ {
+  "id": "ROOM-009",
+  "phase": 5,
+  "title": "Render the waiting room",
+  "description": "Show ordered seats, self, host, ready count, code sharing and settings from the snapshot. Refresh manually until live sync lands.",
+  "outcome": "Interactive lobby",
+  "acceptance": "Two browsers see consistent settings after refresh. Start is unavailable until 2–8 seats are ready and only host sees it.",
+  "dependencies": [
+   "ROOM-005",
+   "ROOM-007",
+   "ROOM-008"
+  ],
+  "priority": "High",
+  "type": "Frontend",
+  "size": "M",
+  "scope": "Required"
+ },
+ {
+  "id": "ROOM-010",
+  "phase": 5,
+  "title": "Lease seats and transfer host",
+  "description": "Heartbeat every 10 seconds, hold disconnected seats for 30 seconds, transfer to earliest connected seat under lock on expiry or explicit exit.",
+  "outcome": "Leave and takeover RPC",
+  "acceptance": "Concurrent takeovers yield one host. Returning old host retains only player rights. Frozen match seats survive disconnection.",
+  "dependencies": [
+   "ROOM-004",
+   "ROOM-008"
+  ],
+  "priority": "High",
+  "type": "Backend",
+  "size": "M",
+  "scope": "Required"
+ },
+ {
+  "id": "ROOM-011",
+  "phase": 5,
+  "title": "Expire abandoned rooms",
+  "description": "Check inactivity on access and run a daily cleanup for expired rooms, receipts and orphan guests under retention policy.",
+  "outcome": "Idempotent expiry job",
+  "acceptance": "After 30 minutes without heartbeats room access stops and code is reusable. Repeat cleanup spares active matches.",
+  "dependencies": [
+   "ROOM-010"
+  ],
+  "priority": "High",
+  "type": "Backend",
+  "size": "S",
+  "scope": "Required"
+ },
+ {
+  "id": "GAME-001",
+  "phase": 6,
+  "title": "Specify transition guards",
+  "description": "Document lobby → countdown → answering → reveal → countdown or finished, plus void and abandoned branches.",
+  "outcome": "Transition fixture table",
+  "acceptance": "Each edge has a caller, lock order, deadline, revision effect and replay result for the no-Buzz MVP. No client chooses next phase. Leave a future extension point for Buzz.",
+  "dependencies": [
+   "PROD-002",
+   "PROD-004"
+  ],
+  "priority": "Critical",
+  "type": "Product",
+  "size": "S",
+  "scope": "Required"
+ },
+ {
+  "id": "GAME-002",
+  "phase": 6,
+  "title": "Start a frozen match",
+  "description": "Lock lobby, verify host, readiness, fresh leases and eligible pool. Snapshot roster and sample published versions without replacement.",
+  "outcome": "Start RPC",
+  "acceptance": "Concurrent starts create one match. Short pool gives recoverable error. First start is scheduled three seconds ahead.",
+  "dependencies": [
+   "GAME-001",
+   "ROOM-008",
+   "CONTENT-004",
+   "DB-012",
+   "ROOM-010"
+  ],
+  "priority": "Critical",
+  "type": "Backend",
+  "size": "M",
+  "scope": "Required"
+ },
+ {
+  "id": "GAME-003",
+  "phase": 6,
+  "title": "Advance due phases",
+  "description": "Provide member-callable advance using database time and expected revision. Open due rounds, schedule fresh countdowns after five-second reveals and stop on last round.",
+  "outcome": "Idempotent phase driver",
+  "acceptance": "Early calls do nothing. Two simultaneous advances move once. Late wake never skips an unseen set of questions. Settlement is required to reveal.",
+  "dependencies": [
+   "GAME-002",
+   "DB-011"
+  ],
+  "priority": "Critical",
+  "type": "Backend",
+  "size": "M",
+  "scope": "Required"
+ },
+ {
+  "id": "GAME-004",
+  "phase": 6,
+  "title": "Align countdown and prompt",
+  "description": "Estimate server offset using lowest round-trip sample of three. Fetch active prompt at start and drive remaining time from monotonic elapsed time.",
+  "outcome": "Round screen and deadline clock",
+  "acceptance": "Clock edits do not extend play. Late join to a resumed seat uses remaining time and background return resamples.",
+  "dependencies": [
+   "GAME-003",
+   "ROOM-009",
+   "UX-004"
+  ],
+  "priority": "High",
+  "type": "Frontend",
+  "size": "M",
+  "scope": "Required"
+ },
+ {
+  "id": "GAME-005",
+  "phase": 6,
+  "title": "Commit immutable answers",
+  "description": "Lock room then round, sample database time after locking, check actor, current round, open window and choice membership. Persist first accepted selection.",
+  "outcome": "Submit RPC and private receipt",
+  "acceptance": "Foreign choice, early, late and second submissions fail. No update or delete API exists. Receipt never reveals correctness.",
+  "dependencies": [
+   "GAME-003",
+   "DB-007"
+  ],
+  "priority": "Critical",
+  "type": "Backend",
+  "size": "M",
+  "scope": "Required"
+ },
+ {
+  "id": "GAME-006",
+  "phase": 6,
+  "title": "Arbitrate Buzz",
+  "description": "Post-MVP only. Serialize concurrent Buzz claims, enforce one claim and one short answer window, and keep normal answers available to other players.",
+  "outcome": "Atomic claim RPC",
+  "acceptance": "Future-mode tests prove one atomic winner, safe expiry and no effect on the MVP path.",
+  "dependencies": [
+   "GAME-005"
+  ],
+  "priority": "Low",
+  "type": "Backend",
+  "size": "M",
+  "scope": "Later"
+ },
+ {
+  "id": "GAME-007",
+  "phase": 6,
+  "title": "Calculate round awards",
+  "description": "Calculate the shared MVP award from the immutable server receipt, private key and integer thresholds. Keep the scoring function extensible for future bonuses.",
+  "outcome": "Pure SQL scoring function",
+  "acceptance": "Correct answers at 4 seconds yield 800, wrong and unanswered yield 0, exact 3/6/10/15 second boundaries follow PROD-002, and no Buzz bonus is applied in MVP.",
+  "dependencies": [
+   "GAME-005"
+  ],
+  "priority": "Critical",
+  "type": "Database",
+  "size": "S",
+  "scope": "Required"
+ },
+ {
+  "id": "GAME-008",
+  "phase": 6,
+  "title": "Settle and reveal once",
+  "description": "At deadline write one ledger row per seat and round including missing answers, then expose solution and cumulative ranks in the same commit.",
+  "outcome": "Transactional settlement attached to advance",
+  "acceptance": "Retries cannot double awards. Voids give everyone zero without exposing withdrawn content. Ties share rank.",
+  "dependencies": [
+   "GAME-007",
+   "CONTENT-006"
+  ],
+  "priority": "Critical",
+  "type": "Backend",
+  "size": "M",
+  "scope": "Required"
+ },
+ {
+  "id": "GAME-009",
+  "phase": 6,
+  "title": "Connect choice and Buzz controls",
+  "description": "Connect four-choice answer controls with request IDs, pending and locked states. Keep the panel independent from future Buzz controls.",
+  "outcome": "Playable input panel",
+  "acceptance": "Lost acknowledgement reconciles from own receipt. Losing Buzz preserves selection access and expired winner sees zero at reveal.",
+  "dependencies": [
+   "GAME-004"
+  ],
+  "priority": "Low",
+  "type": "Frontend",
+  "size": "M",
+  "scope": "Later"
+ },
+ {
+  "id": "GAME-010",
+  "phase": 6,
+  "title": "Present reveal and results",
+  "description": "Show the solution, own award, totals and next countdown. At finish show shared winners, full standings and leave action.",
+  "outcome": "Reveal and final views",
+  "acceptance": "Ten rounds end without round eleven. Refresh restores identical final ranks and no active controls.",
+  "dependencies": [
+   "GAME-008",
+   "GAME-009"
+  ],
+  "priority": "High",
+  "type": "Frontend",
+  "size": "S",
+  "scope": "Required"
+ },
+ {
+  "id": "GAME-011",
+  "phase": 6,
+  "title": "Drive progression from any seat",
+  "description": "Wire host start, per-seat deadline wakeups and stale-revision refresh to the phase driver. Stop timers on exit.",
+  "outcome": "Complete manual-refresh match loop",
+  "acceptance": "A non-host can advance after host closes. Duplicate timers produce one reveal. Finished games stop requesting advances.",
+  "dependencies": [
+   "GAME-010"
+  ],
+  "priority": "High",
+  "type": "Frontend",
+  "size": "S",
+  "scope": "Required"
+ },
+ {
+  "id": "MODE-001",
+  "phase": 7,
+  "title": "Register the text quiz",
+  "description": "Dispatch versioned question kinds through a typed renderer registry. Bind quiz prompt and four option IDs to shared controls and server validator.",
+  "outcome": "Anime & Series Quiz adapter",
+  "acceptance": "Approved work, character and story questions play end to end. Unknown versions fail closed before start.",
+  "dependencies": [
+   "GAME-011",
+   "CONTENT-003"
+  ],
+  "priority": "Critical",
+  "type": "Frontend",
+  "size": "M",
+  "scope": "Required"
+ },
+ {
+  "id": "MODE-002",
+  "phase": 7,
+  "title": "Prepare synchronized playback",
+  "description": "Unlock audio on ready gesture, preflight formats with neutral media and offer text-only fallback before match. Void a round for verified delivery failure. A single client failure cannot cancel play.",
+  "outcome": "Media controller and readiness check",
+  "acceptance": "Safari and Chrome handle blocked autoplay, slow loads and background resume. No early clip access or individual time extension.",
+  "dependencies": [
+   "MODE-001",
+   "CONTENT-008"
+  ],
+  "priority": "High",
+  "type": "Frontend",
+  "size": "M",
+  "scope": "Optional"
+ },
+ {
+  "id": "MODE-003",
+  "phase": 7,
+  "title": "Add OP Battle",
+  "description": "Render cleared opening or ending clips with four series. Require a work target and validate its option ID against the version key.",
+  "outcome": "Selectable audio pack",
+  "acceptance": "Ten approved items pass playback gates. Ambiguous franchise editions fail import. Disable pack if rights lapse.",
+  "dependencies": [
+   "MODE-002"
+  ],
+  "priority": "Medium",
+  "type": "Frontend",
+  "size": "M",
+  "scope": "Optional"
+ },
+ {
+  "id": "MODE-004",
+  "phase": 7,
+  "title": "Add Who’s Talking?",
+  "description": "Pair original or cleared dialogue and voice prompts with four character IDs. Require work context for namesakes.",
+  "outcome": "Selectable character pack",
+  "acceptance": "Text and audio fixtures resolve exactly one character. Transcript and metadata never disclose target name.",
+  "dependencies": [
+   "MODE-002"
+  ],
+  "priority": "Medium",
+  "type": "Frontend",
+  "size": "M",
+  "scope": "Optional"
+ },
+ {
+  "id": "MODE-005",
+  "phase": 7,
+  "title": "Enable image prompts",
+  "description": "Render approved responsive stills with neutral descriptions and equivalent clues. Validate work or character target type.",
+  "outcome": "Image quiz variant",
+  "acceptance": "Broken asset follows void policy. Cropping, alt text and filenames never identify the correct option.",
+  "dependencies": [
+   "MODE-001",
+   "CONTENT-008"
+  ],
+  "priority": "Medium",
+  "type": "Frontend",
+  "size": "S",
+  "scope": "Optional"
+ },
+ {
+  "id": "MODE-006",
+  "phase": 7,
+  "title": "Prove adapter isolation",
+  "description": "Add a test-only prompt kind through registry, publisher schema and validation hooks.",
+  "outcome": "Extension guide with contract test",
+  "acceptance": "New fixture completes a round without changes to lobby, transitions or scoring.",
+  "dependencies": [
+   "MODE-001"
+  ],
+  "priority": "Low",
+  "type": "Testing",
+  "size": "S",
+  "scope": "Optional"
+ },
+ {
+  "id": "SYNC-001",
+  "phase": 8,
+  "title": "Authorize private channels",
+  "description": "Disable public room channels. Require active membership via realtime.messages read policy for exact UUID topic. Deny browser broadcasts.",
+  "outcome": "Private subscription policy",
+  "acceptance": "Member can subscribe, outsider cannot read or publish. Revoked users cannot refetch state even on lingering sockets.",
+  "dependencies": [
+   "DB-009"
+  ],
+  "priority": "Critical",
+  "type": "Database",
+  "size": "M",
+  "scope": "Required"
+ },
+ {
+  "id": "SYNC-002",
+  "phase": 8,
+  "title": "Publish revision hints",
+  "description": "Increment room revision with visible mutations and send private database broadcasts containing revision and room ID only. Rotate topic epoch on removal.",
+  "outcome": "Ordered invalidation contract",
+  "acceptance": "Rolled-back changes send nothing. Heartbeats and private selections cause no noisy fanout. Old topics stop receiving events.",
+  "dependencies": [
+   "SYNC-001",
+   "DB-011",
+   "ROOM-008"
+  ],
+  "priority": "Critical",
+  "type": "Backend",
+  "size": "M",
+  "scope": "Required"
+ },
+ {
+  "id": "SYNC-003",
+  "phase": 8,
+  "title": "Reconcile socket updates",
+  "description": "Subscribe before fetching, coalesce newer revisions and discard stale responses. Refresh on gaps, visibility and reconnect.",
+  "outcome": "Single room subscription hook",
+  "acceptance": "Dropped, repeated and reversed hints converge on latest snapshot. Route changes remove listeners.",
+  "dependencies": [
+   "SYNC-002",
+   "ROOM-009"
+  ],
+  "priority": "Critical",
+  "type": "Frontend",
+  "size": "M",
+  "scope": "Required"
+ },
+ {
+  "id": "SYNC-004",
+  "phase": 8,
+  "title": "Restore disconnected seats",
+  "description": "Refresh Auth, resume by room UUID, heartbeat, resubscribe and replay only pending command IDs after checking receipt. Back off with jitter.",
+  "outcome": "Recovery flow and host badge",
+  "acceptance": "Reconnect within grace preserves answer and score. Missing identity cannot reclaim by name. Transfer updates controls.",
+  "dependencies": [
+   "SYNC-003",
+   "ROOM-010",
+   "GAME-011"
+  ],
+  "priority": "High",
+  "type": "Frontend",
+  "size": "M",
+  "scope": "Required"
+ },
+ {
+  "id": "SYNC-005",
+  "phase": 8,
+  "title": "Bound fallback traffic",
+  "description": "While socket is unhealthy poll snapshots every two seconds with jitter. Wake at deadlines regardless of hints and stop on terminal state.",
+  "outcome": "Degraded network mode",
+  "acceptance": "Socket outage still permits full play while HTTP works. Offline clients freeze controls and recovery cancels polling.",
+  "dependencies": [
+   "SYNC-004"
+  ],
+  "priority": "High",
+  "type": "Frontend",
+  "size": "M",
+  "scope": "Required"
+ },
+ {
+  "id": "SYNC-006",
+  "phase": 8,
+  "title": "Limit in-game traffic",
+  "description": "Budget commands by guest and room. Coalesce advance retries, isolate heartbeats and cap malformed submissions. Log counts without payloads.",
+  "outcome": "Runtime quotas and metrics",
+  "acceptance": "One noisy guest receives throttling while seven legitimate seats can still submit and progress.",
+  "dependencies": [
+   "GAME-006",
+   "ROOM-002",
+   "SYNC-002"
+  ],
+  "priority": "High",
+  "type": "Backend",
+  "size": "M",
+  "scope": "Required"
+ },
+ {
+  "id": "SYNC-007",
+  "phase": 8,
+  "title": "Instrument synchronization",
+  "description": "Record anonymized round start skew, round-trip times, revision lag and recovery durations in a test harness.",
+  "outcome": "Latency report by device",
+  "acceptance": "Distinguish scheduled start from rendered prompt and compare p95 to pilot targets under simulated delay.",
+  "dependencies": [
+   "SYNC-005",
+   "MODE-001"
+  ],
+  "priority": "High",
+  "type": "Testing",
+  "size": "S",
+  "scope": "Required"
+ },
+ {
+  "id": "QA-001",
+  "phase": 9,
+  "title": "Test rules at boundaries",
+  "description": "Table-test scoring SQL and UI countdown fixtures at each threshold ±1 ms including winner deadline.",
+  "outcome": "Automated rule suite",
+  "acceptance": "All edges match signed examples, including exact close, voids, wrong and absent answers.",
+  "dependencies": [
+   "GAME-007"
+  ],
+  "priority": "High",
+  "type": "Testing",
+  "size": "S",
+  "scope": "Required"
+ },
+ {
+  "id": "QA-002",
+  "phase": 9,
+  "title": "Verify row and room isolation",
+  "description": "Run local SQL and API tests as guest, other room, host, departed user and editor. Include channel read and send attempts.",
+  "outcome": "Permission regression suite",
+  "acceptance": "No actor gains raw answer access, modifies another seat or bypasses a host guard. Denied joins reveal no roster.",
+  "dependencies": [
+   "SYNC-001",
+   "ROOM-004",
+   "ROOM-008",
+   "CONTENT-004"
+  ],
+  "priority": "Critical",
+  "type": "Testing",
+  "size": "M",
+  "scope": "Required"
+ },
+ {
+  "id": "QA-003",
+  "phase": 9,
+  "title": "Race room creation and joins",
+  "description": "Launch concurrent creates, force duplicate codes and retry requests, then race final seat, starts and transfers.",
+  "outcome": "Concurrency integration suite",
+  "acceptance": "No duplicate active code, orphan, extra seat, split host or duplicate session over 100 runs.",
+  "dependencies": [
+   "GAME-002",
+   "ROOM-001"
+  ],
+  "priority": "High",
+  "type": "Testing",
+  "size": "M",
+  "scope": "Required"
+ },
+ {
+  "id": "QA-004",
+  "phase": 9,
+  "title": "Stress settlement and answer submission",
+  "description": "Use eight authenticated clients to race submissions, deadline advancement and retries without Buzz.",
+  "outcome": "Contention regression suite",
+  "acceptance": "100 runs yield immutable answers, exactly one award per player per round and no stalled settlement. Keep a separate post-MVP Buzz race suite.",
+  "dependencies": [
+   "GAME-008"
+  ],
+  "priority": "Critical",
+  "type": "Testing",
+  "size": "M",
+  "scope": "Required"
+ },
+ {
+  "id": "QA-005",
+  "phase": 9,
+  "title": "Inspect pre-reveal data",
+  "description": "Audit network responses, rendered markup, build output, logs, storage paths and socket frames as a player. Try forged timer and point fields.",
+  "outcome": "Leak and tamper review",
+  "acceptance": "No hidden key, upcoming deck or peer choice appears. Manipulated requests never change deadlines or totals.",
+  "dependencies": [
+   "MODE-001",
+   "SYNC-003",
+   "SYNC-006"
+  ],
+  "priority": "Critical",
+  "type": "Testing",
+  "size": "M",
+  "scope": "Required"
+ },
+ {
+  "id": "QA-006",
+  "phase": 9,
+  "title": "Automate full matches",
+  "description": "Run isolated browser contexts for two and eight players from home through results with Buzz excluded from the MVP.",
+  "outcome": "Repeatable end-to-end games",
+  "acceptance": "All clients agree on every reveal and final totals. Reload during results restores winners.",
+  "dependencies": [
+   "MODE-001",
+   "SYNC-005",
+   "CONTENT-005",
+   "ROOM-006"
+  ],
+  "priority": "High",
+  "type": "Testing",
+  "size": "M",
+  "scope": "Required"
+ },
+ {
+  "id": "QA-007",
+  "phase": 9,
+  "title": "Exercise outage recovery",
+  "description": "Interrupt host during countdown, disconnect winner, background a phone, drop hints and return after grace.",
+  "outcome": "Recovery test matrix",
+  "acceptance": "No stalled live match with an online seat, reopened answer or duplicate award. All-offline expiry is deterministic.",
+  "dependencies": [
+   "SYNC-005",
+   "ROOM-011",
+   "GAME-008"
+  ],
+  "priority": "High",
+  "type": "Testing",
+  "size": "M",
+  "scope": "Required"
+ },
+ {
+  "id": "QA-008",
+  "phase": 9,
+  "title": "Check mobile accessibility",
+  "description": "Run keyboard, screen reader, zoom, touch and reduced-motion passes on desktop Chrome and Firefox, iOS Safari and Android Chrome.",
+  "outcome": "Device checklist with issue evidence",
+  "acceptance": "At 320px no clipped actions. Focus follows phases, timer announcements are bounded and meaning survives grayscale.",
+  "dependencies": [
+   "MODE-001",
+   "UX-005"
+  ],
+  "priority": "High",
+  "type": "Testing",
+  "size": "M",
+  "scope": "Required"
+ },
+ {
+  "id": "QA-009",
+  "phase": 9,
+  "title": "Load-test the pilot envelope",
+  "description": "Run approved staging load with eight full rooms for ten rounds. Capture lock waits, prompt skew, message counts and projected spend.",
+  "outcome": "Capacity and cost report",
+  "acceptance": "Meet pilot budgets below or lower admission and repeat. No inconsistent totals or lost acknowledged writes.",
+  "dependencies": [
+   "SYNC-007",
+   "SYNC-006"
+  ],
+  "priority": "High",
+  "type": "Testing",
+  "size": "M",
+  "scope": "Required"
+ },
+ {
+  "id": "QA-010",
+  "phase": 9,
+  "title": "Automate regression gates",
+  "description": "Add local Supabase reset, SQL tests and two-browser smoke to CI. Schedule heavier contention runs before release.",
+  "outcome": "Repeatable release job",
+  "acceptance": "Broken policy or scoring fixture blocks release. Archive sanitized results only.",
+  "dependencies": [
+   "QA-001",
+   "QA-002",
+   "QA-003",
+   "QA-004",
+   "QA-006",
+   "FOUND-006"
+  ],
+  "priority": "High",
+  "type": "DevOps",
+  "size": "S",
+  "scope": "Required"
+ },
+ {
+  "id": "QA-011",
+  "phase": 9,
+  "title": "Run a blind pilot",
+  "description": "Observe five friend groups using only in-app guidance. Run manual checklist below and log confusion and disputes.",
+  "outcome": "Go or fix report",
+  "acceptance": "All mandatory checks pass, pilot targets met and no unresolved critical or high defect remains.",
+  "dependencies": [
+   "QA-005",
+   "QA-007",
+   "QA-008",
+   "QA-009",
+   "QA-010"
+  ],
+  "priority": "High",
+  "type": "Testing",
+  "size": "S",
+  "scope": "Required"
+ },
+ {
+  "id": "QA-012",
+  "phase": 9,
+  "title": "Qualify media modes",
+  "description": "Test each enabled pack with blocked playback, headset changes, revoked assets and slow connections across mobile browsers.",
+  "outcome": "Pack-specific approval sheet",
+  "acceptance": "Only rights-cleared packs meeting skew targets are enabled. Failed packs remain hidden.",
+  "dependencies": [
+   "MODE-003",
+   "MODE-004",
+   "MODE-005",
+   "QA-008"
+  ],
+  "priority": "Medium",
+  "type": "Testing",
+  "size": "M",
+  "scope": "Optional"
+ },
+ {
+  "id": "SHIP-001",
+  "phase": 10,
+  "title": "Provision production isolation",
+  "description": "Choose region near initial players. Configure separate live project, operator MFA, Auth limits, quotas and spend alerts.",
+  "outcome": "Production inventory",
+  "acceptance": "Live keys differ from preview, alerts reach operator and guest sign-in protection works.",
+  "dependencies": [
+   "FOUND-003",
+   "PROD-005"
+  ],
+  "priority": "High",
+  "type": "DevOps",
+  "size": "S",
+  "scope": "Required"
+ },
+ {
+  "id": "SHIP-002",
+  "phase": 10,
+  "title": "Prepare hosting and DNS",
+  "description": "Connect Node-compatible Next hosting to release branch. Configure domain, HTTPS, redirect allowlist and separate build environments.",
+  "outcome": "Gated production URL",
+  "acceptance": "Preview points to staging. Direct room refresh works over TLS and client bundles contain only public config.",
+  "dependencies": [
+   "SHIP-001",
+   "FOUND-006"
+  ],
+  "priority": "High",
+  "type": "DevOps",
+  "size": "S",
+  "scope": "Required"
+ },
+ {
+  "id": "SHIP-003",
+  "phase": 10,
+  "title": "Rehearse migrations and rollback",
+  "description": "Apply versioned migrations to staging from empty and prior release. Use additive changes, backup before cutover and document forward fixes.",
+  "outcome": "Ordered release runbook",
+  "acceptance": "Old client safely rejects unsupported snapshots. Previous app can run after migration and rollback drill succeeds.",
+  "dependencies": [
+   "QA-010",
+   "ROOM-011"
+  ],
+  "priority": "High",
+  "type": "DevOps",
+  "size": "M",
+  "scope": "Required"
+ },
+ {
+  "id": "SHIP-004",
+  "phase": 10,
+  "title": "Prove recovery",
+  "description": "Choose backup cadence and retention. Restore a database copy into isolation and separately recover original content files and grants.",
+  "outcome": "Timed restore record",
+  "acceptance": "Meet recovery targets, verify row counts and RLS and ensure withdrawn items remain disabled before reopening.",
+  "dependencies": [
+   "SHIP-001",
+   "SHIP-003"
+  ],
+  "priority": "High",
+  "type": "DevOps",
+  "size": "M",
+  "scope": "Required"
+ },
+ {
+  "id": "SHIP-005",
+  "phase": 10,
+  "title": "Enable operational alerts",
+  "description": "Track RPC errors, settlement lag, socket failures, Auth spikes and spend with provider logs and a redacted error boundary.",
+  "outcome": "Operator dashboard and escalation notes",
+  "acceptance": "Synthetic failure reaches operator. Samples contain no tokens, room codes, names, answers or raw media URLs.",
+  "dependencies": [
+   "SHIP-002",
+   "SYNC-006"
+  ],
+  "priority": "High",
+  "type": "DevOps",
+  "size": "S",
+  "scope": "Required"
+ },
+ {
+  "id": "SHIP-006",
+  "phase": 10,
+  "title": "Publish privacy and support",
+  "description": "Document guest storage, deletion window, support and rights contact. Review audience, region and analytics consent before opening.",
+  "outcome": "Published notices",
+  "acceptance": "Test report reaches monitored inbox. Cleanup schedule matches notice and no optional tracking runs by default.",
+  "dependencies": [
+   "ROOM-011",
+   "CONTENT-006"
+  ],
+  "priority": "Medium",
+  "type": "Product",
+  "size": "S",
+  "scope": "Required"
+ },
+ {
+  "id": "SHIP-007",
+  "phase": 10,
+  "title": "Measure the funnel",
+  "description": "Aggregate consent-appropriate create, join, start and finish counts without persistent guest identifiers.",
+  "outcome": "Weekly completion summary",
+  "acceptance": "Synthetic completed game increments each stage once and opt-out behaves as documented.",
+  "dependencies": [
+   "SHIP-006",
+   "SHIP-005"
+  ],
+  "priority": "Low",
+  "type": "DevOps",
+  "size": "S",
+  "scope": "Optional"
+ },
+ {
+  "id": "SHIP-008",
+  "phase": 10,
+  "title": "Deploy behind pilot gate",
+  "description": "Take backup, apply reviewed migrations and grants, load approved text pack and deploy tested build. Keep media buckets private or absent.",
+  "outcome": "Release candidate on live domain",
+  "acceptance": "Check schema versions, quotas, live origin and feature flags. No test accounts, public assets or draft rows exposed.",
+  "dependencies": [
+   "QA-011",
+   "SHIP-004",
+   "SHIP-005",
+   "SHIP-006"
+  ],
+  "priority": "Critical",
+  "type": "DevOps",
+  "size": "M",
+  "scope": "Required"
+ },
+ {
+  "id": "SHIP-009",
+  "phase": 10,
+  "title": "Smoke-test live rooms",
+  "description": "Use two clean devices for code join, answer submission, reconnect and ten rounds. Check outsider denial and alerts, then expire test data.",
+  "outcome": "Signed production smoke report",
+  "acceptance": "Results agree, private data stays private and support path works. On failure keep gate closed and follow rollback runbook.",
+  "dependencies": [
+   "SHIP-008"
+  ],
+  "priority": "Critical",
+  "type": "Testing",
+  "size": "S",
+  "scope": "Required"
+ },
+ {
+  "id": "SHIP-010",
+  "phase": 10,
+  "title": "Open private play",
+  "description": "Review recorded gates, open gradually to invited groups and monitor first hour against pilot thresholds.",
+  "outcome": "Launch log and named responder",
+  "acceptance": "Record release version, health and go decision. Pause new rooms on leakage, inconsistent results or sustained budget breach.",
+  "dependencies": [
+   "SHIP-009"
+  ],
+  "priority": "Critical",
+  "type": "Product",
+  "size": "S",
+  "scope": "Required"
+ },
+ {
+  "id": "NEXT-001",
+  "phase": 11,
+  "title": "Retain opt-in history",
+  "description": "After privacy review link consenting guests to durable accounts and store finished summaries under owner policies.",
+  "outcome": "Private match history",
+  "acceptance": "Account deletion removes linked summaries and other players cannot read history.",
+  "dependencies": [
+   "SHIP-010"
+  ],
+  "priority": "Medium",
+  "type": "Backend",
+  "size": "S",
+  "scope": "Later"
+ },
+ {
+  "id": "NEXT-002",
+  "phase": 11,
+  "title": "Show personal statistics",
+  "description": "Aggregate played, wins and accuracy from completed eligible rounds only.",
+  "outcome": "Personal stats view",
+  "acceptance": "Voids and retries never inflate totals. Empty history explains how to start.",
+  "dependencies": [
+   "NEXT-001"
+  ],
+  "priority": "Medium",
+  "type": "Frontend",
+  "size": "M",
+  "scope": "Later"
+ },
+ {
+  "id": "NEXT-003",
+  "phase": 11,
+  "title": "Award achievements",
+  "description": "Define first-win and perfect-round predicates with unique account and achievement pairs.",
+  "outcome": "Badge records",
+  "acceptance": "Reprocessing the same match never duplicates an award.",
+  "dependencies": [
+   "NEXT-002"
+  ],
+  "priority": "Low",
+  "type": "Backend",
+  "size": "S",
+  "scope": "Later"
+ },
+ {
+  "id": "NEXT-004",
+  "phase": 11,
+  "title": "Connect friends",
+  "description": "Support mutual invite, accept, block and remove with private relationship policies.",
+  "outcome": "Consent-based friends list",
+  "acceptance": "Blocked accounts cannot send invites or read presence.",
+  "dependencies": [
+   "NEXT-001"
+  ],
+  "priority": "Low",
+  "type": "Frontend",
+  "size": "M",
+  "scope": "Later"
+ },
+ {
+  "id": "NEXT-005",
+  "phase": 11,
+  "title": "Trial public matchmaking",
+  "description": "Define moderation, reporting, safe names and queue expiry. Pilot opt-in pairing behind a separate flag.",
+  "outcome": "Moderated queue experiment",
+  "acceptance": "Two willing users match once. Cancellation, reports and blocking work before wider access.",
+  "dependencies": [
+   "NEXT-004"
+  ],
+  "priority": "Low",
+  "type": "Product",
+  "size": "M",
+  "scope": "Later"
+ },
+ {
+  "id": "NEXT-006",
+  "phase": 11,
+  "title": "Offer custom rooms",
+  "description": "Expose approved timing presets and pack filters with server pool validation.",
+  "outcome": "Custom setup panel",
+  "acceptance": "Unsupported combinations cannot start and changing presets resets readiness.",
+  "dependencies": [
+   "SHIP-010"
+  ],
+  "priority": "Medium",
+  "type": "Frontend",
+  "size": "M",
+  "scope": "Later"
+ },
+ {
+  "id": "NEXT-007",
+  "phase": 11,
+  "title": "Pilot rankings",
+  "description": "Define eligible competitive matches, tie policy, opt-in and abuse review before exposing a seasonal board.",
+  "outcome": "Limited ranking beta",
+  "acceptance": "Private friend games are excluded and disputed scores can be hidden.",
+  "dependencies": [
+   "NEXT-002",
+   "NEXT-005"
+  ],
+  "priority": "Low",
+  "type": "Backend",
+  "size": "M",
+  "scope": "Later"
+ },
+ {
+  "id": "NEXT-008",
+  "phase": 11,
+  "title": "Expand the catalog",
+  "description": "Review demand for another language or franchise. Commission and validate one new original text deck.",
+  "outcome": "Reviewed expansion",
+  "acceptance": "Ten items pass rights, language and factual review and can be retired independently.",
+  "dependencies": [
+   "SHIP-010"
+  ],
+  "priority": "Medium",
+  "type": "Product",
+  "size": "S",
+  "scope": "Later"
+ },
+ {
+  "id": "NEXT-009",
+  "phase": 11,
+  "title": "Trial a new mode",
+  "description": "Prototype an original clue ladder using timed text hints with a shared round deadline.",
+  "outcome": "Flagged adapter",
+  "acceptance": "No future hint leaks and normal scoring and recovery tests still pass.",
+  "dependencies": [
+   "SHIP-010",
+   "MODE-006"
+  ],
+  "priority": "Low",
+  "type": "Frontend",
+  "size": "M",
+  "scope": "Later"
+ }
+]
+const phases=['Product definition','Foundation','UX & design','Backend & data','Content','Multiplayer lobby','Game engine','Game modes','Realtime reliability','Testing & quality','Deployment','Post-MVP']
+const risks=[
+['Round start drift','Medium','High','Resample clocks and measure rendered spread. Hold launch above 500 ms p95.','GAME-004 SYNC-007 QA-009'],
+['Audio blocked or late','High','High','Require a gesture, test devices and withhold packs that miss the shared window.','MODE-002 QA-012'],
+['Lost connection','High','High','Reserve seats, re-read state and fail over from socket to HTTP. Test host loss.','ROOM-010 SYNC-004 SYNC-005'],
+['Concurrent Buzz','High','High','Lock and enforce unique winner. Stop rollout on any duplicate award.','GAME-006 QA-004'],
+['Quota or spend spike','Medium','High','Measure fanout, storage egress, active guests and connections. Alert at 80% and cap invitations.','QA-009 SHIP-001 SHIP-005'],
+['Missing rights','High','High','Block unclear grants. Suspend on credible complaint and replace with original text.','CONTENT-001 CONTENT-006'],
+['Ambiguous question','Medium','Medium','Check aliases and editions, require review and retire disputed versions.','CONTENT-002 CONTENT-005'],
+['Cheating or answer leak','Medium','High','Deny raw reads and inspect snapshots and bundles. Pause immediately if a key leaks. External lookups remain possible.','DB-008 DB-011 QA-005'],
+['Room code guessing','Medium','High','Treat codes as short invitations. Throttle attempts and monitor guest churn.','ROOM-002 SYNC-006'],
+['Scope expansion','High','Medium','Freeze text release. Move new formats behind separate pack gates.','PROD-001 MODE-001'],
+['Migration failure','Low','High','Rehearse restore and keep previous client compatible. Target ≤24 h data loss and ≤4 h recovery.','SHIP-003 SHIP-004']]
+const gates={'CONTENT-005':'Approve the launch deck','CONTENT-006':'Demonstrate withdrawal','QA-002':'Pass room and channel isolation','QA-004':'Pass contention tests','QA-005':'Confirm no pre-reveal leaks','QA-008':'Sign off mobile and accessibility','QA-009':'Confirm latency and cost envelope','QA-011':'Accept pilot and manual QA','SHIP-001':'Secure production project','SHIP-002':'Verify domain, TLS and environment','SHIP-003':'Rehearse migrations and rollback','SHIP-004':'Restore backups in isolation','SHIP-005':'Receive test alerts','SHIP-006':'Publish privacy and support contacts','SHIP-008':'Deploy approved build and content','SHIP-009':'Pass live smoke test','SHIP-010':'Open invitations and monitor'}
+const $=id=>document.getElementById(id), states=['Not Started','In Progress','Blocked','Done'], key='whoknows.plan.v1',by=Object.fromEntries(tasks.map(t=>[t.id,t])),ids=tasks.map(t=>t.id),req=tasks.filter(t=>t.scope==='Required'),num=n=>String(n).padStart(2,'0')
+const evidence={Frontend:'Verify the flow on phone and desktop and attach interaction evidence.',Backend:'Pass positive, denied and retry cases and document the API result.',Database:'Replay migration from clean state and retain constraint and permission test results.',Design:'Attach reviewed states, dimensions and accessibility notes.',DevOps:'Repeat in the target environment and record recovery steps without secrets.',Testing:'Archive reproducible results and retest any failures.',Product:'Record the reviewed decision or evidence and update affected fixtures and tasks.'}
+let saved={}
+function warning(){$('save').textContent='Browser storage unavailable. Export JSON to keep this session.'}
+try{saved=JSON.parse(localStorage.getItem(key))||{}}catch{warning()}
+const done=t=>t.status==='Done',count=a=>a.filter(done).length,wait=t=>t.dependencies.filter(x=>!done(by[x])),ready=t=>!wait(t).length&&t.status==='Not Started'
+for(const t of tasks){
+['PROD-001','PROD-002','PROD-003','PROD-004','PROD-005','PROD-006','FOUND-001','FOUND-002','FOUND-003','FOUND-004','FOUND-005','FOUND-006'].includes(t.id)?'Done':(states.includes(saved[t.id])?saved[t.id]:(t.status||states[0]))
+t.unlocks=tasks.filter(a=>a.dependencies.includes(t.id)).map(a=>a.id)
+t.parallel=t.dependencies.length?'Parallel after prerequisites. Coordinate shared changes with other ready tasks.':'Independent start. Can run in parallel.'
+t.definitionOfDone='Verify the listed outcome and acceptance criteria. '+evidence[t.type]
+t.weight=({XS:1,S:2,M:4,L:8,XL:13})[t.size]
+const prev=t.dependencies.map(x=>by[x]).sort((a,b)=>b.cost-a.cost)[0]
+t.cost=(prev?.cost||0)+t.weight
+t.chain=[...(prev?.chain||[]),t.id]
+}
+for(const t of tasks){
+const peers=tasks.filter(x=>x.scope===t.scope&&x.id!==t.id&&x.cost-x.weight===t.cost-t.weight&&x.type!==t.type)
+if(peers.length)t.parallel+=' Possible concurrent tasks include '+peers.slice(0,2).map(x=>x.id).join(', ')+'.'
+}
+const chain=by['SHIP-010'].chain
+const link=x=>'<button class="jump '+(done(by[x])?'ok':'')+'" data-id="'+x+'" title="'+by[x].title+'">'+x+'</button>',links=a=>a.map(link).join(' ')||'None'
+const opts=a=>a.map(x=>'<option>'+x+'</option>').join('')
+const filters=['priority','type','status','phase','scope']
+for(const f of filters)$(f).innerHTML='<option value="">All '+({priority:'priorities',type:'types',status:'statuses',phase:'phases',scope:'scopes'})[f]+'</option>'+opts(f==='phase'?phases:f==='status'?states:[...new Set(tasks.map(t=>t[f]))])
+$('node').innerHTML=tasks.map(t=>'<option value="'+t.id+'">'+t.id+' · '+t.title+'</option>').join('')
+$('node').value='GAME-006'
+const tag=s=>'<span class="tag '+s+'">'+s+'</span>'
+function row(t){return `<div class="line" id="${t.id}"><input type="checkbox" aria-label="Complete ${t.id}" data-task="${t.id}"><details><summary><span class="mono">${t.id}</span><span class="title">${t.title}</span></summary>
+<dl>${Object.entries({'Action':t.description,'Outcome':t.outcome,'Accept when':t.acceptance,'Depends on':'<span data-links="'+t.dependencies.join(' ')+'"></span>','Unlocks':'<span data-links="'+t.unlocks.join(' ')+'"></span>','Execution':t.parallel+' <b class="availability"></b>','Done when':t.definitionOfDone,'Status':'<span class="current"></span> · '+t.priority+' · '+t.scope+(chain.includes(t.id)?' · Critical path':'')}).map(([k,v])=>'<dt>'+k+'</dt><dd>'+v+'</dd>').join('')}</dl></details>${tag(t.scope)}${tag(t.priority)}<small>${t.type} · ${t.size}</small><select aria-label="Status ${t.id}" data-task="${t.id}">${opts(states)}</select></div>`}
+const groups=phases.map((p,i)=>tasks.filter(t=>t.phase===i))
+$('list').innerHTML=groups.map((g,i)=>`<details class="phase" id="p${i}" ${i?'':'open'}><summary class="summary"><span class="num">${num(i)}</span>${phases[i]}<small></small></summary>${g.map(row).join('')}</details>`).join('')
+$('index').innerHTML=phases.map((p,i)=>`<a href="#p${i}"><span>${num(i)}</span>${p}<small></small></a>`).join('')
+$('riskrows').innerHTML=risks.map(r=>'<tr>'+r.slice(0,4).map(x=>'<td>'+x+'</td>').join('')+'<td data-links="'+r[4]+'"></td></tr>').join('')
+$('checks').innerHTML='<strong id="gatecount"></strong>'+Object.entries(gates).map(([id,title])=>`<div class="check"><input type="checkbox" data-task="${id}" id="check${id}"><label for="check${id}">${title}</label><span data-links="${id}"></span></div>`).join('')
+function inspect(){let t=by[$('node').value];$('neighbors').innerHTML=links(t.dependencies)+' → <b>'+t.title+'</b> → '+links(t.unlocks)}
+$('node').onchange=inspect
+function update(){
+let n=count(tasks),m=count(req),pct=Math.round(100*m/req.length)
+$('metrics').innerHTML=`<div><div class="label">MVP progress</div><span class="big">${pct}%</span><small>${m} of ${req.length} required</small><progress aria-label="MVP progress" value="${m}" max="${req.length}"></progress></div><div><div class="label">Completed</div><span class="big">${n}</span><small>of ${tasks.length} tasks</small></div><div><div class="label">Remaining</div><span class="big">${tasks.length-n}</span><small>${tasks.filter(ready).length} ready to start</small></div><div><div class="label">In progress</div><span class="big">${tasks.filter(t=>t.status===states[1]).length}</span><small>${tasks.filter(t=>t.status===states[2]).length} blocked</small></div>`
+document.querySelectorAll('[data-task]').forEach(e=>{let t=by[e.dataset.task];if(e.type==='checkbox')e.checked=done(t);else{e.value=t.status;e.className=t.status}})
+document.querySelectorAll('[data-links]').forEach(e=>e.innerHTML=links(e.dataset.links.split(' ').filter(Boolean)))
+tasks.forEach(t=>{let r=$(t.id);r.classList.toggle('done',done(t));r.querySelector('.current').textContent=t.status;r.querySelector('.availability').textContent=wait(t).length?'Waiting on '+wait(t).join(', ')+'.':'Prerequisites clear.'})
+groups.forEach((g,i)=>{let s=count(g)+'/'+g.length;$('index').children[i].querySelector('small').textContent=s;$('p'+i).querySelector('summary small').textContent=s+' done'})
+$('path').innerHTML=chain.map(link).join(' → ')
+$('bottlenecks').innerHTML='<b>Most direct required successors</b> '+req.map(t=>[t.id,t.unlocks.filter(x=>by[x].scope==='Required').length]).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([id,n])=>link(id)+' × '+n).join(' · ')
+$('gatecount').textContent=count(Object.keys(gates).map(x=>by[x]))+' / '+Object.keys(gates).length+' checks complete · '+(req.length-m)+' required tasks remaining'
+inspect();filter(false)}
+function filter(open=true){
+let q=$('search').value.toLowerCase().trim(),n=0
+for(const t of tasks){
+let visible=filters.every(f=>!$(f).value||$(f).value===(f==='phase'?phases[t.phase]:t[f]))&&(!$('ready').checked||ready(t))&&[t.id,t.title,t.description,t.outcome,t.acceptance,t.dependencies.join(' '),t.definitionOfDone].join(' ').toLowerCase().includes(q)
+$(t.id).hidden=!visible;if(visible)n++}
+groups.forEach((g,i)=>{let p=$('p'+i);p.hidden=g.every(t=>$(t.id).hidden);if(open&&!p.hidden)p.open=true})
+$('count').textContent=n?n+' of '+tasks.length+' tasks · Select a title for details':'No matches. Clear filters to see all tasks.'}
+function clearFilters(){for(const f of [...filters,'search'])$(f).value='';$('ready').checked=false;filter(false)}
+for(const f of [...filters,'ready','search'])$(f).oninput=()=>filter()
+$('clear').onclick=clearFilters
+document.addEventListener('change',e=>{let a=e.target,id=a.dataset.task;if(!id)return;by[id].status=a.type==='checkbox'?(a.checked?'Done':states[0]):a.value
+try{localStorage.setItem(key,JSON.stringify(Object.fromEntries(tasks.map(t=>[t.id,t.status]))))}catch{warning()}update()})
+document.addEventListener('click',e=>{
+let a=e.target.closest('[data-id],nav a');if(!a)return
+let id=a.dataset.id
+if(id){clearFilters();let r=$(id);r.parentElement.open=true;r.querySelector('details').open=true;r.querySelector('summary').focus({preventScroll:true});r.scrollIntoView({block:'center'});$('node').value=id;inspect()}
+else{let target=document.querySelector(a.hash);if(target.matches('details')){clearFilters();target.open=true}
+document.querySelectorAll('nav a').forEach(x=>x.classList.toggle('active',x===a))
+$('nav').classList.remove('show');$('menu').setAttribute('aria-expanded','false')}})
+$('menu').onclick=()=>$('menu').setAttribute('aria-expanded',$('nav').classList.toggle('show'))
+for(const b of ['expand','collapse'])$(b).onclick=()=>document.querySelectorAll('#list details').forEach(d=>d.open=b==='expand')
+$('export').onclick=()=>{let a=document.createElement('a');let blob=new Blob([JSON.stringify({project:'WhoKnows',version:1,exportedAt:new Date(),phases,tasks,criticalPath:chain,risks,gates,planningNotes:[...document.querySelectorAll('.brief')].map(e=>e.textContent)},null,2)],{type:'application/json'});a.href=URL.createObjectURL(blob);a.download='whoknows-roadmap.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+let restore
+window.onbeforeprint=()=>{if(restore)return;let closed=[...document.querySelectorAll('details:not([open])')],hidden=[...document.querySelectorAll('[hidden]')];closed.forEach(e=>e.open=true);hidden.forEach(e=>e.hidden=false);restore=()=>{closed.forEach(e=>e.open=false);hidden.forEach(e=>e.hidden=true)}}
+window.onafterprint=()=>{restore?.();restore=null}
+$('print').onclick=()=>window.print()
+update()
+</script></body></html>
