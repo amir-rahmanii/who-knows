@@ -1,6 +1,7 @@
 "use client";
 
 import { Button } from "@/features/ui/Button";
+import { CopyCodeButton } from "@/features/room/CopyCodeButton";
 import { ScoreRow } from "@/features/ui/ScoreRow";
 import { StatePanel } from "@/features/ui/StatePanel";
 import { StatusBanner } from "@/features/ui/StatusBanner";
@@ -14,7 +15,7 @@ export function RoomShell({ roomId }: { roomId: string }) {
         <div className="space-y-2">
           <p className="text-sm font-semibold uppercase tracking-[0.18em] text-indigo-700">WhoKnows room</p>
           <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Room lobby</h1>
-          <p className="text-zinc-600">Room ID: <code className="rounded bg-zinc-100 px-1.5 py-0.5 text-sm">{roomId}</code></p>
+          <div className="space-y-2"><p className="text-zinc-600">Room ID: <code className="rounded bg-zinc-100 px-1.5 py-0.5 text-sm">{roomId}</code></p><div><p className="mb-1 text-xs font-semibold uppercase tracking-[0.14em] text-zinc-500">Room code · prototype</p><CopyCodeButton code="004207" /></div></div>
         </div>
         <StatusBanner>Waiting for the room service</StatusBanner>
       </header>
