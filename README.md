@@ -34,3 +34,19 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Foundation setup
+
+WhoKnows uses Node `24.13.1` and pnpm `11.6.0`. Run `pnpm install --frozen-lockfile` after cloning.
+
+Copy `.env.example` to `.env.local` when connecting a Supabase project. The public configuration is parsed by `readPublicEnvironment` at the Supabase adapter seam, so the app shell can build without credentials while integration code fails clearly when configuration is missing.
+
+Available checks are:
+
+```bash
+pnpm lint
+pnpm typecheck
+pnpm test
+pnpm test:e2e
+pnpm build
+```
