@@ -43,7 +43,7 @@ export function classifyError(error: { code?: string; message?: string; name?: s
   if (!online) return failure("offline");
   if (error?.name === "AbortError" || /timeout|timed out/i.test(error?.message ?? "")) return failure("timeout");
   if (error?.code === "22023") return failure("invalid");
-  if (error?.code === "P0002") return failure("unavailable");
+  if (error?.code === "P0002" || error?.code === "42501") return failure("unavailable");
   return failure("unknown");
 }
 

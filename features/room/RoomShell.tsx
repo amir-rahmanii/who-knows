@@ -10,31 +10,61 @@ import { lobbyView, maxPlayers, minPlayers, type LobbySnapshot, type RoomFailure
 import { fetchSnapshot, heartbeat, leaveRoom, setReady } from "@/lib/room/gateway";
 
 const heartbeatMs = 10_000;
+const pollMs = 2_000;
 
 export function RoomShell({ roomId }: { roomId: string }) {
   const router = useRouter();
   const [snapshot, setSnapshot] = useState<LobbySnapshot | null>(null);
   const [error, setError] = useState<RoomFailure | null>(null);
   const [busy, setBusy] = useState(false);
+  const [gone, setGone] = useState(false);
   const mounted = useRef(true);
+  const loading = useRef(false);
 
   const refresh = useCallback(async () => {
+    if (loading.current) return; // never overlap requests
+    loading.current = true;
     const result = await fetchSnapshot(roomId);
+    loading.current = false;
     if (!mounted.current) return;
     if (result.ok) {
-      setSnapshot(result.snapshot);
+      // serverTime changes every call; skip re-render when nothing else did.
+      setSnapshot((prev) => {
+        const { serverTime: a, ...next } = result.snapshot;
+        const { serverTime: b, ...old } = prev ?? result.snapshot;
+        void a; void b;
+        return prev && JSON.stringify(old) === JSON.stringify(next) ? prev : result.snapshot;
+      });
       setError(null);
-    } else setError(result);
+      setGone(result.snapshot.phase === "expired");
+    } else {
+      setError(result);
+      if (result.kind === "unavailable") setGone(true);
+    }
   }, [roomId]);
 
   useEffect(() => {
     mounted.current = true;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- initial load from server snapshot
     void refresh();
-    const timer = window.setInterval(() => void heartbeat(roomId), heartbeatMs);
+    const beat = window.setInterval(() => void heartbeat(roomId), heartbeatMs);
+    const poll = window.setInterval(() => {
+      if (document.visibilityState === "visible") void refresh();
+    }, pollMs);
+    const wake = () => {
+      void heartbeat(roomId);
+      void refresh();
+    };
+    document.addEventListener("visibilitychange", wake);
+    window.addEventListener("focus", wake);
+    window.addEventListener("online", wake);
     return () => {
       mounted.current = false;
-      window.clearInterval(timer);
+      window.clearInterval(beat);
+      window.clearInterval(poll);
+      document.removeEventListener("visibilitychange", wake);
+      window.removeEventListener("focus", wake);
+      window.removeEventListener("online", wake);
     };
   }, [refresh, roomId]);
 
@@ -53,14 +83,16 @@ export function RoomShell({ roomId }: { roomId: string }) {
     router.push("/");
   }
 
-  if (!snapshot) {
+  if (!snapshot || gone) {
     return (
       <main className="mx-auto flex min-h-screen w-full max-w-3xl items-center px-4 py-12">
         <div className="w-full">
           {error ? (
-            <StatePanel title="Room unavailable" action={<div className="flex justify-center gap-3"><Button onClick={() => void refresh()} variant="secondary">Retry</Button><Button onClick={() => router.push("/")} variant="quiet">Back home</Button></div>}>
-              <p>{error.message}</p>
+            <StatePanel title="Room unavailable" action={<div className="flex justify-center gap-3">{gone ? null : <Button onClick={() => void refresh()} variant="secondary">Retry</Button>}<Button onClick={() => router.push("/")} variant="quiet">Back home</Button></div>}>
+              <p>{gone ? "This room has ended or expired." : error.message}</p>
             </StatePanel>
+          ) : gone ? (
+            <StatePanel title="Room unavailable" action={<Button onClick={() => router.push("/")} variant="quiet">Back home</Button>}><p>This room has ended or expired.</p></StatePanel>
           ) : (
             <StatusBanner>Loading room…</StatusBanner>
           )}
@@ -120,7 +152,6 @@ export function RoomShell({ roomId }: { roomId: string }) {
           {view.self?.ready ? "Not ready" : "I'm ready"}
         </Button>
         {view.showStart ? <Button disabled={!view.canStart} title={view.canStart ? undefined : `Needs ${minPlayers}–${maxPlayers} players, all ready`}>Start game</Button> : null}
-        <Button onClick={() => void refresh()} variant="quiet">Refresh</Button>
         <Button onClick={() => void leave()} variant="quiet">Leave room</Button>
       </div>
       {view.showStart && !view.canStart ? <p className="text-xs text-zinc-500">Start unlocks when {minPlayers}–{maxPlayers} players are all ready.</p> : null}
