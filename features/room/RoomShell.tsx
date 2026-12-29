@@ -6,8 +6,10 @@ import { Button } from "@/features/ui/Button";
 import { CopyCodeButton } from "@/features/room/CopyCodeButton";
 import { StatePanel } from "@/features/ui/StatePanel";
 import { StatusBanner } from "@/features/ui/StatusBanner";
-import { lobbyView, maxPlayers, minPlayers, type LobbySnapshot, type RoomFailure } from "@/lib/room/commands";
-import { fetchSnapshot, heartbeat, leaveRoom, setReady } from "@/lib/room/gateway";
+import { GameView } from "@/features/room/GameView";
+import { useServerClock } from "@/features/room/useServerClock";
+import { createAttempt, lobbyView, maxPlayers, minPlayers, type LobbySnapshot, type MatchView, type RoomFailure } from "@/lib/room/commands";
+import { advanceMatch, fetchSnapshot, heartbeat, leaveRoom, setReady, startMatch, submitAnswer } from "@/lib/room/gateway";
 
 const heartbeatMs = 10_000;
 const pollMs = 2_000;
@@ -18,6 +20,11 @@ export function RoomShell({ roomId }: { roomId: string }) {
   const [error, setError] = useState<RoomFailure | null>(null);
   const [busy, setBusy] = useState(false);
   const [gone, setGone] = useState(false);
+  const [startError, setStartError] = useState<string | null>(null);
+  const clock = useServerClock();
+  const startAttempt = useRef(createAttempt());
+  const answerAttempt = useRef(createAttempt());
+  const latest = useRef<LobbySnapshot | null>(null);
   const mounted = useRef(true);
   const loading = useRef(false);
 
@@ -28,6 +35,8 @@ export function RoomShell({ roomId }: { roomId: string }) {
     loading.current = false;
     if (!mounted.current) return;
     if (result.ok) {
+      clock.record(result.sentAt, result.receivedAt, result.snapshot.serverTime);
+      latest.current = result.snapshot;
       // serverTime changes every call; skip re-render when nothing else did.
       setSnapshot((prev) => {
         const { serverTime: a, ...next } = result.snapshot;
@@ -41,7 +50,7 @@ export function RoomShell({ roomId }: { roomId: string }) {
       setError(result);
       if (result.kind === "unavailable") setGone(true);
     }
-  }, [roomId]);
+  }, [roomId, clock]);
 
   useEffect(() => {
     mounted.current = true;
@@ -67,6 +76,49 @@ export function RoomShell({ roomId }: { roomId: string }) {
       window.removeEventListener("online", wake);
     };
   }, [refresh, roomId]);
+
+  // Phase driver: any seat wakes at the server deadline and asks to advance. Server decides if it is due.
+  const matchPhase = snapshot?.match?.phase;
+  const matchRevision = snapshot?.match?.revision;
+  const deadlineIso = snapshot?.match?.phaseDeadlineAt;
+  useEffect(() => {
+    if (matchPhase === undefined || matchRevision === undefined || !deadlineIso) return;
+    if (matchPhase === "finished" || matchPhase === "void") return; // finished games stop asking
+    let cancelled = false;
+    const wait = Math.max(0, Date.parse(deadlineIso) - clock.now()) + 150;
+    const timer = window.setTimeout(async () => {
+      if (cancelled) return;
+      await advanceMatch(roomId, matchRevision);
+      if (!cancelled) void refresh();
+    }, wait);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, [matchPhase, matchRevision, deadlineIso, roomId, clock, refresh]);
+
+  async function start() {
+    if (!snapshot || busy) return;
+    setBusy(true);
+    setStartError(null);
+    const result = await startMatch(startAttempt.current.idFor(`${roomId}:${snapshot.revision}`), roomId, snapshot.revision);
+    setBusy(false);
+    if (!result.ok) {
+      if (result.code !== "timeout" && result.code !== "offline") startAttempt.current.settle();
+      setStartError(result.message);
+    } else startAttempt.current.settle();
+    await refresh();
+  }
+
+  async function answer(optionId: string) {
+    const match = latest.current?.match;
+    if (!match) return false;
+    const result = await submitAnswer(answerAttempt.current.idFor(`${match.round}:${optionId}`), roomId, match.round, optionId);
+    // A lost acknowledgement reconciles from the next snapshot, which carries our own receipt.
+    await refresh();
+    if (result.ok) answerAttempt.current.settle();
+    return result.ok || result.code === "already_answered";
+  }
 
   async function toggleReady() {
     if (!snapshot || busy) return;
@@ -99,6 +151,10 @@ export function RoomShell({ roomId }: { roomId: string }) {
         </div>
       </main>
     );
+  }
+
+  if (snapshot.match) {
+    return <GameView onAnswer={answer} onLeave={() => void leave()} serverNow={clock.now} snapshot={snapshot as LobbySnapshot & { match: MatchView }} />;
   }
 
   const view = lobbyView(snapshot);
@@ -151,9 +207,10 @@ export function RoomShell({ roomId }: { roomId: string }) {
         <Button disabled={busy} onClick={() => void toggleReady()} variant={view.self?.ready ? "secondary" : "primary"}>
           {view.self?.ready ? "Not ready" : "I'm ready"}
         </Button>
-        {view.showStart ? <Button disabled={!view.canStart} title={view.canStart ? undefined : `Needs ${minPlayers}–${maxPlayers} players, all ready`}>Start game</Button> : null}
+        {view.showStart ? <Button disabled={!view.canStart || busy} onClick={() => void start()} title={view.canStart ? undefined : `Needs ${minPlayers}–${maxPlayers} players, all ready`}>Start game</Button> : null}
         <Button onClick={() => void leave()} variant="quiet">Leave room</Button>
       </div>
+      {startError ? <StatusBanner tone="warning" live="assertive">{startError}</StatusBanner> : null}
       {view.showStart && !view.canStart ? <p className="text-xs text-zinc-500">Start unlocks when {minPlayers}–{maxPlayers} players are all ready.</p> : null}
     </main>
   );

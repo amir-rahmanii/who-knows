@@ -70,6 +70,23 @@ export function createAttempt(newId: () => string = () => crypto.randomUUID()) {
 }
 
 export type Player = { seatId: string; nickname: string; role: "host" | "guest"; ready: boolean; connected: boolean; isSelf: boolean };
+export const matchSchema = z.object({
+  id: z.string(),
+  phase: z.enum(["countdown", "answering", "reveal", "finished", "void"]),
+  revision: z.number(),
+  round: z.number(),
+  totalRounds: z.number(),
+  phaseStartedAt: z.string(),
+  phaseDeadlineAt: z.string(),
+  prompt: z.object({ text: z.string() }).nullable(),
+  options: z.array(z.object({ id: z.string(), label: z.string() })).nullable(),
+  correctOptionId: z.string().nullable(),
+  mine: z.object({ optionId: z.string() }).nullable(),
+  award: z.object({ points: z.number(), correct: z.boolean() }).nullable(),
+  standings: z.array(z.object({ seatId: z.string(), nickname: z.string(), score: z.number(), rank: z.number() })),
+});
+export type MatchView = z.infer<typeof matchSchema>;
+
 export const snapshotSchema = z.object({
   roomId: z.string().uuid(),
   code: z.string(),
@@ -79,6 +96,7 @@ export const snapshotSchema = z.object({
   hostSeatId: z.string().uuid(),
   players: z.array(z.object({ seatId: z.string(), nickname: z.string(), role: z.enum(["host", "guest"]), ready: z.boolean(), connected: z.boolean(), isSelf: z.boolean() })),
   settings: z.object({ mode: z.string(), rounds: z.number(), secondsPerQuestion: z.number(), choicesPerQuestion: z.number() }),
+  match: matchSchema.nullish(),
 });
 export type LobbySnapshot = z.infer<typeof snapshotSchema>;
 
