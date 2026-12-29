@@ -55,3 +55,21 @@ describe("pack lint", () => {
     expect(lintPack(p, today).length).toBeGreaterThanOrEqual(2);
   });
 });
+
+describe("launch pack", () => {
+  const launch = () => JSON.parse(readFileSync("content/packs/launch.json", "utf8"));
+  it("has 30 lint-clean items allowing two disjoint draws", () => {
+    const p = launch();
+    expect(p.questions.length).toBeGreaterThanOrEqual(30);
+    expect(lintPack(p, today)).toEqual([]);
+    expect(new Set(p.questions.map((q: { key: string }) => q.key)).size).toBeGreaterThanOrEqual(20);
+  });
+  it("flags answer position skew", () => {
+    const p = launch();
+    for (const q of p.questions) {
+      const c = q.options.findIndex((o: { correct: boolean }) => o.correct);
+      [q.options[0], q.options[c]] = [q.options[c], q.options[0]];
+    }
+    expect(lintPack(p, today).some((i) => i.message.includes("skew"))).toBe(true);
+  });
+});

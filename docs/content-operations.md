@@ -23,3 +23,19 @@ The service-role key stays in the operator shell. `import_pack` and `retire_pack
 
 ## Launch pack target
 30 reviewed items (pilot has 10). Playtest answer distribution, difficulty and spoilers; log reviewer per item.
+
+## Suspension switch (CONTENT-006)
+Operator-only RPCs (service role): `suspend_content(rights_id, pack_key, reason, actor)` and
+`restore_content(rights_id, pack_key, actor, approver)`.
+- Suspend marks matching versions `suspended`, withdraws the grant, voids unsettled live matches using them, and writes `takedown_log`. Answers and awards stay as audit evidence.
+- Draws must select only `status = 'published'`, so suspended items leave play.
+- Restore requires an approver different from the actor, a non-withdrawn grant and an unexpired review. It is logged.
+- Report address: set a monitored mailbox before launch and publish it on the site (open item for the owner).
+- Rehearsal: run `suspend_content('own-001', null, 'rehearsal', 'op1')`, check no published rows remain, then `restore_content('own-001', null, 'op1', 'op2')`.
+
+## Private media (CONTENT-007/008)
+- Bucket `round-media` is private with no anon or authenticated policies. Only the service role writes.
+- `lib/media/grant.ts` issues a 20s signed URL only for the current live round asset after a membership check. Absent, future, other-room and suspended assets return the same 404.
+- Withdrawal: suspension makes `suspended: true`, so new grants stop. Already issued URLs live at most 20s; clients must not persist them. Set `Cache-Control: private, no-store` on the grant response.
+- `lib/content/media.ts` lints the manifest: credit, size (5 MB), opaque paths, stripped metadata, audio 30s max with transcript and -23..-14 LUFS, image max 1600px.
+- Decoding on target devices is not automated here; verify real fixtures manually before enabling media (media tasks are Optional scope).

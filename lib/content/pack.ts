@@ -99,5 +99,15 @@ export function lintPack(input: unknown, today = new Date().toISOString().slice(
       else aliasOwner.set(n, q.work.title);
     }
   }
+
+  if (pack.questions.length >= 20) {
+    const counts = [0, 0, 0, 0];
+    for (const q of pack.questions) {
+      const at = q.options.findIndex((o) => o.correct);
+      if (at >= 0 && at < 4) counts[at]++;
+    }
+    const max = Math.max(...counts);
+    if (max / pack.questions.length > 0.4) add("pack", `answer position skew: ${counts.join("/")}`);
+  }
   return issues;
 }

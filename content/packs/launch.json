@@ -1,0 +1,1021 @@
+{
+  "packVersion": 2,
+  "name": "Launch pack",
+  "rights": [
+    {
+      "id": "own-001",
+      "owner": "WhoKnows project",
+      "provenance": "original",
+      "evidence": "Original question wording written by the project team. Facts only; no quoted text, art or audio.",
+      "permittedUses": [
+        "gameplay",
+        "testing"
+      ],
+      "territories": [
+        "worldwide"
+      ],
+      "credit": "WhoKnows team",
+      "reviewedAt": "2026-12-29",
+      "reviewExpiresAt": "2027-12-29",
+      "withdrawn": false
+    }
+  ],
+  "questions": [
+    {
+      "key": "pilot-001",
+      "work": {
+        "title": "Cowboy Bebop",
+        "aliases": [],
+        "kind": "anime"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "Cowboy Bebop (1998), opening episode",
+      "rightsId": "own-001",
+      "prompt": "Where does the bounty-hunting crew of the Bebop mostly travel?",
+      "options": [
+        {
+          "label": "The Solar System",
+          "correct": true
+        },
+        {
+          "label": "A single Mars colony",
+          "correct": false
+        },
+        {
+          "label": "Earth only",
+          "correct": false
+        },
+        {
+          "label": "Another galaxy",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Series set in 2071 across the solar system."
+    },
+    {
+      "key": "pilot-002",
+      "work": {
+        "title": "Death Note",
+        "aliases": [],
+        "kind": "anime"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "Death Note (2006)",
+      "rightsId": "own-001",
+      "prompt": "What is the name of the shinigami who drops the notebook into the human world?",
+      "options": [
+        {
+          "label": "Rem",
+          "correct": false
+        },
+        {
+          "label": "Ryuk",
+          "correct": true
+        },
+        {
+          "label": "Gelus",
+          "correct": false
+        },
+        {
+          "label": "Sidoh",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Ryuk drops the notebook in episode 1. Rem and Sidoh are other shinigami; Gelus is a minor one."
+    },
+    {
+      "key": "pilot-003",
+      "work": {
+        "title": "Fullmetal Alchemist: Brotherhood",
+        "aliases": [],
+        "kind": "anime"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "Fullmetal Alchemist: Brotherhood (2009)",
+      "rightsId": "own-001",
+      "prompt": "What is the core principle of alchemy in Fullmetal Alchemist?",
+      "options": [
+        {
+          "label": "Eternal return",
+          "correct": false
+        },
+        {
+          "label": "Absolute conservation",
+          "correct": false
+        },
+        {
+          "label": "Equivalent exchange",
+          "correct": true
+        },
+        {
+          "label": "Balanced creation",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Equivalent exchange is stated repeatedly as the first law."
+    },
+    {
+      "key": "pilot-004",
+      "work": {
+        "title": "Spirited Away",
+        "aliases": [],
+        "kind": "anime"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "Spirited Away (2001)",
+      "rightsId": "own-001",
+      "prompt": "What does the witch Yubaba take from Chihiro to control her?",
+      "options": [
+        {
+          "label": "Her voice",
+          "correct": false
+        },
+        {
+          "label": "Her shoes",
+          "correct": false
+        },
+        {
+          "label": "Her memory",
+          "correct": false
+        },
+        {
+          "label": "Her name",
+          "correct": true
+        }
+      ],
+      "verificationNote": "Yubaba takes the name; Chihiro becomes Sen."
+    },
+    {
+      "key": "pilot-005",
+      "work": {
+        "title": "Breaking Bad",
+        "aliases": [],
+        "kind": "series"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "Breaking Bad (2008-2013)",
+      "rightsId": "own-001",
+      "prompt": "What subject does Walter White teach before turning to crime?",
+      "options": [
+        {
+          "label": "High school chemistry",
+          "correct": true
+        },
+        {
+          "label": "College physics",
+          "correct": false
+        },
+        {
+          "label": "Middle school math",
+          "correct": false
+        },
+        {
+          "label": "High school biology",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Pilot episode: high school chemistry teacher."
+    },
+    {
+      "key": "pilot-006",
+      "work": {
+        "title": "Game of Thrones",
+        "aliases": [],
+        "kind": "series"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "Game of Thrones (2011-2019)",
+      "rightsId": "own-001",
+      "prompt": "Which house uses the words \"Winter Is Coming\"?",
+      "options": [
+        {
+          "label": "House Lannister",
+          "correct": false
+        },
+        {
+          "label": "House Stark",
+          "correct": true
+        },
+        {
+          "label": "House Targaryen",
+          "correct": false
+        },
+        {
+          "label": "House Baratheon",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Official Stark motto."
+    },
+    {
+      "key": "pilot-007",
+      "work": {
+        "title": "Attack on Titan",
+        "aliases": [
+          "Shingeki no Kyojin"
+        ],
+        "kind": "anime"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "Attack on Titan (2013)",
+      "rightsId": "own-001",
+      "prompt": "What are the three concentric walls of the main setting named after, from outermost to innermost?",
+      "options": [
+        {
+          "label": "Sina, Rose, Maria",
+          "correct": false
+        },
+        {
+          "label": "Rose, Maria, Sina",
+          "correct": false
+        },
+        {
+          "label": "Maria, Rose, Sina",
+          "correct": true
+        },
+        {
+          "label": "Maria, Sina, Rose",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Wall Maria outer, Wall Rose middle, Wall Sina inner."
+    },
+    {
+      "key": "pilot-008",
+      "work": {
+        "title": "Stranger Things",
+        "aliases": [],
+        "kind": "series"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "Stranger Things (2016)",
+      "rightsId": "own-001",
+      "prompt": "In which fictional Indiana town is Stranger Things set?",
+      "options": [
+        {
+          "label": "Derry",
+          "correct": false
+        },
+        {
+          "label": "Castle Rock",
+          "correct": false
+        },
+        {
+          "label": "Twin Peaks",
+          "correct": false
+        },
+        {
+          "label": "Hawkins",
+          "correct": true
+        }
+      ],
+      "verificationNote": "Hawkins, Indiana. Others are fictional towns from different works."
+    },
+    {
+      "key": "pilot-009",
+      "work": {
+        "title": "Naruto",
+        "aliases": [],
+        "kind": "anime"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "Naruto (2002)",
+      "rightsId": "own-001",
+      "prompt": "Which creature is sealed inside Naruto Uzumaki?",
+      "options": [
+        {
+          "label": "The Nine-Tailed Fox",
+          "correct": true
+        },
+        {
+          "label": "The One-Tailed Tanuki",
+          "correct": false
+        },
+        {
+          "label": "The Eight-Tailed Ox",
+          "correct": false
+        },
+        {
+          "label": "The Ten-Tailed Beast",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Kurama, the Nine-Tailed Fox, from episode 1 backstory."
+    },
+    {
+      "key": "pilot-010",
+      "work": {
+        "title": "The Office",
+        "aliases": [],
+        "kind": "series"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "The Office US (2005-2013)",
+      "rightsId": "own-001",
+      "prompt": "What paper company employs the staff in the US version of The Office?",
+      "options": [
+        {
+          "label": "Sabre Paper",
+          "correct": false
+        },
+        {
+          "label": "Dunder Mifflin",
+          "correct": true
+        },
+        {
+          "label": "Vance Refrigeration",
+          "correct": false
+        },
+        {
+          "label": "Prestige Paper",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Dunder Mifflin, Scranton branch."
+    },
+    {
+      "key": "pilot-011",
+      "work": {
+        "title": "One Piece",
+        "aliases": [],
+        "kind": "anime"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "One Piece (1999)",
+      "rightsId": "own-001",
+      "prompt": "What is Monkey D. Luffy's dream?",
+      "options": [
+        {
+          "label": "Become Fleet Admiral",
+          "correct": false
+        },
+        {
+          "label": "Become a Warlord",
+          "correct": false
+        },
+        {
+          "label": "Become King of the Pirates",
+          "correct": true
+        },
+        {
+          "label": "Find the All Blue",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Stated from the first episode. All Blue is Sanji's dream."
+    },
+    {
+      "key": "pilot-012",
+      "work": {
+        "title": "Dragon Ball Z",
+        "aliases": [],
+        "kind": "anime"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "Dragon Ball Z (1989)",
+      "rightsId": "own-001",
+      "prompt": "Which race is Goku born into?",
+      "options": [
+        {
+          "label": "Namekian",
+          "correct": false
+        },
+        {
+          "label": "Majin",
+          "correct": false
+        },
+        {
+          "label": "Arcosian",
+          "correct": false
+        },
+        {
+          "label": "Saiyan",
+          "correct": true
+        }
+      ],
+      "verificationNote": "Born Kakarot, a Saiyan sent to Earth."
+    },
+    {
+      "key": "pilot-013",
+      "work": {
+        "title": "Neon Genesis Evangelion",
+        "aliases": [],
+        "kind": "anime"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "Neon Genesis Evangelion (1995)",
+      "rightsId": "own-001",
+      "prompt": "What are the mysterious beings that attack Tokyo-3 called?",
+      "options": [
+        {
+          "label": "Angels",
+          "correct": true
+        },
+        {
+          "label": "Titans",
+          "correct": false
+        },
+        {
+          "label": "Demons",
+          "correct": false
+        },
+        {
+          "label": "Hollows",
+          "correct": false
+        }
+      ],
+      "verificationNote": "The enemies are called Angels (Shito)."
+    },
+    {
+      "key": "pilot-014",
+      "work": {
+        "title": "My Hero Academia",
+        "aliases": [],
+        "kind": "anime"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "My Hero Academia (2016)",
+      "rightsId": "own-001",
+      "prompt": "Which school does Izuku Midoriya attend?",
+      "options": [
+        {
+          "label": "Shiketsu High School",
+          "correct": false
+        },
+        {
+          "label": "U.A. High School",
+          "correct": true
+        },
+        {
+          "label": "Seiai Academy",
+          "correct": false
+        },
+        {
+          "label": "Ketsubutsu Academy",
+          "correct": false
+        }
+      ],
+      "verificationNote": "U.A. High. Others are rival schools in the series."
+    },
+    {
+      "key": "pilot-015",
+      "work": {
+        "title": "Spirited Away",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "Studio Ghibli filmography",
+      "rightsId": "own-001",
+      "prompt": "Which studio produced the film Spirited Away?",
+      "options": [
+        {
+          "label": "Madhouse",
+          "correct": false
+        },
+        {
+          "label": "Kyoto Animation",
+          "correct": false
+        },
+        {
+          "label": "Studio Ghibli",
+          "correct": true
+        },
+        {
+          "label": "Studio Bones",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Spirited Away (2001) is a Studio Ghibli film."
+    },
+    {
+      "key": "pilot-016",
+      "work": {
+        "title": "Demon Slayer: Kimetsu no Yaiba",
+        "aliases": [
+          "Kimetsu no Yaiba"
+        ],
+        "kind": "anime"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "Demon Slayer (2019)",
+      "rightsId": "own-001",
+      "prompt": "What does Nezuko Kamado wear in her mouth?",
+      "options": [
+        {
+          "label": "A cloth mask",
+          "correct": false
+        },
+        {
+          "label": "A wooden bit",
+          "correct": false
+        },
+        {
+          "label": "A metal gag",
+          "correct": false
+        },
+        {
+          "label": "A bamboo muzzle",
+          "correct": true
+        }
+      ],
+      "verificationNote": "Bamboo muzzle."
+    },
+    {
+      "key": "pilot-017",
+      "work": {
+        "title": "Steins;Gate",
+        "aliases": [],
+        "kind": "anime"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "Steins;Gate (2011)",
+      "rightsId": "own-001",
+      "prompt": "What is the name of Okabe's lab group in Steins;Gate?",
+      "options": [
+        {
+          "label": "Future Gadget Laboratory",
+          "correct": true
+        },
+        {
+          "label": "Time Leap Society",
+          "correct": false
+        },
+        {
+          "label": "Gadget Research Club",
+          "correct": false
+        },
+        {
+          "label": "Phone Microwave Lab",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Future Gadget Laboratory."
+    },
+    {
+      "key": "pilot-018",
+      "work": {
+        "title": "Pokemon",
+        "aliases": [],
+        "kind": "anime"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "Pokemon (1997)",
+      "rightsId": "own-001",
+      "prompt": "What type is Pikachu?",
+      "options": [
+        {
+          "label": "Normal",
+          "correct": false
+        },
+        {
+          "label": "Electric",
+          "correct": true
+        },
+        {
+          "label": "Fire",
+          "correct": false
+        },
+        {
+          "label": "Fairy",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Pikachu is a pure Electric type."
+    },
+    {
+      "key": "pilot-019",
+      "work": {
+        "title": "Stranger Things",
+        "aliases": [],
+        "kind": "series"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "Stranger Things (2016), episode 1",
+      "rightsId": "own-001",
+      "prompt": "Which tabletop game are the boys playing at the start of Stranger Things?",
+      "options": [
+        {
+          "label": "Warhammer",
+          "correct": false
+        },
+        {
+          "label": "Magic: The Gathering",
+          "correct": false
+        },
+        {
+          "label": "Dungeons & Dragons",
+          "correct": true
+        },
+        {
+          "label": "Risk",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Opening scene is a Dungeons & Dragons campaign."
+    },
+    {
+      "key": "pilot-020",
+      "work": {
+        "title": "Friends",
+        "aliases": [],
+        "kind": "series"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "Friends (1994-2004)",
+      "rightsId": "own-001",
+      "prompt": "What is the name of the coffeehouse in Friends?",
+      "options": [
+        {
+          "label": "Java Joe's",
+          "correct": false
+        },
+        {
+          "label": "The Grind",
+          "correct": false
+        },
+        {
+          "label": "Monk's Cafe",
+          "correct": false
+        },
+        {
+          "label": "Central Perk",
+          "correct": true
+        }
+      ],
+      "verificationNote": "Central Perk. Monk's Cafe is from Seinfeld."
+    },
+    {
+      "key": "pilot-021",
+      "work": {
+        "title": "The Simpsons",
+        "aliases": [],
+        "kind": "series"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "The Simpsons (1989)",
+      "rightsId": "own-001",
+      "prompt": "In which town do the Simpsons live?",
+      "options": [
+        {
+          "label": "Springfield",
+          "correct": true
+        },
+        {
+          "label": "Shelbyville",
+          "correct": false
+        },
+        {
+          "label": "Quahog",
+          "correct": false
+        },
+        {
+          "label": "Langley Falls",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Springfield. Quahog is Family Guy; Langley Falls is American Dad."
+    },
+    {
+      "key": "pilot-022",
+      "work": {
+        "title": "Squid Game",
+        "aliases": [],
+        "kind": "series"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "Squid Game (2021), episode 1",
+      "rightsId": "own-001",
+      "prompt": "Which children's game is the first deadly game in Squid Game?",
+      "options": [
+        {
+          "label": "Tug of war",
+          "correct": false
+        },
+        {
+          "label": "Red Light, Green Light",
+          "correct": true
+        },
+        {
+          "label": "Marbles",
+          "correct": false
+        },
+        {
+          "label": "Hopscotch",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Episode 1 game."
+    },
+    {
+      "key": "pilot-023",
+      "work": {
+        "title": "Money Heist",
+        "aliases": [
+          "La Casa de Papel"
+        ],
+        "kind": "series"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "Money Heist (2017)",
+      "rightsId": "own-001",
+      "prompt": "What do the robbers use as code names in Money Heist?",
+      "options": [
+        {
+          "label": "Planet names",
+          "correct": false
+        },
+        {
+          "label": "Painter names",
+          "correct": false
+        },
+        {
+          "label": "City names",
+          "correct": true
+        },
+        {
+          "label": "Animal names",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Tokyo, Berlin, Nairobi and so on."
+    },
+    {
+      "key": "pilot-024",
+      "work": {
+        "title": "The Mandalorian",
+        "aliases": [],
+        "kind": "series"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "The Mandalorian (2019)",
+      "rightsId": "own-001",
+      "prompt": "What is the name of the child in The Mandalorian?",
+      "options": [
+        {
+          "label": "Yoda",
+          "correct": false
+        },
+        {
+          "label": "Din",
+          "correct": false
+        },
+        {
+          "label": "Boba",
+          "correct": false
+        },
+        {
+          "label": "Grogu",
+          "correct": true
+        }
+      ],
+      "verificationNote": "Named Grogu in season 2. Din is the Mandalorian's own name."
+    },
+    {
+      "key": "pilot-025",
+      "work": {
+        "title": "Avatar: The Last Airbender",
+        "aliases": [],
+        "kind": "series"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "Avatar: The Last Airbender (2005)",
+      "rightsId": "own-001",
+      "prompt": "What is the name of Aang's flying bison?",
+      "options": [
+        {
+          "label": "Appa",
+          "correct": true
+        },
+        {
+          "label": "Momo",
+          "correct": false
+        },
+        {
+          "label": "Naga",
+          "correct": false
+        },
+        {
+          "label": "Pabu",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Appa. Momo is a lemur; Naga is Korra's polar bear dog."
+    },
+    {
+      "key": "pilot-026",
+      "work": {
+        "title": "Jujutsu Kaisen",
+        "aliases": [],
+        "kind": "anime"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "Jujutsu Kaisen (2020), episode 1",
+      "rightsId": "own-001",
+      "prompt": "What part of Sukuna does Yuji Itadori swallow?",
+      "options": [
+        {
+          "label": "An eye",
+          "correct": false
+        },
+        {
+          "label": "A finger",
+          "correct": true
+        },
+        {
+          "label": "A tooth",
+          "correct": false
+        },
+        {
+          "label": "A heart",
+          "correct": false
+        }
+      ],
+      "verificationNote": "A finger of Ryomen Sukuna."
+    },
+    {
+      "key": "pilot-027",
+      "work": {
+        "title": "Hunter x Hunter",
+        "aliases": [],
+        "kind": "anime"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "Hunter x Hunter (2011)",
+      "rightsId": "own-001",
+      "prompt": "What is the name of Gon Freecss's father?",
+      "options": [
+        {
+          "label": "Kite",
+          "correct": false
+        },
+        {
+          "label": "Netero",
+          "correct": false
+        },
+        {
+          "label": "Ging",
+          "correct": true
+        },
+        {
+          "label": "Leorio",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Ging Freecss."
+    },
+    {
+      "key": "pilot-028",
+      "work": {
+        "title": "One Punch Man",
+        "aliases": [],
+        "kind": "anime"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "One Punch Man (2015)",
+      "rightsId": "own-001",
+      "prompt": "How many push-ups does Saitama do in his daily routine?",
+      "options": [
+        {
+          "label": "50",
+          "correct": false
+        },
+        {
+          "label": "200",
+          "correct": false
+        },
+        {
+          "label": "500",
+          "correct": false
+        },
+        {
+          "label": "100",
+          "correct": true
+        }
+      ],
+      "verificationNote": "100 push-ups, 100 sit-ups, 100 squats and a 10 km run."
+    },
+    {
+      "key": "pilot-029",
+      "work": {
+        "title": "Better Call Saul",
+        "aliases": [],
+        "kind": "series"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "Better Call Saul (2015)",
+      "rightsId": "own-001",
+      "prompt": "What is Saul Goodman's birth name?",
+      "options": [
+        {
+          "label": "James McGill",
+          "correct": true
+        },
+        {
+          "label": "Saul Hamlin",
+          "correct": false
+        },
+        {
+          "label": "Charles McGill",
+          "correct": false
+        },
+        {
+          "label": "Howard Hamlin",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Jimmy (James) McGill."
+    },
+    {
+      "key": "pilot-030",
+      "work": {
+        "title": "The Witcher",
+        "aliases": [],
+        "kind": "series"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "The Witcher (2019)",
+      "rightsId": "own-001",
+      "prompt": "What is the name of Geralt's horse?",
+      "options": [
+        {
+          "label": "Binky",
+          "correct": false
+        },
+        {
+          "label": "Roach",
+          "correct": true
+        },
+        {
+          "label": "Shadowfax",
+          "correct": false
+        },
+        {
+          "label": "Epona",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Roach. Epona is Zelda."
+    }
+  ]
+}
