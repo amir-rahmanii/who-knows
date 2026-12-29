@@ -1,0 +1,16 @@
+project_id = "whoknows-local"
+
+[db]
+port = 54322
+major_version = 17
+
+[api]
+port = 54321
+
+[auth]
+enable_anonymous_sign_ins = true
+site_url = "http://localhost:3000"
+additional_redirect_urls = ["http://127.0.0.1:3000"]
+
+[realtime]
+enabled = true
