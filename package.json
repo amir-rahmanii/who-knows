@@ -13,6 +13,7 @@
     "test:e2e": "playwright test",
     "content:lint": "node scripts/lint-pack.mts content/packs/*.json",
     "content:publish": "node scripts/publish-pack.mts",
+    "content:animethemes": "node scripts/import-animethemes.mts",
     "supabase:start": "supabase start",
     "supabase:stop": "supabase stop",
     "supabase:reset": "supabase db reset --local"

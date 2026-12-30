@@ -6,7 +6,7 @@ export const modeQuestionSchema = z.object({
   prompt: z.string().min(1),
   mediaKey: z.string().min(1).optional(),
   mediaAlt: z.string().min(1).optional(),
-  mediaProvider: z.enum(["private", "soundcloud"]).optional(),
+  mediaProvider: z.enum(["private", "soundcloud", "external"]).optional(),
   mediaUrl: z.string().url().optional(),
   transcript: z.string().min(1).optional(),
 });
