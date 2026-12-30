@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { promptSchema } from "@/lib/content/modes";
 
 export type RoomErrorKind = "rate_limited" | "exhausted" | "invalid" | "unavailable" | "timeout" | "offline" | "unknown";
 export type RoomFailure = { ok: false; kind: RoomErrorKind; message: string; retryAfter?: number };
@@ -78,7 +79,7 @@ export const matchSchema = z.object({
   totalRounds: z.number(),
   phaseStartedAt: z.string(),
   phaseDeadlineAt: z.string(),
-  prompt: z.object({ text: z.string() }).nullable(),
+  prompt: promptSchema.nullable(),
   options: z.array(z.object({ id: z.string(), label: z.string() })).nullable(),
   correctOptionId: z.string().nullable(),
   mine: z.object({ optionId: z.string() }).nullable(),
