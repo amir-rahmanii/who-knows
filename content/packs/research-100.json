@@ -1,0 +1,3325 @@
+{
+  "packVersion": 3,
+  "name": "Research 100",
+  "rights": [
+    {
+      "id": "research-100-rights",
+      "owner": "WhoKnows content team",
+      "provenance": "original",
+      "evidence": "Original question wording researched against the cited public source.",
+      "permittedUses": [
+        "gameplay",
+        "testing"
+      ],
+      "territories": [
+        "worldwide"
+      ],
+      "credit": "WhoKnows content team",
+      "reviewedAt": "2026-12-30",
+      "reviewExpiresAt": "2027-12-30",
+      "withdrawn": false
+    }
+  ],
+  "questions": [
+    {
+      "key": "research-100-001",
+      "work": {
+        "title": "Science · Science 1",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://science.nasa.gov/solar-system/solar-system-facts/",
+      "rightsId": "research-100-rights",
+      "prompt": "What is the largest planet in our solar system?",
+      "options": [
+        {
+          "label": "Jupiter",
+          "correct": true
+        },
+        {
+          "label": "Saturn",
+          "correct": false
+        },
+        {
+          "label": "Neptune",
+          "correct": false
+        },
+        {
+          "label": "Earth",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://science.nasa.gov/solar-system/solar-system-facts/. Category: Science."
+    },
+    {
+      "key": "research-100-002",
+      "work": {
+        "title": "Science · Science 2",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://science.nasa.gov/solar-system/solar-system-facts/",
+      "rightsId": "research-100-rights",
+      "prompt": "How many planets orbit the Sun?",
+      "options": [
+        {
+          "label": "Seven",
+          "correct": false
+        },
+        {
+          "label": "Nine",
+          "correct": false
+        },
+        {
+          "label": "Ten",
+          "correct": false
+        },
+        {
+          "label": "Eight",
+          "correct": true
+        }
+      ],
+      "verificationNote": "Original question checked against https://science.nasa.gov/solar-system/solar-system-facts/. Category: Science."
+    },
+    {
+      "key": "research-100-003",
+      "work": {
+        "title": "Science · Science 3",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://science.nasa.gov/solar-system/solar-system-facts/",
+      "rightsId": "research-100-rights",
+      "prompt": "Which planet is classified as an ice giant?",
+      "options": [
+        {
+          "label": "Jupiter",
+          "correct": false
+        },
+        {
+          "label": "Venus",
+          "correct": false
+        },
+        {
+          "label": "Uranus",
+          "correct": true
+        },
+        {
+          "label": "Mars",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://science.nasa.gov/solar-system/solar-system-facts/. Category: Science."
+    },
+    {
+      "key": "research-100-004",
+      "work": {
+        "title": "Science · Science 4",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://science.nasa.gov/solar-system/solar-system-facts/",
+      "rightsId": "research-100-rights",
+      "prompt": "What is Earth’s natural satellite?",
+      "options": [
+        {
+          "label": "Phobos",
+          "correct": false
+        },
+        {
+          "label": "The Moon",
+          "correct": true
+        },
+        {
+          "label": "Titan",
+          "correct": false
+        },
+        {
+          "label": "Europa",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://science.nasa.gov/solar-system/solar-system-facts/. Category: Science."
+    },
+    {
+      "key": "research-100-005",
+      "work": {
+        "title": "Science · Science 5",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://science.nasa.gov/solar-system/solar-system-facts/",
+      "rightsId": "research-100-rights",
+      "prompt": "Which star is at the center of our solar system?",
+      "options": [
+        {
+          "label": "The Sun",
+          "correct": true
+        },
+        {
+          "label": "Sirius",
+          "correct": false
+        },
+        {
+          "label": "Polaris",
+          "correct": false
+        },
+        {
+          "label": "Betelgeuse",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://science.nasa.gov/solar-system/solar-system-facts/. Category: Science."
+    },
+    {
+      "key": "research-100-006",
+      "work": {
+        "title": "Science · Science 6",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://science.nasa.gov/solar-system/solar-system-facts/",
+      "rightsId": "research-100-rights",
+      "prompt": "What kind of galaxy contains our solar system?",
+      "options": [
+        {
+          "label": "Andromeda Galaxy",
+          "correct": false
+        },
+        {
+          "label": "Whirlpool Galaxy",
+          "correct": false
+        },
+        {
+          "label": "Sombrero Galaxy",
+          "correct": false
+        },
+        {
+          "label": "The Milky Way",
+          "correct": true
+        }
+      ],
+      "verificationNote": "Original question checked against https://science.nasa.gov/solar-system/solar-system-facts/. Category: Science."
+    },
+    {
+      "key": "research-100-007",
+      "work": {
+        "title": "Science · Science 7",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://science.nasa.gov/solar-system/solar-system-facts/",
+      "rightsId": "research-100-rights",
+      "prompt": "Which planet is known for its prominent rings?",
+      "options": [
+        {
+          "label": "Mars",
+          "correct": false
+        },
+        {
+          "label": "Venus",
+          "correct": false
+        },
+        {
+          "label": "Saturn",
+          "correct": true
+        },
+        {
+          "label": "Mercury",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://science.nasa.gov/solar-system/solar-system-facts/. Category: Science."
+    },
+    {
+      "key": "research-100-008",
+      "work": {
+        "title": "Science · Science 8",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://science.nasa.gov/solar-system/solar-system-facts/",
+      "rightsId": "research-100-rights",
+      "prompt": "What is the name of the cloud believed to surround the solar system?",
+      "options": [
+        {
+          "label": "Orion Arm",
+          "correct": false
+        },
+        {
+          "label": "The Oort Cloud",
+          "correct": true
+        },
+        {
+          "label": "Kuiper Belt",
+          "correct": false
+        },
+        {
+          "label": "Asteroid Belt",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://science.nasa.gov/solar-system/solar-system-facts/. Category: Science."
+    },
+    {
+      "key": "research-100-009",
+      "work": {
+        "title": "Science · Science 9",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://science.nasa.gov/solar-system/solar-system-facts/",
+      "rightsId": "research-100-rights",
+      "prompt": "Which planet is a terrestrial planet?",
+      "options": [
+        {
+          "label": "Mars",
+          "correct": true
+        },
+        {
+          "label": "Jupiter",
+          "correct": false
+        },
+        {
+          "label": "Neptune",
+          "correct": false
+        },
+        {
+          "label": "Saturn",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://science.nasa.gov/solar-system/solar-system-facts/. Category: Science."
+    },
+    {
+      "key": "research-100-010",
+      "work": {
+        "title": "Science · Science 10",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://science.nasa.gov/solar-system/solar-system-facts/",
+      "rightsId": "research-100-rights",
+      "prompt": "About how old is the solar system?",
+      "options": [
+        {
+          "label": "About 46 million years",
+          "correct": false
+        },
+        {
+          "label": "About 460 million years",
+          "correct": false
+        },
+        {
+          "label": "About 46 billion years",
+          "correct": false
+        },
+        {
+          "label": "About 4.6 billion years",
+          "correct": true
+        }
+      ],
+      "verificationNote": "Original question checked against https://science.nasa.gov/solar-system/solar-system-facts/. Category: Science."
+    },
+    {
+      "key": "research-100-011",
+      "work": {
+        "title": "Technology · Technology 1",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.rfc-editor.org/rfc/rfc9110.html",
+      "rightsId": "research-100-rights",
+      "prompt": "What does HTTP status 404 mean?",
+      "options": [
+        {
+          "label": "Conflict",
+          "correct": false
+        },
+        {
+          "label": "Accepted",
+          "correct": false
+        },
+        {
+          "label": "Not Found",
+          "correct": true
+        },
+        {
+          "label": "Unauthorized",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.rfc-editor.org/rfc/rfc9110.html. Category: Technology."
+    },
+    {
+      "key": "research-100-012",
+      "work": {
+        "title": "Technology · Technology 2",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.rfc-editor.org/info/rfc8259/",
+      "rightsId": "research-100-rights",
+      "prompt": "Which format uses objects, arrays, strings, numbers, booleans, and null?",
+      "options": [
+        {
+          "label": "YAML",
+          "correct": false
+        },
+        {
+          "label": "JSON",
+          "correct": true
+        },
+        {
+          "label": "HTML",
+          "correct": false
+        },
+        {
+          "label": "CSV",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.rfc-editor.org/info/rfc8259/. Category: Technology."
+    },
+    {
+      "key": "research-100-013",
+      "work": {
+        "title": "Technology · Technology 3",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a",
+      "rightsId": "research-100-rights",
+      "prompt": "Which HTML element creates a hyperlink?",
+      "options": [
+        {
+          "label": "The a element",
+          "correct": true
+        },
+        {
+          "label": "The img element",
+          "correct": false
+        },
+        {
+          "label": "The table element",
+          "correct": false
+        },
+        {
+          "label": "The form element",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a. Category: Technology."
+    },
+    {
+      "key": "research-100-014",
+      "work": {
+        "title": "Technology · Technology 4",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/color",
+      "rightsId": "research-100-rights",
+      "prompt": "Which CSS property changes text color?",
+      "options": [
+        {
+          "label": "font-style",
+          "correct": false
+        },
+        {
+          "label": "background-image",
+          "correct": false
+        },
+        {
+          "label": "display",
+          "correct": false
+        },
+        {
+          "label": "color",
+          "correct": true
+        }
+      ],
+      "verificationNote": "Original question checked against https://developer.mozilla.org/en-US/docs/Web/CSS/color. Category: Technology."
+    },
+    {
+      "key": "research-100-015",
+      "work": {
+        "title": "Technology · Technology 5",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository",
+      "rightsId": "research-100-rights",
+      "prompt": "Which Git command records staged changes?",
+      "options": [
+        {
+          "label": "git clone",
+          "correct": false
+        },
+        {
+          "label": "git branch",
+          "correct": false
+        },
+        {
+          "label": "git commit",
+          "correct": true
+        },
+        {
+          "label": "git fetch",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository. Category: Technology."
+    },
+    {
+      "key": "research-100-016",
+      "work": {
+        "title": "Technology · Technology 6",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://docs.python.org/3/tutorial/datastructures.html",
+      "rightsId": "research-100-rights",
+      "prompt": "Which Python collection stores key-value pairs?",
+      "options": [
+        {
+          "label": "set",
+          "correct": false
+        },
+        {
+          "label": "dict",
+          "correct": true
+        },
+        {
+          "label": "list",
+          "correct": false
+        },
+        {
+          "label": "tuple",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://docs.python.org/3/tutorial/datastructures.html. Category: Technology."
+    },
+    {
+      "key": "research-100-017",
+      "work": {
+        "title": "Technology · Technology 7",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.postgresql.org/docs/current/sql-select.html",
+      "rightsId": "research-100-rights",
+      "prompt": "Which SQL keyword retrieves rows?",
+      "options": [
+        {
+          "label": "SELECT",
+          "correct": true
+        },
+        {
+          "label": "MERGE",
+          "correct": false
+        },
+        {
+          "label": "GRANT",
+          "correct": false
+        },
+        {
+          "label": "VACUUM",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.postgresql.org/docs/current/sql-select.html. Category: Technology."
+    },
+    {
+      "key": "research-100-018",
+      "work": {
+        "title": "Technology · Technology 8",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.rfc-editor.org/rfc/rfc791",
+      "rightsId": "research-100-rights",
+      "prompt": "How many bits are in an IPv4 address?",
+      "options": [
+        {
+          "label": "16",
+          "correct": false
+        },
+        {
+          "label": "64",
+          "correct": false
+        },
+        {
+          "label": "128",
+          "correct": false
+        },
+        {
+          "label": "32",
+          "correct": true
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.rfc-editor.org/rfc/rfc791. Category: Technology."
+    },
+    {
+      "key": "research-100-019",
+      "work": {
+        "title": "Technology · Technology 9",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.cloudflare.com/learning/dns/what-is-dns/",
+      "rightsId": "research-100-rights",
+      "prompt": "What does DNS primarily translate?",
+      "options": [
+        {
+          "label": "Images to pixels",
+          "correct": false
+        },
+        {
+          "label": "Audio to MIDI",
+          "correct": false
+        },
+        {
+          "label": "Domain names to IP addresses",
+          "correct": true
+        },
+        {
+          "label": "Passwords to hashes",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.cloudflare.com/learning/dns/what-is-dns/. Category: Technology."
+    },
+    {
+      "key": "research-100-020",
+      "work": {
+        "title": "Technology · Technology 10",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.rfc-editor.org/rfc/rfc9110.html",
+      "rightsId": "research-100-rights",
+      "prompt": "Which protocol secures HTTP with encryption?",
+      "options": [
+        {
+          "label": "TELNET",
+          "correct": false
+        },
+        {
+          "label": "HTTPS",
+          "correct": true
+        },
+        {
+          "label": "FTP",
+          "correct": false
+        },
+        {
+          "label": "SMTP",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.rfc-editor.org/rfc/rfc9110.html. Category: Technology."
+    },
+    {
+      "key": "research-100-021",
+      "work": {
+        "title": "History · History 1",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.britannica.com/place/Machu-Picchu",
+      "rightsId": "research-100-rights",
+      "prompt": "Which ancient civilization built Machu Picchu?",
+      "options": [
+        {
+          "label": "The Inca",
+          "correct": true
+        },
+        {
+          "label": "The Romans",
+          "correct": false
+        },
+        {
+          "label": "The Vikings",
+          "correct": false
+        },
+        {
+          "label": "The Khmer",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.britannica.com/place/Machu-Picchu. Category: History."
+    },
+    {
+      "key": "research-100-022",
+      "work": {
+        "title": "History · History 2",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.olympics.com/ioc/celebrate-olympic-games",
+      "rightsId": "research-100-rights",
+      "prompt": "In which city were the first modern Olympic Games held?",
+      "options": [
+        {
+          "label": "Paris",
+          "correct": false
+        },
+        {
+          "label": "London",
+          "correct": false
+        },
+        {
+          "label": "Rome",
+          "correct": false
+        },
+        {
+          "label": "Athens",
+          "correct": true
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.olympics.com/ioc/celebrate-olympic-games. Category: History."
+    },
+    {
+      "key": "research-100-023",
+      "work": {
+        "title": "History · History 3",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.britannica.com/topic/Magna-Carta",
+      "rightsId": "research-100-rights",
+      "prompt": "Which document limited the English king’s power in 1215?",
+      "options": [
+        {
+          "label": "The Treaty of Versailles",
+          "correct": false
+        },
+        {
+          "label": "The Code of Hammurabi",
+          "correct": false
+        },
+        {
+          "label": "Magna Carta",
+          "correct": true
+        },
+        {
+          "label": "The Domesday Book",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.britannica.com/topic/Magna-Carta. Category: History."
+    },
+    {
+      "key": "research-100-024",
+      "work": {
+        "title": "History · History 4",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.britannica.com/technology/printing-press",
+      "rightsId": "research-100-rights",
+      "prompt": "Who is credited with developing the movable-type printing press in Europe?",
+      "options": [
+        {
+          "label": "Isaac Newton",
+          "correct": false
+        },
+        {
+          "label": "Johannes Gutenberg",
+          "correct": true
+        },
+        {
+          "label": "Leonardo da Vinci",
+          "correct": false
+        },
+        {
+          "label": "Galileo Galilei",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.britannica.com/technology/printing-press. Category: History."
+    },
+    {
+      "key": "research-100-025",
+      "work": {
+        "title": "History · History 5",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.britannica.com/topic/cursus-publicus",
+      "rightsId": "research-100-rights",
+      "prompt": "Which empire used the road network called the cursus publicus?",
+      "options": [
+        {
+          "label": "The Roman Empire",
+          "correct": true
+        },
+        {
+          "label": "The Aztec Empire",
+          "correct": false
+        },
+        {
+          "label": "The Mali Empire",
+          "correct": false
+        },
+        {
+          "label": "The Inca Empire",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.britannica.com/topic/cursus-publicus. Category: History."
+    },
+    {
+      "key": "research-100-026",
+      "work": {
+        "title": "History · History 6",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.britishmuseum.org/collection/object/Y_EA24",
+      "rightsId": "research-100-rights",
+      "prompt": "The Rosetta Stone helped decode which writing system?",
+      "options": [
+        {
+          "label": "Cuneiform",
+          "correct": false
+        },
+        {
+          "label": "Linear B",
+          "correct": false
+        },
+        {
+          "label": "Runes",
+          "correct": false
+        },
+        {
+          "label": "Egyptian hieroglyphs",
+          "correct": true
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.britishmuseum.org/collection/object/Y_EA24. Category: History."
+    },
+    {
+      "key": "research-100-027",
+      "work": {
+        "title": "History · History 7",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.britannica.com/place/Pompeii",
+      "rightsId": "research-100-rights",
+      "prompt": "Which city was buried by Mount Vesuvius in AD 79?",
+      "options": [
+        {
+          "label": "Sparta",
+          "correct": false
+        },
+        {
+          "label": "Troy",
+          "correct": false
+        },
+        {
+          "label": "Pompeii",
+          "correct": true
+        },
+        {
+          "label": "Carthage",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.britannica.com/place/Pompeii. Category: History."
+    },
+    {
+      "key": "research-100-028",
+      "work": {
+        "title": "History · History 8",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.nasa.gov/history/alsj/a11/a11.html",
+      "rightsId": "research-100-rights",
+      "prompt": "Who was the first person to walk on the Moon?",
+      "options": [
+        {
+          "label": "Michael Collins",
+          "correct": false
+        },
+        {
+          "label": "Neil Armstrong",
+          "correct": true
+        },
+        {
+          "label": "Buzz Aldrin",
+          "correct": false
+        },
+        {
+          "label": "Yuri Gagarin",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.nasa.gov/history/alsj/a11/a11.html. Category: History."
+    },
+    {
+      "key": "research-100-029",
+      "work": {
+        "title": "History · History 9",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.britannica.com/topic/democracy",
+      "rightsId": "research-100-rights",
+      "prompt": "Which civilization developed democracy in Athens?",
+      "options": [
+        {
+          "label": "Ancient Greece",
+          "correct": true
+        },
+        {
+          "label": "Ancient Egypt",
+          "correct": false
+        },
+        {
+          "label": "The Maya",
+          "correct": false
+        },
+        {
+          "label": "The Shang dynasty",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.britannica.com/topic/democracy. Category: History."
+    },
+    {
+      "key": "research-100-030",
+      "work": {
+        "title": "History · History 10",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.britannica.com/topic/Silk-Road-trade-route",
+      "rightsId": "research-100-rights",
+      "prompt": "The Silk Road primarily connected China with which region?",
+      "options": [
+        {
+          "label": "Australia and Polynesia",
+          "correct": false
+        },
+        {
+          "label": "Sub-Saharan Africa only",
+          "correct": false
+        },
+        {
+          "label": "Antarctica",
+          "correct": false
+        },
+        {
+          "label": "Europe and the Mediterranean",
+          "correct": true
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.britannica.com/topic/Silk-Road-trade-route. Category: History."
+    },
+    {
+      "key": "research-100-031",
+      "work": {
+        "title": "Geography · Geography 1",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.britannica.com/place/Pacific-Ocean",
+      "rightsId": "research-100-rights",
+      "prompt": "What is the largest ocean on Earth?",
+      "options": [
+        {
+          "label": "The Indian Ocean",
+          "correct": false
+        },
+        {
+          "label": "The Arctic Ocean",
+          "correct": false
+        },
+        {
+          "label": "The Pacific Ocean",
+          "correct": true
+        },
+        {
+          "label": "The Atlantic Ocean",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.britannica.com/place/Pacific-Ocean. Category: Geography."
+    },
+    {
+      "key": "research-100-032",
+      "work": {
+        "title": "Geography · Geography 2",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.britannica.com/place/Nile-River",
+      "rightsId": "research-100-rights",
+      "prompt": "Which river flows through Egypt?",
+      "options": [
+        {
+          "label": "The Mekong",
+          "correct": false
+        },
+        {
+          "label": "The Nile",
+          "correct": true
+        },
+        {
+          "label": "The Danube",
+          "correct": false
+        },
+        {
+          "label": "The Amazon",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.britannica.com/place/Nile-River. Category: Geography."
+    },
+    {
+      "key": "research-100-033",
+      "work": {
+        "title": "Geography · Geography 3",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.britannica.com/place/Tokyo",
+      "rightsId": "research-100-rights",
+      "prompt": "What is the capital of Japan?",
+      "options": [
+        {
+          "label": "Tokyo",
+          "correct": true
+        },
+        {
+          "label": "Kyoto",
+          "correct": false
+        },
+        {
+          "label": "Osaka",
+          "correct": false
+        },
+        {
+          "label": "Sapporo",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.britannica.com/place/Tokyo. Category: Geography."
+    },
+    {
+      "key": "research-100-034",
+      "work": {
+        "title": "Geography · Geography 4",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.britannica.com/place/Sahara-desert-Africa",
+      "rightsId": "research-100-rights",
+      "prompt": "Which desert covers much of northern Africa?",
+      "options": [
+        {
+          "label": "The Gobi",
+          "correct": false
+        },
+        {
+          "label": "The Atacama",
+          "correct": false
+        },
+        {
+          "label": "The Kalahari",
+          "correct": false
+        },
+        {
+          "label": "The Sahara",
+          "correct": true
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.britannica.com/place/Sahara-desert-Africa. Category: Geography."
+    },
+    {
+      "key": "research-100-035",
+      "work": {
+        "title": "Geography · Geography 5",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.britannica.com/place/Patagonia",
+      "rightsId": "research-100-rights",
+      "prompt": "Which country contains the region of Patagonia?",
+      "options": [
+        {
+          "label": "India and Nepal",
+          "correct": false
+        },
+        {
+          "label": "Canada and the United States",
+          "correct": false
+        },
+        {
+          "label": "Argentina and Chile",
+          "correct": true
+        },
+        {
+          "label": "Spain and Portugal",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.britannica.com/place/Patagonia. Category: Geography."
+    },
+    {
+      "key": "research-100-036",
+      "work": {
+        "title": "Geography · Geography 6",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.britannica.com/place/Mount-Everest",
+      "rightsId": "research-100-rights",
+      "prompt": "What is the highest mountain above sea level?",
+      "options": [
+        {
+          "label": "Mont Blanc",
+          "correct": false
+        },
+        {
+          "label": "Mount Everest",
+          "correct": true
+        },
+        {
+          "label": "K2",
+          "correct": false
+        },
+        {
+          "label": "Kilimanjaro",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.britannica.com/place/Mount-Everest. Category: Geography."
+    },
+    {
+      "key": "research-100-037",
+      "work": {
+        "title": "Geography · Geography 7",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.britannica.com/place/Africa",
+      "rightsId": "research-100-rights",
+      "prompt": "Which continent has the most countries?",
+      "options": [
+        {
+          "label": "Africa",
+          "correct": true
+        },
+        {
+          "label": "Europe",
+          "correct": false
+        },
+        {
+          "label": "Asia",
+          "correct": false
+        },
+        {
+          "label": "South America",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.britannica.com/place/Africa. Category: Geography."
+    },
+    {
+      "key": "research-100-038",
+      "work": {
+        "title": "Geography · Geography 8",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.britannica.com/science/Equator-geography",
+      "rightsId": "research-100-rights",
+      "prompt": "What imaginary line divides Earth into Northern and Southern Hemispheres?",
+      "options": [
+        {
+          "label": "The Prime Meridian",
+          "correct": false
+        },
+        {
+          "label": "The Tropic of Cancer",
+          "correct": false
+        },
+        {
+          "label": "The International Date Line",
+          "correct": false
+        },
+        {
+          "label": "The Equator",
+          "correct": true
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.britannica.com/science/Equator-geography. Category: Geography."
+    },
+    {
+      "key": "research-100-039",
+      "work": {
+        "title": "Geography · Geography 9",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.britannica.com/place/Italy",
+      "rightsId": "research-100-rights",
+      "prompt": "Which country is shaped like a boot?",
+      "options": [
+        {
+          "label": "Portugal",
+          "correct": false
+        },
+        {
+          "label": "Croatia",
+          "correct": false
+        },
+        {
+          "label": "Italy",
+          "correct": true
+        },
+        {
+          "label": "Greece",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.britannica.com/place/Italy. Category: Geography."
+    },
+    {
+      "key": "research-100-040",
+      "work": {
+        "title": "Geography · Geography 10",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.britannica.com/place/Mediterranean-Sea",
+      "rightsId": "research-100-rights",
+      "prompt": "Which sea lies between Europe and Africa?",
+      "options": [
+        {
+          "label": "The Coral Sea",
+          "correct": false
+        },
+        {
+          "label": "The Mediterranean Sea",
+          "correct": true
+        },
+        {
+          "label": "The Baltic Sea",
+          "correct": false
+        },
+        {
+          "label": "The Caribbean Sea",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.britannica.com/place/Mediterranean-Sea. Category: Geography."
+    },
+    {
+      "key": "research-100-041",
+      "work": {
+        "title": "Sports · Sports 1",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.olympics.com/ioc/celebrate-olympic-games",
+      "rightsId": "research-100-rights",
+      "prompt": "How often are the Summer and Winter Olympic Games held in the modern alternating cycle?",
+      "options": [
+        {
+          "label": "Every two years, alternating editions",
+          "correct": true
+        },
+        {
+          "label": "Every year",
+          "correct": false
+        },
+        {
+          "label": "Every three years",
+          "correct": false
+        },
+        {
+          "label": "Every five years",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.olympics.com/ioc/celebrate-olympic-games. Category: Sports."
+    },
+    {
+      "key": "research-100-042",
+      "work": {
+        "title": "Sports · Sports 2",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.olympics.com/ioc/celebrate-olympic-games",
+      "rightsId": "research-100-rights",
+      "prompt": "Where was the first modern Olympic Games held in 1896?",
+      "options": [
+        {
+          "label": "Chamonix",
+          "correct": false
+        },
+        {
+          "label": "London",
+          "correct": false
+        },
+        {
+          "label": "Paris",
+          "correct": false
+        },
+        {
+          "label": "Athens",
+          "correct": true
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.olympics.com/ioc/celebrate-olympic-games. Category: Sports."
+    },
+    {
+      "key": "research-100-043",
+      "work": {
+        "title": "Sports · Sports 3",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.theifab.com/laws/latest/the-players/",
+      "rightsId": "research-100-rights",
+      "prompt": "How many players from one team are on the field in association football?",
+      "options": [
+        {
+          "label": "7",
+          "correct": false
+        },
+        {
+          "label": "9",
+          "correct": false
+        },
+        {
+          "label": "11",
+          "correct": true
+        },
+        {
+          "label": "5",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.theifab.com/laws/latest/the-players/. Category: Sports."
+    },
+    {
+      "key": "research-100-044",
+      "work": {
+        "title": "Sports · Sports 4",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.olympics.com/ioc/news/the-inaugural-modern-olympic-marathon",
+      "rightsId": "research-100-rights",
+      "prompt": "How long is an Olympic marathon traditionally?",
+      "options": [
+        {
+          "label": "26 kilometres",
+          "correct": false
+        },
+        {
+          "label": "42.195 kilometres",
+          "correct": true
+        },
+        {
+          "label": "40 kilometres",
+          "correct": false
+        },
+        {
+          "label": "50 kilometres",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.olympics.com/ioc/news/the-inaugural-modern-olympic-marathon. Category: Sports."
+    },
+    {
+      "key": "research-100-045",
+      "work": {
+        "title": "Sports · Sports 5",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.britannica.com/sports/badminton",
+      "rightsId": "research-100-rights",
+      "prompt": "Which sport uses a shuttlecock?",
+      "options": [
+        {
+          "label": "Badminton",
+          "correct": true
+        },
+        {
+          "label": "Squash",
+          "correct": false
+        },
+        {
+          "label": "Water polo",
+          "correct": false
+        },
+        {
+          "label": "Curling",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.britannica.com/sports/badminton. Category: Sports."
+    },
+    {
+      "key": "research-100-046",
+      "work": {
+        "title": "Sports · Sports 6",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.fiba.basketball/official-basketball-rules",
+      "rightsId": "research-100-rights",
+      "prompt": "In basketball, how many points is a free throw worth?",
+      "options": [
+        {
+          "label": "Two",
+          "correct": false
+        },
+        {
+          "label": "Three",
+          "correct": false
+        },
+        {
+          "label": "Four",
+          "correct": false
+        },
+        {
+          "label": "One",
+          "correct": true
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.fiba.basketball/official-basketball-rules. Category: Sports."
+    },
+    {
+      "key": "research-100-047",
+      "work": {
+        "title": "Sports · Sports 7",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.fide.com/FIDE/handbook/LawsOfChess.pdf",
+      "rightsId": "research-100-rights",
+      "prompt": "Which chess piece moves in an L shape?",
+      "options": [
+        {
+          "label": "The rook",
+          "correct": false
+        },
+        {
+          "label": "The queen",
+          "correct": false
+        },
+        {
+          "label": "The knight",
+          "correct": true
+        },
+        {
+          "label": "The bishop",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.fide.com/FIDE/handbook/LawsOfChess.pdf. Category: Sports."
+    },
+    {
+      "key": "research-100-048",
+      "work": {
+        "title": "Sports · Sports 8",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.nhl.com/stanley-cup",
+      "rightsId": "research-100-rights",
+      "prompt": "Which sport awards the Stanley Cup?",
+      "options": [
+        {
+          "label": "Tennis",
+          "correct": false
+        },
+        {
+          "label": "Ice hockey",
+          "correct": true
+        },
+        {
+          "label": "Baseball",
+          "correct": false
+        },
+        {
+          "label": "Rugby",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.nhl.com/stanley-cup. Category: Sports."
+    },
+    {
+      "key": "research-100-049",
+      "work": {
+        "title": "Sports · Sports 9",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.itftennis.com/en/about-us/organisation/rules-and-regulations/",
+      "rightsId": "research-100-rights",
+      "prompt": "In tennis, what score follows deuce when a player wins the next point?",
+      "options": [
+        {
+          "label": "Advantage",
+          "correct": true
+        },
+        {
+          "label": "Match point",
+          "correct": false
+        },
+        {
+          "label": "Break point only",
+          "correct": false
+        },
+        {
+          "label": "Love",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.itftennis.com/en/about-us/organisation/rules-and-regulations/. Category: Sports."
+    },
+    {
+      "key": "research-100-050",
+      "work": {
+        "title": "Sports · Sports 10",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.fifa.com/tournaments/mens/worldcup/1930uruguay",
+      "rightsId": "research-100-rights",
+      "prompt": "Which country hosted the first FIFA World Cup in 1930?",
+      "options": [
+        {
+          "label": "Brazil",
+          "correct": false
+        },
+        {
+          "label": "Italy",
+          "correct": false
+        },
+        {
+          "label": "France",
+          "correct": false
+        },
+        {
+          "label": "Uruguay",
+          "correct": true
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.fifa.com/tournaments/mens/worldcup/1930uruguay. Category: Sports."
+    },
+    {
+      "key": "research-100-051",
+      "work": {
+        "title": "Music · Music 1",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.britannica.com/art/piano",
+      "rightsId": "research-100-rights",
+      "prompt": "Which instrument has 88 keys in its standard modern form?",
+      "options": [
+        {
+          "label": "The flute",
+          "correct": false
+        },
+        {
+          "label": "The trumpet",
+          "correct": false
+        },
+        {
+          "label": "The piano",
+          "correct": true
+        },
+        {
+          "label": "The violin",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.britannica.com/art/piano. Category: Music."
+    },
+    {
+      "key": "research-100-052",
+      "work": {
+        "title": "Music · Music 2",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.britannica.com/art/staff-music",
+      "rightsId": "research-100-rights",
+      "prompt": "How many lines are on a standard musical staff?",
+      "options": [
+        {
+          "label": "Seven",
+          "correct": false
+        },
+        {
+          "label": "Five",
+          "correct": true
+        },
+        {
+          "label": "Four",
+          "correct": false
+        },
+        {
+          "label": "Six",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.britannica.com/art/staff-music. Category: Music."
+    },
+    {
+      "key": "research-100-053",
+      "work": {
+        "title": "Music · Music 3",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.britannica.com/art/stringed-instrument",
+      "rightsId": "research-100-rights",
+      "prompt": "Which family does the violin belong to?",
+      "options": [
+        {
+          "label": "Strings",
+          "correct": true
+        },
+        {
+          "label": "Brass",
+          "correct": false
+        },
+        {
+          "label": "Woodwind",
+          "correct": false
+        },
+        {
+          "label": "Percussion",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.britannica.com/art/stringed-instrument. Category: Music."
+    },
+    {
+      "key": "research-100-054",
+      "work": {
+        "title": "Music · Music 4",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.britannica.com/art/tempo-music",
+      "rightsId": "research-100-rights",
+      "prompt": "What does tempo describe in music?",
+      "options": [
+        {
+          "label": "Volume",
+          "correct": false
+        },
+        {
+          "label": "Pitch",
+          "correct": false
+        },
+        {
+          "label": "Timbre",
+          "correct": false
+        },
+        {
+          "label": "Speed",
+          "correct": true
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.britannica.com/art/tempo-music. Category: Music."
+    },
+    {
+      "key": "research-100-055",
+      "work": {
+        "title": "Music · Music 5",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.britannica.com/art/clef-music",
+      "rightsId": "research-100-rights",
+      "prompt": "Which clef is commonly used for higher vocal and instrumental parts?",
+      "options": [
+        {
+          "label": "Alto clef only",
+          "correct": false
+        },
+        {
+          "label": "Tenor drum clef",
+          "correct": false
+        },
+        {
+          "label": "Treble clef",
+          "correct": true
+        },
+        {
+          "label": "Bass clef",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.britannica.com/art/clef-music. Category: Music."
+    },
+    {
+      "key": "research-100-056",
+      "work": {
+        "title": "Music · Music 6",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.britannica.com/biography/Ludwig-van-Beethoven",
+      "rightsId": "research-100-rights",
+      "prompt": "Which composer wrote the Ninth Symphony commonly associated with “Ode to Joy”?",
+      "options": [
+        {
+          "label": "Frédéric Chopin",
+          "correct": false
+        },
+        {
+          "label": "Ludwig van Beethoven",
+          "correct": true
+        },
+        {
+          "label": "Johann Sebastian Bach",
+          "correct": false
+        },
+        {
+          "label": "Wolfgang Amadeus Mozart",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.britannica.com/biography/Ludwig-van-Beethoven. Category: Music."
+    },
+    {
+      "key": "research-100-057",
+      "work": {
+        "title": "Music · Music 7",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.britannica.com/art/conductor-music",
+      "rightsId": "research-100-rights",
+      "prompt": "What is an orchestra’s conductor primarily responsible for?",
+      "options": [
+        {
+          "label": "Coordinating the ensemble’s performance",
+          "correct": true
+        },
+        {
+          "label": "Building instruments",
+          "correct": false
+        },
+        {
+          "label": "Writing every lyric",
+          "correct": false
+        },
+        {
+          "label": "Selling concert tickets",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.britannica.com/art/conductor-music. Category: Music."
+    },
+    {
+      "key": "research-100-058",
+      "work": {
+        "title": "Music · Music 8",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.britannica.com/art/violin",
+      "rightsId": "research-100-rights",
+      "prompt": "Which instrument is played with a bow and rests under the player’s chin?",
+      "options": [
+        {
+          "label": "Cello",
+          "correct": false
+        },
+        {
+          "label": "Bassoon",
+          "correct": false
+        },
+        {
+          "label": "Clarinet",
+          "correct": false
+        },
+        {
+          "label": "Violin",
+          "correct": true
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.britannica.com/art/violin. Category: Music."
+    },
+    {
+      "key": "research-100-059",
+      "work": {
+        "title": "Music · Music 9",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.britannica.com/art/duet-music",
+      "rightsId": "research-100-rights",
+      "prompt": "What is a duet?",
+      "options": [
+        {
+          "label": "A four-part choir",
+          "correct": false
+        },
+        {
+          "label": "A dance without music",
+          "correct": false
+        },
+        {
+          "label": "A performance for two voices or instruments",
+          "correct": true
+        },
+        {
+          "label": "A solo for drums",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.britannica.com/art/duet-music. Category: Music."
+    },
+    {
+      "key": "research-100-060",
+      "work": {
+        "title": "Music · Music 10",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.britannica.com/art/accidental-music",
+      "rightsId": "research-100-rights",
+      "prompt": "Which symbol raises a note by a semitone?",
+      "options": [
+        {
+          "label": "Rest",
+          "correct": false
+        },
+        {
+          "label": "Sharp",
+          "correct": true
+        },
+        {
+          "label": "Flat",
+          "correct": false
+        },
+        {
+          "label": "Natural",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.britannica.com/art/accidental-music. Category: Music."
+    },
+    {
+      "key": "research-100-061",
+      "work": {
+        "title": "Movies and TV · Screen 1",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.britannica.com/topic/Spirited-Away",
+      "rightsId": "research-100-rights",
+      "prompt": "Who directed the film Spirited Away?",
+      "options": [
+        {
+          "label": "Hayao Miyazaki",
+          "correct": true
+        },
+        {
+          "label": "Satoshi Kon",
+          "correct": false
+        },
+        {
+          "label": "Mamoru Hosoda",
+          "correct": false
+        },
+        {
+          "label": "Akira Kurosawa",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.britannica.com/topic/Spirited-Away. Category: Movies and TV."
+    },
+    {
+      "key": "research-100-062",
+      "work": {
+        "title": "Movies and TV · Screen 2",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.dc.com/characters/batman",
+      "rightsId": "research-100-rights",
+      "prompt": "Which fictional city is Batman most associated with?",
+      "options": [
+        {
+          "label": "Metropolis",
+          "correct": false
+        },
+        {
+          "label": "Central City",
+          "correct": false
+        },
+        {
+          "label": "Star City",
+          "correct": false
+        },
+        {
+          "label": "Gotham City",
+          "correct": true
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.dc.com/characters/batman. Category: Movies and TV."
+    },
+    {
+      "key": "research-100-063",
+      "work": {
+        "title": "Movies and TV · Screen 3",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.britannica.com/topic/Game-of-Thrones",
+      "rightsId": "research-100-rights",
+      "prompt": "Which television series features the fictional continent of Westeros?",
+      "options": [
+        {
+          "label": "The Crown",
+          "correct": false
+        },
+        {
+          "label": "Lost",
+          "correct": false
+        },
+        {
+          "label": "Game of Thrones",
+          "correct": true
+        },
+        {
+          "label": "The Expanse",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.britannica.com/topic/Game-of-Thrones. Category: Movies and TV."
+    },
+    {
+      "key": "research-100-064",
+      "work": {
+        "title": "Movies and TV · Screen 4",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.marvel.com/movies/iron-man",
+      "rightsId": "research-100-rights",
+      "prompt": "Who played the title character in the 2008 film Iron Man?",
+      "options": [
+        {
+          "label": "Mark Ruffalo",
+          "correct": false
+        },
+        {
+          "label": "Robert Downey Jr.",
+          "correct": true
+        },
+        {
+          "label": "Chris Evans",
+          "correct": false
+        },
+        {
+          "label": "Hugh Jackman",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.marvel.com/movies/iron-man. Category: Movies and TV."
+    },
+    {
+      "key": "research-100-065",
+      "work": {
+        "title": "Movies and TV · Screen 5",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.starwars.com/databank/luke-skywalker",
+      "rightsId": "research-100-rights",
+      "prompt": "Which film franchise includes the character Luke Skywalker?",
+      "options": [
+        {
+          "label": "Star Wars",
+          "correct": true
+        },
+        {
+          "label": "Star Trek",
+          "correct": false
+        },
+        {
+          "label": "The Matrix",
+          "correct": false
+        },
+        {
+          "label": "Indiana Jones",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.starwars.com/databank/luke-skywalker. Category: Movies and TV."
+    },
+    {
+      "key": "research-100-066",
+      "work": {
+        "title": "Movies and TV · Screen 6",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.britannica.com/topic/Harry-Potter",
+      "rightsId": "research-100-rights",
+      "prompt": "What is the name of the school in the Harry Potter series?",
+      "options": [
+        {
+          "label": "Beauxbatons",
+          "correct": false
+        },
+        {
+          "label": "Durmstrang",
+          "correct": false
+        },
+        {
+          "label": "Ravenclaw Academy",
+          "correct": false
+        },
+        {
+          "label": "Hogwarts",
+          "correct": true
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.britannica.com/topic/Harry-Potter. Category: Movies and TV."
+    },
+    {
+      "key": "research-100-067",
+      "work": {
+        "title": "Movies and TV · Screen 7",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.britannica.com/topic/The-Simpsons",
+      "rightsId": "research-100-rights",
+      "prompt": "Which animated series is set primarily in Springfield?",
+      "options": [
+        {
+          "label": "Futurama",
+          "correct": false
+        },
+        {
+          "label": "Family Guy",
+          "correct": false
+        },
+        {
+          "label": "The Simpsons",
+          "correct": true
+        },
+        {
+          "label": "South Park",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.britannica.com/topic/The-Simpsons. Category: Movies and TV."
+    },
+    {
+      "key": "research-100-068",
+      "work": {
+        "title": "Movies and TV · Screen 8",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.britannica.com/biography/Steven-Spielberg",
+      "rightsId": "research-100-rights",
+      "prompt": "Who directed the film Jaws?",
+      "options": [
+        {
+          "label": "Ridley Scott",
+          "correct": false
+        },
+        {
+          "label": "Steven Spielberg",
+          "correct": true
+        },
+        {
+          "label": "George Lucas",
+          "correct": false
+        },
+        {
+          "label": "James Cameron",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.britannica.com/biography/Steven-Spielberg. Category: Movies and TV."
+    },
+    {
+      "key": "research-100-069",
+      "work": {
+        "title": "Movies and TV · Screen 9",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.oscars.org/oscars/ceremonies",
+      "rightsId": "research-100-rights",
+      "prompt": "Which award is commonly called the Oscar?",
+      "options": [
+        {
+          "label": "The Academy Award",
+          "correct": true
+        },
+        {
+          "label": "The Emmy Award",
+          "correct": false
+        },
+        {
+          "label": "The Tony Award",
+          "correct": false
+        },
+        {
+          "label": "The Grammy Award",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.oscars.org/oscars/ceremonies. Category: Movies and TV."
+    },
+    {
+      "key": "research-100-070",
+      "work": {
+        "title": "Movies and TV · Screen 10",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.britannica.com/art/detective-fiction",
+      "rightsId": "research-100-rights",
+      "prompt": "Which genre most often centers on solving a crime or mystery?",
+      "options": [
+        {
+          "label": "Western",
+          "correct": false
+        },
+        {
+          "label": "Musical",
+          "correct": false
+        },
+        {
+          "label": "Sports documentary",
+          "correct": false
+        },
+        {
+          "label": "Detective fiction",
+          "correct": true
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.britannica.com/art/detective-fiction. Category: Movies and TV."
+    },
+    {
+      "key": "research-100-071",
+      "work": {
+        "title": "Gaming · Gaming 1",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.nintendo.com/us/characters/mario/",
+      "rightsId": "research-100-rights",
+      "prompt": "Which company created the Mario series?",
+      "options": [
+        {
+          "label": "Atari",
+          "correct": false
+        },
+        {
+          "label": "Valve",
+          "correct": false
+        },
+        {
+          "label": "Nintendo",
+          "correct": true
+        },
+        {
+          "label": "Sega",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.nintendo.com/us/characters/mario/. Category: Gaming."
+    },
+    {
+      "key": "research-100-072",
+      "work": {
+        "title": "Gaming · Gaming 2",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://tetris.com/about-tetris",
+      "rightsId": "research-100-rights",
+      "prompt": "What is the main objective in Tetris?",
+      "options": [
+        {
+          "label": "Build a civilization",
+          "correct": false
+        },
+        {
+          "label": "Complete horizontal lines of blocks",
+          "correct": true
+        },
+        {
+          "label": "Collect rings",
+          "correct": false
+        },
+        {
+          "label": "Capture a flag",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://tetris.com/about-tetris. Category: Gaming."
+    },
+    {
+      "key": "research-100-073",
+      "work": {
+        "title": "Gaming · Gaming 3",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.nintendo.com/us/store/products/the-legend-of-zelda-breath-of-the-wild-switch/",
+      "rightsId": "research-100-rights",
+      "prompt": "Which game world includes Hyrule?",
+      "options": [
+        {
+          "label": "The Legend of Zelda",
+          "correct": true
+        },
+        {
+          "label": "Final Fantasy",
+          "correct": false
+        },
+        {
+          "label": "Minecraft",
+          "correct": false
+        },
+        {
+          "label": "The Sims",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.nintendo.com/us/store/products/the-legend-of-zelda-breath-of-the-wild-switch/. Category: Gaming."
+    },
+    {
+      "key": "research-100-074",
+      "work": {
+        "title": "Gaming · Gaming 4",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://dictionary.cambridge.org/dictionary/english/npc",
+      "rightsId": "research-100-rights",
+      "prompt": "What does NPC commonly mean in games?",
+      "options": [
+        {
+          "label": "New playable champion",
+          "correct": false
+        },
+        {
+          "label": "Network play code",
+          "correct": false
+        },
+        {
+          "label": "Next point counter",
+          "correct": false
+        },
+        {
+          "label": "Non-player character",
+          "correct": true
+        }
+      ],
+      "verificationNote": "Original question checked against https://dictionary.cambridge.org/dictionary/english/npc. Category: Gaming."
+    },
+    {
+      "key": "research-100-075",
+      "work": {
+        "title": "Gaming · Gaming 5",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.minecraft.net/en-us/about-minecraft",
+      "rightsId": "research-100-rights",
+      "prompt": "Which genre is Minecraft primarily associated with?",
+      "options": [
+        {
+          "label": "Racing simulation",
+          "correct": false
+        },
+        {
+          "label": "Fighting game",
+          "correct": false
+        },
+        {
+          "label": "Sandbox",
+          "correct": true
+        },
+        {
+          "label": "Rhythm game",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.minecraft.net/en-us/about-minecraft. Category: Gaming."
+    },
+    {
+      "key": "research-100-076",
+      "work": {
+        "title": "Gaming · Gaming 6",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.fide.com/FIDE/handbook/LawsOfChess.pdf",
+      "rightsId": "research-100-rights",
+      "prompt": "In chess software, what is a “checkmate”?",
+      "options": [
+        {
+          "label": "A time-out only",
+          "correct": false
+        },
+        {
+          "label": "A king is threatened with no legal escape",
+          "correct": true
+        },
+        {
+          "label": "A drawn game",
+          "correct": false
+        },
+        {
+          "label": "A pawn promotion",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.fide.com/FIDE/handbook/LawsOfChess.pdf. Category: Gaming."
+    },
+    {
+      "key": "research-100-077",
+      "work": {
+        "title": "Gaming · Gaming 7",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.pokemon.com/us/strategy/pokemon-type-chart-guide",
+      "rightsId": "research-100-rights",
+      "prompt": "Which Pokémon type is super effective against Water in the standard type chart?",
+      "options": [
+        {
+          "label": "Electric",
+          "correct": true
+        },
+        {
+          "label": "Fire",
+          "correct": false
+        },
+        {
+          "label": "Ground",
+          "correct": false
+        },
+        {
+          "label": "Rock",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.pokemon.com/us/strategy/pokemon-type-chart-guide. Category: Gaming."
+    },
+    {
+      "key": "research-100-078",
+      "work": {
+        "title": "Gaming · Gaming 8",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.playstation.com/en-us/corporate/about-us/",
+      "rightsId": "research-100-rights",
+      "prompt": "Which company developed the PlayStation console?",
+      "options": [
+        {
+          "label": "Microsoft",
+          "correct": false
+        },
+        {
+          "label": "Nintendo",
+          "correct": false
+        },
+        {
+          "label": "Sega",
+          "correct": false
+        },
+        {
+          "label": "Sony",
+          "correct": true
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.playstation.com/en-us/corporate/about-us/. Category: Gaming."
+    },
+    {
+      "key": "research-100-079",
+      "work": {
+        "title": "Gaming · Gaming 9",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.speedrun.com/howto",
+      "rightsId": "research-100-rights",
+      "prompt": "What is a “speedrun”?",
+      "options": [
+        {
+          "label": "Running a game server",
+          "correct": false
+        },
+        {
+          "label": "Buying a faster console",
+          "correct": false
+        },
+        {
+          "label": "Completing a game as quickly as possible",
+          "correct": true
+        },
+        {
+          "label": "Playing only multiplayer",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.speedrun.com/howto. Category: Gaming."
+    },
+    {
+      "key": "research-100-080",
+      "work": {
+        "title": "Gaming · Gaming 10",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.mortalkombat.com/",
+      "rightsId": "research-100-rights",
+      "prompt": "Which game uses the phrase “Finish Him!”?",
+      "options": [
+        {
+          "label": "Portal",
+          "correct": false
+        },
+        {
+          "label": "Mortal Kombat",
+          "correct": true
+        },
+        {
+          "label": "Street Fighter",
+          "correct": false
+        },
+        {
+          "label": "Overwatch",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.mortalkombat.com/. Category: Gaming."
+    },
+    {
+      "key": "research-100-081",
+      "work": {
+        "title": "Internet culture · Internet 1",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.britannica.com/topic/meme",
+      "rightsId": "research-100-rights",
+      "prompt": "What does “meme” commonly describe online?",
+      "options": [
+        {
+          "label": "A cultural idea or image that spreads and changes",
+          "correct": true
+        },
+        {
+          "label": "A private password",
+          "correct": false
+        },
+        {
+          "label": "A file system",
+          "correct": false
+        },
+        {
+          "label": "A network cable",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.britannica.com/topic/meme. Category: Internet culture."
+    },
+    {
+      "key": "research-100-082",
+      "work": {
+        "title": "Internet culture · Internet 2",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.rfc-editor.org/rfc/rfc3986",
+      "rightsId": "research-100-rights",
+      "prompt": "What does URL stand for?",
+      "options": [
+        {
+          "label": "Universal Routing Link",
+          "correct": false
+        },
+        {
+          "label": "User Resource Language",
+          "correct": false
+        },
+        {
+          "label": "Unified Reference List",
+          "correct": false
+        },
+        {
+          "label": "Uniform Resource Locator",
+          "correct": true
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.rfc-editor.org/rfc/rfc3986. Category: Internet culture."
+    },
+    {
+      "key": "research-100-083",
+      "work": {
+        "title": "Internet culture · Internet 3",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.cloudflare.com/learning/bots/how-captchas-work/",
+      "rightsId": "research-100-rights",
+      "prompt": "What does CAPTCHA attempt to distinguish?",
+      "options": [
+        {
+          "label": "Local from remote files",
+          "correct": false
+        },
+        {
+          "label": "Public from private keys",
+          "correct": false
+        },
+        {
+          "label": "Humans from automated programs",
+          "correct": true
+        },
+        {
+          "label": "Audio from video",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.cloudflare.com/learning/bots/how-captchas-work/. Category: Internet culture."
+    },
+    {
+      "key": "research-100-084",
+      "work": {
+        "title": "Internet culture · Internet 4",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.britannica.com/science/viral-marketing",
+      "rightsId": "research-100-rights",
+      "prompt": "What does “viral” mean in online sharing?",
+      "options": [
+        {
+          "label": "Being printed",
+          "correct": false
+        },
+        {
+          "label": "Spreading rapidly among users",
+          "correct": true
+        },
+        {
+          "label": "Being encrypted",
+          "correct": false
+        },
+        {
+          "label": "Being deleted",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.britannica.com/science/viral-marketing. Category: Internet culture."
+    },
+    {
+      "key": "research-100-085",
+      "work": {
+        "title": "Internet culture · Internet 5",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://help.x.com/en/using-x/direct-messages",
+      "rightsId": "research-100-rights",
+      "prompt": "What does “DM” commonly mean on social platforms?",
+      "options": [
+        {
+          "label": "Direct message",
+          "correct": true
+        },
+        {
+          "label": "Data mirror",
+          "correct": false
+        },
+        {
+          "label": "Digital membership",
+          "correct": false
+        },
+        {
+          "label": "Display mode",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://help.x.com/en/using-x/direct-messages. Category: Internet culture."
+    },
+    {
+      "key": "research-100-086",
+      "work": {
+        "title": "Internet culture · Internet 6",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.unicode.org/reports/tr51/",
+      "rightsId": "research-100-rights",
+      "prompt": "What does an emoji primarily provide in text?",
+      "options": [
+        {
+          "label": "A network address",
+          "correct": false
+        },
+        {
+          "label": "A file extension",
+          "correct": false
+        },
+        {
+          "label": "A programming loop",
+          "correct": false
+        },
+        {
+          "label": "A pictographic expression or symbol",
+          "correct": true
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.unicode.org/reports/tr51/. Category: Internet culture."
+    },
+    {
+      "key": "research-100-087",
+      "work": {
+        "title": "Internet culture · Internet 7",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://opensource.org/osd",
+      "rightsId": "research-100-rights",
+      "prompt": "What does “open source” generally mean for software?",
+      "options": [
+        {
+          "label": "It has no author",
+          "correct": false
+        },
+        {
+          "label": "It cannot be copied",
+          "correct": false
+        },
+        {
+          "label": "Source code is available under a license for use or modification",
+          "correct": true
+        },
+        {
+          "label": "It runs only offline",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://opensource.org/osd. Category: Internet culture."
+    },
+    {
+      "key": "research-100-088",
+      "work": {
+        "title": "Internet culture · Internet 8",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://help.instagram.com/351460621611097",
+      "rightsId": "research-100-rights",
+      "prompt": "What is a hashtag used for on many platforms?",
+      "options": [
+        {
+          "label": "Compressing an image",
+          "correct": false
+        },
+        {
+          "label": "Grouping or labeling posts by topic",
+          "correct": true
+        },
+        {
+          "label": "Encrypting a message",
+          "correct": false
+        },
+        {
+          "label": "Starting a video call",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://help.instagram.com/351460621611097. Category: Internet culture."
+    },
+    {
+      "key": "research-100-089",
+      "work": {
+        "title": "Internet culture · Internet 9",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://dictionary.cambridge.org/dictionary/english/afk",
+      "rightsId": "research-100-rights",
+      "prompt": "What does “AFK” mean in online chat?",
+      "options": [
+        {
+          "label": "Away from keyboard",
+          "correct": true
+        },
+        {
+          "label": "Always find knowledge",
+          "correct": false
+        },
+        {
+          "label": "Audio file known",
+          "correct": false
+        },
+        {
+          "label": "Ask for keys",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://dictionary.cambridge.org/dictionary/english/afk. Category: Internet culture."
+    },
+    {
+      "key": "research-100-090",
+      "work": {
+        "title": "Internet culture · Internet 10",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.cisa.gov/topics/cyber-threats-and-advisories/phishing",
+      "rightsId": "research-100-rights",
+      "prompt": "What is phishing?",
+      "options": [
+        {
+          "label": "A photo filter",
+          "correct": false
+        },
+        {
+          "label": "A video format",
+          "correct": false
+        },
+        {
+          "label": "A type of keyboard",
+          "correct": false
+        },
+        {
+          "label": "A deceptive attempt to obtain sensitive information",
+          "correct": true
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.cisa.gov/topics/cyber-threats-and-advisories/phishing. Category: Internet culture."
+    },
+    {
+      "key": "research-100-091",
+      "work": {
+        "title": "General knowledge · General 1",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.britannica.com/science/hexagon",
+      "rightsId": "research-100-rights",
+      "prompt": "How many sides does a hexagon have?",
+      "options": [
+        {
+          "label": "Seven",
+          "correct": false
+        },
+        {
+          "label": "Eight",
+          "correct": false
+        },
+        {
+          "label": "Six",
+          "correct": true
+        },
+        {
+          "label": "Five",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.britannica.com/science/hexagon. Category: General knowledge."
+    },
+    {
+      "key": "research-100-092",
+      "work": {
+        "title": "General knowledge · General 2",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.ethnologue.com/insights/most-spoken-language/",
+      "rightsId": "research-100-rights",
+      "prompt": "Which language has the most native speakers according to Ethnologue’s commonly cited rankings?",
+      "options": [
+        {
+          "label": "Arabic",
+          "correct": false
+        },
+        {
+          "label": "Mandarin Chinese",
+          "correct": true
+        },
+        {
+          "label": "English",
+          "correct": false
+        },
+        {
+          "label": "Spanish",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.ethnologue.com/insights/most-spoken-language/. Category: General knowledge."
+    },
+    {
+      "key": "research-100-093",
+      "work": {
+        "title": "General knowledge · General 3",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.rsc.org/periodic-table/element/79/gold",
+      "rightsId": "research-100-rights",
+      "prompt": "What is the chemical symbol for gold?",
+      "options": [
+        {
+          "label": "Au",
+          "correct": true
+        },
+        {
+          "label": "Ag",
+          "correct": false
+        },
+        {
+          "label": "Gd",
+          "correct": false
+        },
+        {
+          "label": "Go",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.rsc.org/periodic-table/element/79/gold. Category: General knowledge."
+    },
+    {
+      "key": "research-100-094",
+      "work": {
+        "title": "General knowledge · General 4",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.britannica.com/science/root-plant",
+      "rightsId": "research-100-rights",
+      "prompt": "Which part of a plant usually absorbs water from soil?",
+      "options": [
+        {
+          "label": "Flowers",
+          "correct": false
+        },
+        {
+          "label": "Fruit",
+          "correct": false
+        },
+        {
+          "label": "Seeds",
+          "correct": false
+        },
+        {
+          "label": "Roots",
+          "correct": true
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.britannica.com/science/root-plant. Category: General knowledge."
+    },
+    {
+      "key": "research-100-095",
+      "work": {
+        "title": "General knowledge · General 5",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.britannica.com/science/prime-number",
+      "rightsId": "research-100-rights",
+      "prompt": "What is the smallest prime number?",
+      "options": [
+        {
+          "label": "Three",
+          "correct": false
+        },
+        {
+          "label": "Zero",
+          "correct": false
+        },
+        {
+          "label": "Two",
+          "correct": true
+        },
+        {
+          "label": "One",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.britannica.com/science/prime-number. Category: General knowledge."
+    },
+    {
+      "key": "research-100-096",
+      "work": {
+        "title": "General knowledge · General 6",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.britannica.com/science/respiration",
+      "rightsId": "research-100-rights",
+      "prompt": "Which gas do humans need for aerobic respiration?",
+      "options": [
+        {
+          "label": "Neon",
+          "correct": false
+        },
+        {
+          "label": "Oxygen",
+          "correct": true
+        },
+        {
+          "label": "Helium",
+          "correct": false
+        },
+        {
+          "label": "Nitrogen only",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.britannica.com/science/respiration. Category: General knowledge."
+    },
+    {
+      "key": "research-100-097",
+      "work": {
+        "title": "General knowledge · General 7",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.nist.gov/pml/owm/metric-si/temperature",
+      "rightsId": "research-100-rights",
+      "prompt": "What is the freezing point of water on the Celsius scale at standard pressure?",
+      "options": [
+        {
+          "label": "0°C",
+          "correct": true
+        },
+        {
+          "label": "-10°C",
+          "correct": false
+        },
+        {
+          "label": "5°C",
+          "correct": false
+        },
+        {
+          "label": "100°C",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.nist.gov/pml/owm/metric-si/temperature. Category: General knowledge."
+    },
+    {
+      "key": "research-100-098",
+      "work": {
+        "title": "General knowledge · General 8",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://plato.stanford.edu/entries/logic-classical/",
+      "rightsId": "research-100-rights",
+      "prompt": "If all bloops are razzies and all razzies are lazzies, what must be true?",
+      "options": [
+        {
+          "label": "No bloops are lazzies",
+          "correct": false
+        },
+        {
+          "label": "All lazzies are bloops",
+          "correct": false
+        },
+        {
+          "label": "Some razzies are not lazzies",
+          "correct": false
+        },
+        {
+          "label": "All bloops are lazzies",
+          "correct": true
+        }
+      ],
+      "verificationNote": "Original question checked against https://plato.stanford.edu/entries/logic-classical/. Category: General knowledge."
+    },
+    {
+      "key": "research-100-099",
+      "work": {
+        "title": "General knowledge · General 9",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.britannica.com/science/circle-mathematics",
+      "rightsId": "research-100-rights",
+      "prompt": "Which shape has no corners?",
+      "options": [
+        {
+          "label": "Rectangle",
+          "correct": false
+        },
+        {
+          "label": "Pentagon",
+          "correct": false
+        },
+        {
+          "label": "Circle",
+          "correct": true
+        },
+        {
+          "label": "Triangle",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.britannica.com/science/circle-mathematics. Category: General knowledge."
+    },
+    {
+      "key": "research-100-100",
+      "work": {
+        "title": "General knowledge · General 10",
+        "aliases": [],
+        "kind": "fact"
+      },
+      "characters": [],
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "https://www.timeanddate.com/date/leapyear.html",
+      "rightsId": "research-100-rights",
+      "prompt": "What does a leap year add to the calendar?",
+      "options": [
+        {
+          "label": "An extra hour only",
+          "correct": false
+        },
+        {
+          "label": "An extra day",
+          "correct": true
+        },
+        {
+          "label": "An extra month",
+          "correct": false
+        },
+        {
+          "label": "An extra week",
+          "correct": false
+        }
+      ],
+      "verificationNote": "Original question checked against https://www.timeanddate.com/date/leapyear.html. Category: General knowledge."
+    }
+  ]
+}
