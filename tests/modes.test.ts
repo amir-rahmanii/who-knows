@@ -28,3 +28,17 @@ describe("mode content validation", () => {
     expect(lintPack(base).some((issue) => issue.message.includes("opaque mediaKey"))).toBe(true);
   });
 });
+
+import { mediaReadiness, shouldVoidForDeliveryFailure } from "@/lib/content/media-controller";
+describe("media readiness", () => {
+  it("requires a gesture for playback and offers a text fallback", () => {
+    expect(mediaReadiness({ kind: "audio", canPlay: true, userGesture: false })).toBe("waiting-for-gesture");
+    expect(mediaReadiness({ kind: "audio", canPlay: false, userGesture: true })).toBe("text-fallback");
+    expect(mediaReadiness({ kind: "image", canPlay: true, userGesture: false })).toBe("ready");
+  });
+
+  it("does not cancel a match for one client failure", () => {
+    expect(shouldVoidForDeliveryFailure("unavailable", 1)).toBe(false);
+    expect(shouldVoidForDeliveryFailure("unavailable", 2)).toBe(true);
+  });
+});
