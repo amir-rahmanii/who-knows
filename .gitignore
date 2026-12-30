@@ -43,3 +43,6 @@ next-env.d.ts
 # local tooling
 .mcp.json
 .temp/
+
+# generated question packs (hold answer keys)
+/content/

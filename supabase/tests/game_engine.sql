@@ -23,7 +23,7 @@ create or replace function pg_temp.ans(n int, rnd int, good boolean, ms int) ret
 alter table private.answers disable trigger answers_immutable;
 
 
-\set pack `cat content/packs/launch.json`
+\set pack `cat tests/fixtures/pack.json`
 select 'published '||((private.import_pack(:'pack'::jsonb, true, 'rev1'))->>'created');
 insert into auth.users(id) select ('00000000-0000-0000-0000-00000000000'||i)::uuid from generate_series(1,3) i;
 select pg_temp.u(1);
