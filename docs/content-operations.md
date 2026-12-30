@@ -8,7 +8,7 @@ Original writing records `provenance: "original"` with evidence.
 ## Authoring and publishing
 1. Edit `content/packs/*.json`.
 2. `pnpm content:lint` (offline; exit 1 on any issue).
-3. `SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... pnpm content:publish content/packs/pilot.json` (dry run).
+3. `SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... pnpm content:publish content/packs/<pack>.json` (dry run).
 4. Add `--apply` for draft import, or `--apply --review "<name>"` to publish. Import is one transaction; a bad row rolls back the batch.
 5. Re-import of identical content is a no-op. Changed content needs a new `packVersion`.
 6. Retire a version: `pnpm content:publish --retire <version> --apply`.
