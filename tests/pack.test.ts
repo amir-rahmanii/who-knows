@@ -66,12 +66,51 @@ describe("answer positions", () => {
 });
 
 describe("external media", () => {
-  const rights = [{ id: "r", owner: "o", provenance: "third-party-stream", evidence: "e", permittedUses: ["gameplay"], territories: ["unverified"], credit: "c", reviewedAt: "2026-01-01", reviewExpiresAt: "2099-01-01" }];
-  const question = (key: string) => ({ key, work: { title: key, aliases: [], kind: "anime" }, language: "en", spoilerLevel: "none", source: "s", rightsId: "r", prompt: "Which anime?", mode: "audio", mediaKey: key, mediaProvider: "external", options: [{ label: "a", correct: true }, { label: "b" }, { label: "c" }, { label: "d" }], verificationNote: "v" });
-  const media = (key: string) => ({ key, url: `https://a.example/${key}.ogg`, mime: "audio/ogg", sourceUrl: "https://example.com", rightsId: "r" });
+  const rights = [
+    {
+      id: "r",
+      owner: "o",
+      provenance: "third-party-stream",
+      evidence: "e",
+      permittedUses: ["gameplay"],
+      territories: ["unverified"],
+      credit: "c",
+      reviewedAt: "2026-01-01",
+      reviewExpiresAt: "2099-01-01",
+    },
+  ];
+  const question = (key: string) => ({
+    key,
+    work: { title: key, aliases: [], kind: "anime" },
+    language: "en",
+    spoilerLevel: "none",
+    source: "s",
+    rightsId: "r",
+    prompt: "Which anime?",
+    mode: "audio",
+    mediaKey: key,
+    mediaProvider: "external",
+    options: [{ label: "a", correct: true }, { label: "b" }, { label: "c" }, { label: "d" }],
+    verificationNote: "v",
+  });
+  const media = (key: string) => ({
+    key,
+    url: `https://a.example/${key}.ogg`,
+    mime: "audio/ogg",
+    sourceUrl: "https://example.com",
+    rightsId: "r",
+  });
 
   it("lets media questions share wording", () => {
-    expect(lintPack({ packVersion: 1, name: "m", rights, media: [media("a"), media("b")], questions: [question("a"), question("b")] })).toEqual([]);
+    expect(
+      lintPack({
+        packVersion: 1,
+        name: "m",
+        rights,
+        media: [media("a"), media("b")],
+        questions: [question("a"), question("b")],
+      }),
+    ).toEqual([]);
   });
 
   it("rejects a question whose media entry is missing", () => {

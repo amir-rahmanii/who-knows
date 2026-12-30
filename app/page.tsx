@@ -8,13 +8,22 @@ export default function Home() {
         <section className="space-y-5">
           <p className="text-sm font-semibold uppercase tracking-[0.18em] text-indigo-700">WhoKnows</p>
           <h1 className="text-5xl font-semibold tracking-tight text-zinc-950">A fast quiz night for your group.</h1>
-          <p className="max-w-xl text-lg text-zinc-600">Create a private room, invite friends with a short code and compete across synchronized questions.</p>
+          <p className="max-w-xl text-lg text-zinc-600">
+            Create a private room, invite friends with a short code and compete across synchronized questions.
+          </p>
         </section>
-        <section className="rounded-xl border border-black/10 bg-white p-6 shadow-sm" aria-labelledby="create-room-heading">
-          <h2 className="mb-5 text-xl font-semibold" id="create-room-heading">Start a private game</h2>
+        <section
+          className="rounded-xl border border-black/10 bg-white p-6 shadow-sm"
+          aria-labelledby="create-room-heading"
+        >
+          <h2 className="mb-5 text-xl font-semibold" id="create-room-heading">
+            Start a private game
+          </h2>
           <CreateRoomForm />
           <hr className="my-6 border-black/10" />
-          <h2 className="mb-5 text-xl font-semibold" id="join-room-heading">Join with a code</h2>
+          <h2 className="mb-5 text-xl font-semibold" id="join-room-heading">
+            Join with a code
+          </h2>
           <JoinRoomForm />
         </section>
       </div>

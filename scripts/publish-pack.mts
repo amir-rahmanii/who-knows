@@ -41,7 +41,9 @@ if (issues.length) {
   process.exit(1);
 }
 if (!apply) {
-  console.log(`dry run ok: ${pack.questions.length} questions pass lint. Add --apply to import${reviewer ? " and publish" : " as drafts"}.`);
+  console.log(
+    `dry run ok: ${pack.questions.length} questions pass lint. Add --apply to import${reviewer ? " and publish" : " as drafts"}.`,
+  );
   process.exit(0);
 }
 console.log(await rpc("import_pack", { p_pack: pack, p_publish: Boolean(reviewer), p_reviewer: reviewer ?? null }));

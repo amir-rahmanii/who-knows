@@ -1,0 +1,12 @@
+# generated or tool-managed
+.next
+next-env.d.ts
+pnpm-lock.yaml
+AGENTS.md
+content
+
+# hand-built roadmap page
+docs/whoknows-roadmap.html
+
+# local tool settings
+.claude

@@ -49,17 +49,28 @@ export function useRoomRealtime({ roomId, revision, terminal, refresh }: Props) 
         await ensureGuestSession(supabase);
         if (cancelled) return;
         auxiliarySocket = process.env.NEXT_PUBLIC_ROOM_SOCKET_URL
-          ? createRoomSocket(`${process.env.NEXT_PUBLIC_ROOM_SOCKET_URL}?roomId=${encodeURIComponent(roomId)}`, (event) => {
-              try { handleHint(JSON.parse(event.data as string)); } catch { /* malformed messages are ignored */ }
-            })
+          ? createRoomSocket(
+              `${process.env.NEXT_PUBLIC_ROOM_SOCKET_URL}?roomId=${encodeURIComponent(roomId)}`,
+              (event) => {
+                try {
+                  handleHint(JSON.parse(event.data as string));
+                } catch {
+                  /* malformed messages are ignored */
+                }
+              },
+            )
           : null;
         channel = supabase
           .channel(`room:${roomId}`, { config: { private: true } })
           .on("broadcast", { event: "revision" }, (message) => handleHint(message.payload))
-          .on("postgres_changes", { event: "UPDATE", schema: "public", table: "rooms", filter: `id=eq.${roomId}` }, (payload) => {
-            const row = payload.new as { id?: unknown; revision?: unknown };
-            handleHint({ roomId: row.id, revision: row.revision });
-          })
+          .on(
+            "postgres_changes",
+            { event: "UPDATE", schema: "public", table: "rooms", filter: `id=eq.${roomId}` },
+            (payload) => {
+              const row = payload.new as { id?: unknown; revision?: unknown };
+              handleHint({ roomId: row.id, revision: row.revision });
+            },
+          )
           .subscribe((status) => {
             if (cancelled) return;
             const connected = status === "SUBSCRIBED";

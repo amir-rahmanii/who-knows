@@ -12,7 +12,8 @@ type RoomStore = {
 export const useRoomStore = create<RoomStore>((set) => ({
   snapshot: null,
   connection: "connecting",
-  setSnapshot: (snapshot) => set((state) => state.snapshot && state.snapshot.revision > snapshot.revision ? state : { snapshot }),
+  setSnapshot: (snapshot) =>
+    set((state) => (state.snapshot && state.snapshot.revision > snapshot.revision ? state : { snapshot })),
   setConnection: (connection) => set({ connection }),
   clear: () => set({ snapshot: null, connection: "connecting" }),
 }));

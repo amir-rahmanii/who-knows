@@ -1,4 +1,12 @@
-import { classifyError, parseEntry, snapshotSchema, failure, type EntryResult, type LobbySnapshot, type RoomFailure } from "@/lib/room/commands";
+import {
+  classifyError,
+  parseEntry,
+  snapshotSchema,
+  failure,
+  type EntryResult,
+  type LobbySnapshot,
+  type RoomFailure,
+} from "@/lib/room/commands";
 import { ensureGuestSession, getSupabase } from "@/lib/supabase/client";
 
 const timeoutMs = 10_000;
@@ -24,7 +32,11 @@ async function call(fn: string, args: Record<string, unknown>): Promise<{ data: 
 }
 
 export async function createRoom(requestId: string, nickname: string): Promise<EntryResult> {
-  const { data, error } = await call("create_room", { p_request_id: requestId, p_nickname: nickname, p_settings: settings });
+  const { data, error } = await call("create_room", {
+    p_request_id: requestId,
+    p_nickname: nickname,
+    p_settings: settings,
+  });
   return error ?? parseEntry(data);
 }
 
@@ -44,7 +56,12 @@ export async function fetchSnapshot(roomId: string): Promise<FetchedSnapshot | R
 }
 
 export async function setReady(roomId: string, ready: boolean, revision: number) {
-  const { error } = await call("set_ready", { p_request_id: crypto.randomUUID(), p_room_id: roomId, p_ready: ready, p_expected_revision: revision });
+  const { error } = await call("set_ready", {
+    p_request_id: crypto.randomUUID(),
+    p_room_id: roomId,
+    p_ready: ready,
+    p_expected_revision: revision,
+  });
   return error;
 }
 
@@ -70,7 +87,11 @@ const startMessages: Record<string, string> = {
 };
 
 export async function startMatch(requestId: string, roomId: string, revision: number): Promise<StartResult> {
-  const { data, error } = await call("start_match", { p_request_id: requestId, p_room_id: roomId, p_expected_revision: revision });
+  const { data, error } = await call("start_match", {
+    p_request_id: requestId,
+    p_room_id: roomId,
+    p_expected_revision: revision,
+  });
   if (error) return { ok: false, code: error.kind, message: error.message };
   const d = data as { ok?: boolean; code?: string } | null;
   if (d?.ok) return { ok: true };
@@ -84,8 +105,18 @@ export async function advanceMatch(roomId: string, matchRevision: number) {
 }
 
 export type AnswerResult = { ok: true } | { ok: false; code: string };
-export async function submitAnswer(requestId: string, roomId: string, round: number, optionId: string): Promise<AnswerResult> {
-  const { data, error } = await call("submit_answer", { p_request_id: requestId, p_room_id: roomId, p_round: round, p_option_id: optionId });
+export async function submitAnswer(
+  requestId: string,
+  roomId: string,
+  round: number,
+  optionId: string,
+): Promise<AnswerResult> {
+  const { data, error } = await call("submit_answer", {
+    p_request_id: requestId,
+    p_room_id: roomId,
+    p_round: round,
+    p_option_id: optionId,
+  });
   if (error) return { ok: false, code: error.kind };
   const d = data as { ok?: boolean; code?: string } | null;
   return d?.ok ? { ok: true } : { ok: false, code: d?.code ?? "unknown" };

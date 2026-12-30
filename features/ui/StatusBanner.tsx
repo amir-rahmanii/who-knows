@@ -8,6 +8,18 @@ const tones: Record<StatusTone, string> = {
   error: "border-red-200 bg-red-50 text-red-950",
 };
 
-export function StatusBanner({ children, tone = "neutral", live = "polite" }: { children: ReactNode; tone?: StatusTone; live?: "polite" | "assertive" | "off" }) {
-  return <div aria-live={live} className={`rounded-lg border px-4 py-3 text-sm ${tones[tone]}`}>{children}</div>;
+export function StatusBanner({
+  children,
+  tone = "neutral",
+  live = "polite",
+}: {
+  children: ReactNode;
+  tone?: StatusTone;
+  live?: "polite" | "assertive" | "off";
+}) {
+  return (
+    <div aria-live={live} className={`rounded-lg border px-4 py-3 text-sm ${tones[tone]}`}>
+      {children}
+    </div>
+  );
 }

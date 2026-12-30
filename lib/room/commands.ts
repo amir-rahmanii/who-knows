@@ -1,7 +1,8 @@
 import { z } from "zod";
 import { promptSchema } from "@/lib/content/modes";
 
-export type RoomErrorKind = "rate_limited" | "exhausted" | "invalid" | "unavailable" | "timeout" | "offline" | "unknown";
+export type RoomErrorKind =
+  "rate_limited" | "exhausted" | "invalid" | "unavailable" | "timeout" | "offline" | "unknown";
 export type RoomFailure = { ok: false; kind: RoomErrorKind; message: string; retryAfter?: number };
 
 export const entryReceiptSchema = z.object({
@@ -25,7 +26,12 @@ const messages: Record<RoomErrorKind, string> = {
   offline: "You appear to be offline. Reconnect and retry.",
   unknown: "Something went wrong. Try again.",
 };
-export const failure = (kind: RoomErrorKind, retryAfter?: number): RoomFailure => ({ ok: false, kind, message: messages[kind], retryAfter });
+export const failure = (kind: RoomErrorKind, retryAfter?: number): RoomFailure => ({
+  ok: false,
+  kind,
+  message: messages[kind],
+  retryAfter,
+});
 
 /** Map a raw RPC payload or transport error into a typed result. */
 export function parseEntry(data: unknown): EntryResult {
@@ -40,7 +46,10 @@ export function parseEntry(data: unknown): EntryResult {
   return failure("unknown");
 }
 
-export function classifyError(error: { code?: string; message?: string; name?: string } | null | undefined, online = true): RoomFailure {
+export function classifyError(
+  error: { code?: string; message?: string; name?: string } | null | undefined,
+  online = true,
+): RoomFailure {
   if (!online) return failure("offline");
   if (error?.name === "AbortError" || /timeout|timed out/i.test(error?.message ?? "")) return failure("timeout");
   if (error?.code === "22023") return failure("invalid");
@@ -70,7 +79,14 @@ export function createAttempt(newId: () => string = () => crypto.randomUUID()) {
   };
 }
 
-export type Player = { seatId: string; nickname: string; role: "host" | "guest"; ready: boolean; connected: boolean; isSelf: boolean };
+export type Player = {
+  seatId: string;
+  nickname: string;
+  role: "host" | "guest";
+  ready: boolean;
+  connected: boolean;
+  isSelf: boolean;
+};
 export const matchSchema = z.object({
   id: z.string(),
   phase: z.enum(["countdown", "answering", "reveal", "finished", "void"]),
@@ -79,10 +95,13 @@ export const matchSchema = z.object({
   totalRounds: z.number(),
   phaseStartedAt: z.string(),
   phaseDeadlineAt: z.string(),
-  prompt: z.preprocess((value) => {
-    if (value && typeof value === "object" && "text" in value && !("kind" in value)) return { kind: "text", text: (value as { text: string }).text };
-    return value;
-  }, promptSchema).nullable(),
+  prompt: z
+    .preprocess((value) => {
+      if (value && typeof value === "object" && "text" in value && !("kind" in value))
+        return { kind: "text", text: (value as { text: string }).text };
+      return value;
+    }, promptSchema)
+    .nullable(),
   options: z.array(z.object({ id: z.string(), label: z.string() })).nullable(),
   correctOptionId: z.string().nullable(),
   mine: z.object({ optionId: z.string() }).nullable(),
@@ -98,8 +117,22 @@ export const snapshotSchema = z.object({
   revision: z.number(),
   serverTime: z.string(),
   hostSeatId: z.string().uuid(),
-  players: z.array(z.object({ seatId: z.string(), nickname: z.string(), role: z.enum(["host", "guest"]), ready: z.boolean(), connected: z.boolean(), isSelf: z.boolean() })),
-  settings: z.object({ mode: z.string(), rounds: z.number(), secondsPerQuestion: z.number(), choicesPerQuestion: z.number() }),
+  players: z.array(
+    z.object({
+      seatId: z.string(),
+      nickname: z.string(),
+      role: z.enum(["host", "guest"]),
+      ready: z.boolean(),
+      connected: z.boolean(),
+      isSelf: z.boolean(),
+    }),
+  ),
+  settings: z.object({
+    mode: z.string(),
+    rounds: z.number(),
+    secondsPerQuestion: z.number(),
+    choicesPerQuestion: z.number(),
+  }),
   match: matchSchema.nullish(),
 });
 export type LobbySnapshot = z.infer<typeof snapshotSchema>;
@@ -111,6 +144,7 @@ export function lobbyView(s: LobbySnapshot) {
   const readyCount = s.players.filter((p) => p.ready).length;
   const self = s.players.find((p) => p.isSelf);
   const isHost = self?.seatId === s.hostSeatId;
-  const startReady = s.players.length >= minPlayers && s.players.length <= maxPlayers && readyCount === s.players.length;
+  const startReady =
+    s.players.length >= minPlayers && s.players.length <= maxPlayers && readyCount === s.players.length;
   return { readyCount, self, isHost, canStart: isHost && startReady, showStart: isHost };
 }

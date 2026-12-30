@@ -23,5 +23,9 @@ export async function ensureGuestSession(supabase: SupabaseClient): Promise<void
     const { error } = await supabase.auth.signInAnonymously();
     if (error) throw error;
   })();
-  try { await guestSessionPromise; } finally { guestSessionPromise = null; }
+  try {
+    await guestSessionPromise;
+  } finally {
+    guestSessionPromise = null;
+  }
 }

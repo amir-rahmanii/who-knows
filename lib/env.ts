@@ -8,9 +8,7 @@ const publicEnvironmentSchema = z.object({
 export type PublicEnvironment = z.infer<typeof publicEnvironmentSchema>;
 
 /** Parse public runtime configuration at the seam where a Supabase adapter is created. */
-export function readPublicEnvironment(
-  values: NodeJS.ProcessEnv = process.env,
-): PublicEnvironment {
+export function readPublicEnvironment(values: NodeJS.ProcessEnv = process.env): PublicEnvironment {
   const result = publicEnvironmentSchema.safeParse(values);
 
   if (!result.success) {
