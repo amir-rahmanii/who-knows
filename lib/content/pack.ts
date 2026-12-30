@@ -7,7 +7,7 @@ export const spoilerLevels = ["none", "mild", "major"] as const;
 export const rightsEntrySchema = z.object({
   id: z.string().min(1),
   owner: z.string().min(1),
-  provenance: z.enum(["original", "licensed", "public-domain"]),
+  provenance: z.enum(["original", "licensed", "public-domain", "third-party-stream"]),
   evidence: z.string().min(1),
   permittedUses: z.array(z.string().min(1)).min(1),
   territories: z.array(z.string().min(1)).min(1),
@@ -33,14 +33,32 @@ export const questionDraftSchema = z.object({
   mode: promptKindSchema.default("text"),
   mediaKey: z.string().min(1).optional(),
   mediaAlt: z.string().min(1).optional(),
+  mediaProvider: z.enum(["private", "soundcloud", "external"]).default("private"),
+  mediaUrl: z.string().url().optional(),
+  themeType: z.enum(["opening", "ending"]).optional(),
+  difficulty: z.enum(["easy", "medium", "hard"]).optional(),
+  metadata: z.record(z.string(), z.union([z.string(), z.number()])).optional(),
   options: z.array(z.object({ label: z.string().min(1), correct: z.boolean().default(false) })),
   verificationNote: z.string().min(1),
+});
+
+/** Where a mediaKey points. Kept apart from questions so a source can change without a new question version. */
+export const externalMediaSchema = z.object({
+  key: z.string().min(1),
+  url: z.string().url().startsWith("https://"),
+  mime: z.string().min(1),
+  videoUrl: z.string().url().startsWith("https://").optional(),
+  videoMime: z.string().min(1).optional(),
+  videoResolution: z.number().int().positive().nullable().optional(),
+  sourceUrl: z.string().url(),
+  rightsId: z.string().min(1),
 });
 
 export const packSchema = z.object({
   packVersion: z.number().int().positive(),
   name: z.string().min(1),
   rights: z.array(rightsEntrySchema),
+  media: z.array(externalMediaSchema).default([]),
   questions: z.array(questionDraftSchema),
 });
 
@@ -71,6 +89,13 @@ export function lintPack(input: unknown, today = new Date().toISOString().slice(
     rights.set(r.id, r);
   }
 
+  const media = new Set<string>();
+  for (const m of pack.media) {
+    if (media.has(m.key)) add(`media.${m.key}`, "duplicate media key");
+    media.add(m.key);
+    if (!rights.has(m.rightsId)) add(`media.${m.key}`, `missing rights grant ${m.rightsId}`);
+  }
+
   const keys = new Set<string>();
   const prompts = new Set<string>();
   const aliasOwner = new Map<string, string>();
@@ -81,7 +106,10 @@ export function lintPack(input: unknown, today = new Date().toISOString().slice(
     if (keys.has(q.key)) add(at, "duplicate question key");
     keys.add(q.key);
 
-    const p = normalize(q.prompt);
+    if (q.mediaProvider === "external" && !media.has(q.mediaKey ?? "")) add(at, "external media has no media entry");
+
+    // Media questions share wording; the clip is what tells them apart.
+    const p = normalize(`${q.prompt} ${q.mediaKey ?? ""}`);
     if (prompts.has(p)) add(at, "duplicate prompt");
     prompts.add(p);
 

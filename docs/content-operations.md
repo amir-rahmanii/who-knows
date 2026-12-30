@@ -8,7 +8,7 @@ Original writing records `provenance: "original"` with evidence.
 ## Authoring and publishing
 1. Edit `content/packs/*.json`.
 2. `pnpm content:lint` (offline; exit 1 on any issue).
-3. `SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... pnpm content:publish content/packs/pilot.json` (dry run).
+3. `SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... pnpm content:publish content/packs/<pack>.json` (dry run).
 4. Add `--apply` for draft import, or `--apply --review "<name>"` to publish. Import is one transaction; a bad row rolls back the batch.
 5. Re-import of identical content is a no-op. Changed content needs a new `packVersion`.
 6. Retire a version: `pnpm content:publish --retire <version> --apply`.
@@ -39,3 +39,15 @@ Operator-only RPCs (service role): `suspend_content(rights_id, pack_key, reason,
 - Withdrawal: suspension makes `suspended: true`, so new grants stop. Already issued URLs live at most 20s; clients must not persist them. Set `Cache-Control: private, no-store` on the grant response.
 - `lib/content/media.ts` lints the manifest: credit, size (5 MB), opaque paths, stripped metadata, audio 30s max with transcript and -23..-14 LUFS, image max 1600px.
 - Decoding on target devices is not automated here; verify real fixtures manually before enabling media (media tasks are Optional scope).
+
+## AnimeThemes openings and endings
+1. `node scripts/import-animethemes.mts --verify` writes `content/packs/animethemes.json` from the official GraphQL API. `--verify` decodes each clip with ffmpeg and checks the video URL.
+2. Import and publish with `pnpm content:publish` as above.
+3. `media[]` maps `mediaKey` to the hotlinked audio and video URL. Re-import updates URLs without a new `packVersion`.
+
+Limits:
+- No license is held. Rights use `provenance: "third-party-stream"`. The review expires after 90 days.
+- AnimeThemes forbids commercial use beyond hosting costs, can deny access at any time, and asks high-traffic projects to self-host ([guidelines](https://api-docs.animethemes.moe/graphql/intro/guidelines/)). Self-hosting would copy copyrighted files and needs permission.
+- The media URL contains the anime name. A player can read it in browser developer tools.
+- Clips are Ogg Opus. Safari needs version 18.4 or later.
+- Takedown: `suspend_content('animethemes-stream', null, reason, actor)`.

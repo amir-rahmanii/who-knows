@@ -19,8 +19,15 @@ export function ModePrompt({ prompt }: Props) {
     case "audio":
       return (
         <div className="space-y-4 py-8 text-center">
-          <p className="text-lg font-semibold">Listen and choose the matching work.</p>
-          {prompt.mediaUrl ? <audio className="mx-auto w-full" controls preload="metadata" src={prompt.mediaUrl} /> : null}
+          <p className="text-lg font-semibold">{prompt.text ?? "Listen and choose the matching work."}</p>
+          {prompt.provider === "soundcloud" && prompt.mediaUrl ? (
+            <iframe
+              allow="autoplay"
+              className="mx-auto h-166 w-full max-w-xl rounded-lg border-0"
+              title="SoundCloud audio prompt"
+              src={`https://w.soundcloud.com/player/?url=${encodeURIComponent(prompt.mediaUrl)}&auto_play=false&hide_related=true&show_comments=false&show_user=true&visual=false`}
+            />
+          ) : prompt.mediaUrl ? <audio autoPlay className="mx-auto w-full" controls key={prompt.mediaUrl} preload="metadata" src={prompt.mediaUrl} /> : null}
           <p className="text-sm text-zinc-500">Audio item {prompt.mediaKey}</p>
           <p className="text-xs text-zinc-500">Playback is enabled only after the room gesture and readiness checks.</p>
         </div>
