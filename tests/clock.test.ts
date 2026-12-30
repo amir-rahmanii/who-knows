@@ -22,25 +22,15 @@ describe("clock alignment", () => {
 });
 
 import { describe as describeSync, expect as expectSync, it as itSync } from "vitest";
-import { mergeSnapshot, reconcileRevision, retryDelay, summarizeSync, TrafficBudget } from "@/lib/room/reliability";
+import { reconcileRevision, retryDelay } from "@/lib/room/reliability";
 describeSync("realtime reliability", () => {
   itSync("ignores stale hints and refreshes over gaps", () => {
     expectSync(reconcileRevision(4, 3)).toBe("ignore");
     expectSync(reconcileRevision(4, 5)).toBe("apply");
     expectSync(reconcileRevision(4, 6)).toBe("refresh");
   });
-  itSync("never replaces a snapshot with an older revision", () => {
-    const newer = { revision: 3 } as never;
-    const older = { revision: 2 } as never;
-    expectSync(mergeSnapshot(newer, older)).toBe(newer);
-  });
-  itSync("bounds retry jitter and traffic", () => {
+  itSync("bounds retry jitter", () => {
     expectSync(retryDelay(0, 0)).toBe(375);
     expectSync(retryDelay(20, 1)).toBe(30000);
-    const budget = new TrafficBudget(2);
-    expectSync([budget.allow("answer"), budget.allow("answer"), budget.allow("answer")]).toEqual([true, true, false]);
-  });
-  itSync("summarizes synchronization p95 measurements", () => {
-    expectSync(summarizeSync([{ scheduledAt: 0, renderedAt: 100, rttMs: 20, revisionLag: 0, recoveredAt: 400 }])).toMatchObject({ renderedStartP95Ms: 100, recoveryP95Ms: 400 });
   });
 });

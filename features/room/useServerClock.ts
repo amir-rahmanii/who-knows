@@ -13,12 +13,18 @@ export function useServerClock() {
   const offset = useRef<number | null>(null);
 
   const record = useCallback((sentAt: number, receivedAt: number, serverTimeIso: string) => {
-    samples.current = [...samples.current, { serverTimeMs: parseISO(serverTimeIso).getTime(), sentAt, receivedAt }].slice(-3);
+    samples.current = [
+      ...samples.current,
+      { serverTimeMs: parseISO(serverTimeIso).getTime(), sentAt, receivedAt },
+    ].slice(-3);
     const est = estimateOffset(samples.current);
     if (est) offset.current = est.offsetMs;
   }, []);
 
   /** Estimated server epoch ms. Falls back to the device clock until the first sample. */
-  const now = useCallback(() => (offset.current === null ? Date.now() : serverNow(performance.now(), offset.current)), []);
+  const now = useCallback(
+    () => (offset.current === null ? Date.now() : serverNow(performance.now(), offset.current)),
+    [],
+  );
   return { record, now };
 }

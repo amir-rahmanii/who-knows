@@ -13,6 +13,3 @@ export function normalizeCode(input: string): string {
   }
   return out.slice(0, 6);
 }
-
-export const isCompleteCode = (code: string) => /^\d{6}$/.test(code);
-export const formatCode = (code: string) => (code.length > 3 ? `${code.slice(0, 3)} ${code.slice(3)}` : code);

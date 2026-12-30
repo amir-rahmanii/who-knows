@@ -49,7 +49,12 @@ export function GameView({ snapshot, serverNow, onAnswer, onLeave }: Props) {
     <ol className="space-y-2" aria-label="Standings">
       {m.standings.map((s) => (
         <li key={s.seatId}>
-          <ScoreRow current={snapshot.players.find((p) => p.seatId === s.seatId)?.isSelf ?? false} name={s.nickname} rank={s.rank} score={s.score} />
+          <ScoreRow
+            current={snapshot.players.find((p) => p.seatId === s.seatId)?.isSelf ?? false}
+            name={s.nickname}
+            rank={s.rank}
+            score={s.score}
+          />
         </li>
       ))}
     </ol>
@@ -59,31 +64,62 @@ export function GameView({ snapshot, serverNow, onAnswer, onLeave }: Props) {
     const winners = m.standings.filter((s) => s.rank === 1);
     return (
       <main className="mx-auto flex min-h-screen w-full max-w-3xl flex-col gap-6 px-4 py-8 sm:px-6 sm:py-12">
-        <h1 className="text-3xl font-semibold tracking-tight">{m.phase === "void" ? "Game cancelled" : "Final results"}</h1>
+        <h1 className="text-3xl font-semibold tracking-tight">
+          {m.phase === "void" ? "Game cancelled" : "Final results"}
+        </h1>
         {m.phase === "void" ? (
           <p className="text-zinc-600">This match was cancelled and no points were awarded.</p>
         ) : (
-          <p className="text-zinc-600">{winners.length > 1 ? "Shared win: " : "Winner: "}{winners.map((w) => w.nickname).join(", ")}</p>
+          <p className="text-zinc-600">
+            {winners.length > 1 ? "Shared win: " : "Winner: "}
+            {winners.map((w) => w.nickname).join(", ")}
+          </p>
         )}
         <section className="rounded-xl border border-black/10 bg-white p-5 shadow-sm">{standings}</section>
-        <div><Button onClick={onLeave} variant="secondary">Leave room</Button></div>
+        <div>
+          <Button onClick={onLeave} variant="secondary">
+            Leave room
+          </Button>
+        </div>
       </main>
     );
   }
 
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-3xl flex-col gap-6 px-4 py-8 sm:px-6 sm:py-12">
-      <section aria-labelledby="round-heading" className="rounded-xl border border-black/10 bg-white p-4 shadow-sm sm:p-6">
+      <section
+        aria-labelledby="round-heading"
+        className="rounded-xl border border-black/10 bg-white p-4 shadow-sm sm:p-6"
+      >
         <div className="flex items-center justify-between gap-3 border-b border-black/10 pb-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-zinc-500">Round {m.round} of {m.totalRounds}</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-zinc-500">
+              Round {m.round} of {m.totalRounds}
+            </p>
             <h1 className="mt-1 text-xl font-semibold" id="round-heading">
-              {m.phase === "countdown" ? "Get ready" : m.phase === "reveal" ? "Answer" : m.prompt?.kind === "audio" ? "OP Battle" : m.prompt?.kind === "dialogue" || m.prompt?.kind === "voice" ? "Who’s Talking?" : m.prompt?.kind === "image" ? "Image prompts" : "Anime & Series Quiz"}
+              {m.phase === "countdown"
+                ? "Get ready"
+                : m.phase === "reveal"
+                  ? "Answer"
+                  : m.prompt?.kind === "audio"
+                    ? "OP Battle"
+                    : m.prompt?.kind === "dialogue" || m.prompt?.kind === "voice"
+                      ? "Who’s Talking?"
+                      : m.prompt?.kind === "image"
+                        ? "Image prompts"
+                        : "Anime & Series Quiz"}
             </h1>
           </div>
-          <div aria-label={`${countdownLabel(left)} seconds remaining`} className="rounded-lg bg-indigo-50 px-3 py-2 text-right">
-            <span className="block font-mono text-lg font-bold tabular-nums text-indigo-950">{countdownLabel(left)}s</span>
-            <span className="text-xs text-indigo-700">{m.phase === "countdown" ? "starts in" : m.phase === "reveal" ? "next round" : "remaining"}</span>
+          <div
+            aria-label={`${countdownLabel(left)} seconds remaining`}
+            className="rounded-lg bg-indigo-50 px-3 py-2 text-right"
+          >
+            <span className="block font-mono text-lg font-bold tabular-nums text-indigo-950">
+              {countdownLabel(left)}s
+            </span>
+            <span className="text-xs text-indigo-700">
+              {m.phase === "countdown" ? "starts in" : m.phase === "reveal" ? "next round" : "remaining"}
+            </span>
           </div>
         </div>
 
@@ -94,10 +130,28 @@ export function GameView({ snapshot, serverNow, onAnswer, onLeave }: Props) {
               {m.options?.map((o, i) => {
                 const isKey = m.correctOptionId === o.id;
                 const isMine = selected === o.id;
-                const tone = m.phase === "reveal" ? (isKey ? "border-emerald-500 bg-emerald-50" : isMine ? "border-red-400 bg-red-50" : "") : isMine ? "border-indigo-600 bg-indigo-50" : "";
+                const tone =
+                  m.phase === "reveal"
+                    ? isKey
+                      ? "border-emerald-500 bg-emerald-50"
+                      : isMine
+                        ? "border-red-400 bg-red-50"
+                        : ""
+                    : isMine
+                      ? "border-indigo-600 bg-indigo-50"
+                      : "";
                 return (
-                  <Button aria-pressed={isMine} className={`min-h-14 justify-start text-left ${tone}`} disabled={locked} key={o.id} onClick={() => void choose(o.id)} variant="secondary">
-                    <span aria-hidden="true" className="mr-2 font-mono text-xs text-zinc-500">{String.fromCharCode(65 + i)}</span>
+                  <Button
+                    aria-pressed={isMine}
+                    className={`min-h-14 justify-start text-left ${tone}`}
+                    disabled={locked}
+                    key={o.id}
+                    onClick={() => void choose(o.id)}
+                    variant="secondary"
+                  >
+                    <span aria-hidden="true" className="mr-2 font-mono text-xs text-zinc-500">
+                      {String.fromCharCode(65 + i)}
+                    </span>
                     {o.label}
                   </Button>
                 );
@@ -105,19 +159,32 @@ export function GameView({ snapshot, serverNow, onAnswer, onLeave }: Props) {
             </div>
             <p aria-live="polite" className="mt-4 text-center text-sm text-zinc-600">
               {m.phase === "reveal"
-                ? m.award ? `${m.award.correct ? "Correct" : "No points"} · +${m.award.points}` : "No answer · +0"
-                : failed ? "Could not send your answer. Pick again."
-                : m.mine ? "Answer locked."
-                : pending ? "Sending…"
-                : left <= 0 ? "Time is up." : "Choose one answer. It locks after you submit."}
+                ? m.award
+                  ? `${m.award.correct ? "Correct" : "No points"} · +${m.award.points}`
+                  : "No answer · +0"
+                : failed
+                  ? "Could not send your answer. Pick again."
+                  : m.mine
+                    ? "Answer locked."
+                    : pending
+                      ? "Sending…"
+                      : left <= 0
+                        ? "Time is up."
+                        : "Choose one answer. It locks after you submit."}
             </p>
           </>
         ) : (
-          <p className="py-10 text-center text-zinc-600">{m.phase === "countdown" ? "The next question appears when the timer ends." : "This question is unavailable."}</p>
+          <p className="py-10 text-center text-zinc-600">
+            {m.phase === "countdown"
+              ? "The next question appears when the timer ends."
+              : "This question is unavailable."}
+          </p>
         )}
       </section>
       <section aria-labelledby="standings-heading" className="rounded-xl border border-black/10 bg-white p-5 shadow-sm">
-        <h2 className="mb-3 font-semibold" id="standings-heading">Standings</h2>
+        <h2 className="mb-3 font-semibold" id="standings-heading">
+          Standings
+        </h2>
         {standings}
       </section>
     </main>

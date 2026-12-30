@@ -1,11 +1,16 @@
 import { forwardRef, type InputHTMLAttributes } from "react";
 
-export const TextField = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement> & { label: string; hint?: string; error?: string }>(function TextField({ id, label, hint, error, ...props }, ref) {
+export const TextField = forwardRef<
+  HTMLInputElement,
+  InputHTMLAttributes<HTMLInputElement> & { label: string; hint?: string; error?: string }
+>(function TextField({ id, label, hint, error, ...props }, ref) {
   const descriptionId = hint ? `${id}-hint` : undefined;
   const errorId = error ? `${id}-error` : undefined;
   return (
     <div className="space-y-2">
-      <label className="block text-sm font-semibold text-zinc-900" htmlFor={id}>{label}</label>
+      <label className="block text-sm font-semibold text-zinc-900" htmlFor={id}>
+        {label}
+      </label>
       <input
         aria-describedby={[descriptionId, errorId].filter(Boolean).join(" ") || undefined}
         aria-invalid={Boolean(error)}
@@ -14,8 +19,16 @@ export const TextField = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLIn
         ref={ref}
         {...props}
       />
-      {hint && <p className="text-xs text-zinc-500" id={descriptionId}>{hint}</p>}
-      {error && <p className="text-sm font-medium text-red-700" id={errorId} role="alert">{error}</p>}
+      {hint && (
+        <p className="text-xs text-zinc-500" id={descriptionId}>
+          {hint}
+        </p>
+      )}
+      {error && (
+        <p className="text-sm font-medium text-red-700" id={errorId} role="alert">
+          {error}
+        </p>
+      )}
     </div>
   );
 });

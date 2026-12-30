@@ -1,983 +1,979 @@
 {
- "packVersion": 1,
- "name": "test fixture",
- "rights": [
-  {
-   "id": "own-001",
-   "owner": "WhoKnows",
-   "provenance": "original",
-   "evidence": "synthetic test data",
-   "permittedUses": [
-    "gameplay"
-   ],
-   "territories": [
-    "worldwide"
-   ],
-   "credit": "WhoKnows",
-   "reviewedAt": "2026-01-01",
-   "reviewExpiresAt": "2099-01-01"
-  }
- ],
- "questions": [
-  {
-   "key": "fx-00",
-   "work": {
-    "title": "Fixture Work 0",
-    "aliases": [],
-    "kind": "anime"
-   },
-   "language": "en",
-   "spoilerLevel": "none",
-   "source": "test fixture",
-   "rightsId": "own-001",
-   "prompt": "Fixture question 0?",
-   "options": [
+  "packVersion": 1,
+  "name": "test fixture",
+  "rights": [
     {
-     "label": "Choice 0-0",
-     "correct": true
-    },
-    {
-     "label": "Choice 0-1",
-     "correct": false
-    },
-    {
-     "label": "Choice 0-2",
-     "correct": false
-    },
-    {
-     "label": "Choice 0-3",
-     "correct": false
+      "id": "own-001",
+      "owner": "WhoKnows",
+      "provenance": "original",
+      "evidence": "synthetic test data",
+      "permittedUses": ["gameplay"],
+      "territories": ["worldwide"],
+      "credit": "WhoKnows",
+      "reviewedAt": "2026-01-01",
+      "reviewExpiresAt": "2099-01-01"
     }
-   ],
-   "verificationNote": "synthetic"
-  },
-  {
-   "key": "fx-01",
-   "work": {
-    "title": "Fixture Work 1",
-    "aliases": [],
-    "kind": "anime"
-   },
-   "language": "en",
-   "spoilerLevel": "none",
-   "source": "test fixture",
-   "rightsId": "own-001",
-   "prompt": "Fixture question 1?",
-   "options": [
+  ],
+  "questions": [
     {
-     "label": "Choice 1-0",
-     "correct": false
+      "key": "fx-00",
+      "work": {
+        "title": "Fixture Work 0",
+        "aliases": [],
+        "kind": "anime"
+      },
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "test fixture",
+      "rightsId": "own-001",
+      "prompt": "Fixture question 0?",
+      "options": [
+        {
+          "label": "Choice 0-0",
+          "correct": true
+        },
+        {
+          "label": "Choice 0-1",
+          "correct": false
+        },
+        {
+          "label": "Choice 0-2",
+          "correct": false
+        },
+        {
+          "label": "Choice 0-3",
+          "correct": false
+        }
+      ],
+      "verificationNote": "synthetic"
     },
     {
-     "label": "Choice 1-1",
-     "correct": true
+      "key": "fx-01",
+      "work": {
+        "title": "Fixture Work 1",
+        "aliases": [],
+        "kind": "anime"
+      },
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "test fixture",
+      "rightsId": "own-001",
+      "prompt": "Fixture question 1?",
+      "options": [
+        {
+          "label": "Choice 1-0",
+          "correct": false
+        },
+        {
+          "label": "Choice 1-1",
+          "correct": true
+        },
+        {
+          "label": "Choice 1-2",
+          "correct": false
+        },
+        {
+          "label": "Choice 1-3",
+          "correct": false
+        }
+      ],
+      "verificationNote": "synthetic"
     },
     {
-     "label": "Choice 1-2",
-     "correct": false
+      "key": "fx-02",
+      "work": {
+        "title": "Fixture Work 2",
+        "aliases": [],
+        "kind": "anime"
+      },
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "test fixture",
+      "rightsId": "own-001",
+      "prompt": "Fixture question 2?",
+      "options": [
+        {
+          "label": "Choice 2-0",
+          "correct": false
+        },
+        {
+          "label": "Choice 2-1",
+          "correct": false
+        },
+        {
+          "label": "Choice 2-2",
+          "correct": true
+        },
+        {
+          "label": "Choice 2-3",
+          "correct": false
+        }
+      ],
+      "verificationNote": "synthetic"
     },
     {
-     "label": "Choice 1-3",
-     "correct": false
+      "key": "fx-03",
+      "work": {
+        "title": "Fixture Work 3",
+        "aliases": [],
+        "kind": "anime"
+      },
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "test fixture",
+      "rightsId": "own-001",
+      "prompt": "Fixture question 3?",
+      "options": [
+        {
+          "label": "Choice 3-0",
+          "correct": false
+        },
+        {
+          "label": "Choice 3-1",
+          "correct": false
+        },
+        {
+          "label": "Choice 3-2",
+          "correct": false
+        },
+        {
+          "label": "Choice 3-3",
+          "correct": true
+        }
+      ],
+      "verificationNote": "synthetic"
+    },
+    {
+      "key": "fx-04",
+      "work": {
+        "title": "Fixture Work 4",
+        "aliases": [],
+        "kind": "anime"
+      },
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "test fixture",
+      "rightsId": "own-001",
+      "prompt": "Fixture question 4?",
+      "options": [
+        {
+          "label": "Choice 4-0",
+          "correct": true
+        },
+        {
+          "label": "Choice 4-1",
+          "correct": false
+        },
+        {
+          "label": "Choice 4-2",
+          "correct": false
+        },
+        {
+          "label": "Choice 4-3",
+          "correct": false
+        }
+      ],
+      "verificationNote": "synthetic"
+    },
+    {
+      "key": "fx-05",
+      "work": {
+        "title": "Fixture Work 5",
+        "aliases": [],
+        "kind": "anime"
+      },
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "test fixture",
+      "rightsId": "own-001",
+      "prompt": "Fixture question 5?",
+      "options": [
+        {
+          "label": "Choice 5-0",
+          "correct": false
+        },
+        {
+          "label": "Choice 5-1",
+          "correct": true
+        },
+        {
+          "label": "Choice 5-2",
+          "correct": false
+        },
+        {
+          "label": "Choice 5-3",
+          "correct": false
+        }
+      ],
+      "verificationNote": "synthetic"
+    },
+    {
+      "key": "fx-06",
+      "work": {
+        "title": "Fixture Work 6",
+        "aliases": [],
+        "kind": "anime"
+      },
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "test fixture",
+      "rightsId": "own-001",
+      "prompt": "Fixture question 6?",
+      "options": [
+        {
+          "label": "Choice 6-0",
+          "correct": false
+        },
+        {
+          "label": "Choice 6-1",
+          "correct": false
+        },
+        {
+          "label": "Choice 6-2",
+          "correct": true
+        },
+        {
+          "label": "Choice 6-3",
+          "correct": false
+        }
+      ],
+      "verificationNote": "synthetic"
+    },
+    {
+      "key": "fx-07",
+      "work": {
+        "title": "Fixture Work 7",
+        "aliases": [],
+        "kind": "anime"
+      },
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "test fixture",
+      "rightsId": "own-001",
+      "prompt": "Fixture question 7?",
+      "options": [
+        {
+          "label": "Choice 7-0",
+          "correct": false
+        },
+        {
+          "label": "Choice 7-1",
+          "correct": false
+        },
+        {
+          "label": "Choice 7-2",
+          "correct": false
+        },
+        {
+          "label": "Choice 7-3",
+          "correct": true
+        }
+      ],
+      "verificationNote": "synthetic"
+    },
+    {
+      "key": "fx-08",
+      "work": {
+        "title": "Fixture Work 8",
+        "aliases": [],
+        "kind": "anime"
+      },
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "test fixture",
+      "rightsId": "own-001",
+      "prompt": "Fixture question 8?",
+      "options": [
+        {
+          "label": "Choice 8-0",
+          "correct": true
+        },
+        {
+          "label": "Choice 8-1",
+          "correct": false
+        },
+        {
+          "label": "Choice 8-2",
+          "correct": false
+        },
+        {
+          "label": "Choice 8-3",
+          "correct": false
+        }
+      ],
+      "verificationNote": "synthetic"
+    },
+    {
+      "key": "fx-09",
+      "work": {
+        "title": "Fixture Work 9",
+        "aliases": [],
+        "kind": "anime"
+      },
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "test fixture",
+      "rightsId": "own-001",
+      "prompt": "Fixture question 9?",
+      "options": [
+        {
+          "label": "Choice 9-0",
+          "correct": false
+        },
+        {
+          "label": "Choice 9-1",
+          "correct": true
+        },
+        {
+          "label": "Choice 9-2",
+          "correct": false
+        },
+        {
+          "label": "Choice 9-3",
+          "correct": false
+        }
+      ],
+      "verificationNote": "synthetic"
+    },
+    {
+      "key": "fx-10",
+      "work": {
+        "title": "Fixture Work 10",
+        "aliases": [],
+        "kind": "anime"
+      },
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "test fixture",
+      "rightsId": "own-001",
+      "prompt": "Fixture question 10?",
+      "options": [
+        {
+          "label": "Choice 10-0",
+          "correct": false
+        },
+        {
+          "label": "Choice 10-1",
+          "correct": false
+        },
+        {
+          "label": "Choice 10-2",
+          "correct": true
+        },
+        {
+          "label": "Choice 10-3",
+          "correct": false
+        }
+      ],
+      "verificationNote": "synthetic"
+    },
+    {
+      "key": "fx-11",
+      "work": {
+        "title": "Fixture Work 11",
+        "aliases": [],
+        "kind": "anime"
+      },
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "test fixture",
+      "rightsId": "own-001",
+      "prompt": "Fixture question 11?",
+      "options": [
+        {
+          "label": "Choice 11-0",
+          "correct": false
+        },
+        {
+          "label": "Choice 11-1",
+          "correct": false
+        },
+        {
+          "label": "Choice 11-2",
+          "correct": false
+        },
+        {
+          "label": "Choice 11-3",
+          "correct": true
+        }
+      ],
+      "verificationNote": "synthetic"
+    },
+    {
+      "key": "fx-12",
+      "work": {
+        "title": "Fixture Work 12",
+        "aliases": [],
+        "kind": "anime"
+      },
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "test fixture",
+      "rightsId": "own-001",
+      "prompt": "Fixture question 12?",
+      "options": [
+        {
+          "label": "Choice 12-0",
+          "correct": true
+        },
+        {
+          "label": "Choice 12-1",
+          "correct": false
+        },
+        {
+          "label": "Choice 12-2",
+          "correct": false
+        },
+        {
+          "label": "Choice 12-3",
+          "correct": false
+        }
+      ],
+      "verificationNote": "synthetic"
+    },
+    {
+      "key": "fx-13",
+      "work": {
+        "title": "Fixture Work 13",
+        "aliases": [],
+        "kind": "anime"
+      },
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "test fixture",
+      "rightsId": "own-001",
+      "prompt": "Fixture question 13?",
+      "options": [
+        {
+          "label": "Choice 13-0",
+          "correct": false
+        },
+        {
+          "label": "Choice 13-1",
+          "correct": true
+        },
+        {
+          "label": "Choice 13-2",
+          "correct": false
+        },
+        {
+          "label": "Choice 13-3",
+          "correct": false
+        }
+      ],
+      "verificationNote": "synthetic"
+    },
+    {
+      "key": "fx-14",
+      "work": {
+        "title": "Fixture Work 14",
+        "aliases": [],
+        "kind": "anime"
+      },
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "test fixture",
+      "rightsId": "own-001",
+      "prompt": "Fixture question 14?",
+      "options": [
+        {
+          "label": "Choice 14-0",
+          "correct": false
+        },
+        {
+          "label": "Choice 14-1",
+          "correct": false
+        },
+        {
+          "label": "Choice 14-2",
+          "correct": true
+        },
+        {
+          "label": "Choice 14-3",
+          "correct": false
+        }
+      ],
+      "verificationNote": "synthetic"
+    },
+    {
+      "key": "fx-15",
+      "work": {
+        "title": "Fixture Work 15",
+        "aliases": [],
+        "kind": "anime"
+      },
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "test fixture",
+      "rightsId": "own-001",
+      "prompt": "Fixture question 15?",
+      "options": [
+        {
+          "label": "Choice 15-0",
+          "correct": false
+        },
+        {
+          "label": "Choice 15-1",
+          "correct": false
+        },
+        {
+          "label": "Choice 15-2",
+          "correct": false
+        },
+        {
+          "label": "Choice 15-3",
+          "correct": true
+        }
+      ],
+      "verificationNote": "synthetic"
+    },
+    {
+      "key": "fx-16",
+      "work": {
+        "title": "Fixture Work 16",
+        "aliases": [],
+        "kind": "anime"
+      },
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "test fixture",
+      "rightsId": "own-001",
+      "prompt": "Fixture question 16?",
+      "options": [
+        {
+          "label": "Choice 16-0",
+          "correct": true
+        },
+        {
+          "label": "Choice 16-1",
+          "correct": false
+        },
+        {
+          "label": "Choice 16-2",
+          "correct": false
+        },
+        {
+          "label": "Choice 16-3",
+          "correct": false
+        }
+      ],
+      "verificationNote": "synthetic"
+    },
+    {
+      "key": "fx-17",
+      "work": {
+        "title": "Fixture Work 17",
+        "aliases": [],
+        "kind": "anime"
+      },
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "test fixture",
+      "rightsId": "own-001",
+      "prompt": "Fixture question 17?",
+      "options": [
+        {
+          "label": "Choice 17-0",
+          "correct": false
+        },
+        {
+          "label": "Choice 17-1",
+          "correct": true
+        },
+        {
+          "label": "Choice 17-2",
+          "correct": false
+        },
+        {
+          "label": "Choice 17-3",
+          "correct": false
+        }
+      ],
+      "verificationNote": "synthetic"
+    },
+    {
+      "key": "fx-18",
+      "work": {
+        "title": "Fixture Work 18",
+        "aliases": [],
+        "kind": "anime"
+      },
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "test fixture",
+      "rightsId": "own-001",
+      "prompt": "Fixture question 18?",
+      "options": [
+        {
+          "label": "Choice 18-0",
+          "correct": false
+        },
+        {
+          "label": "Choice 18-1",
+          "correct": false
+        },
+        {
+          "label": "Choice 18-2",
+          "correct": true
+        },
+        {
+          "label": "Choice 18-3",
+          "correct": false
+        }
+      ],
+      "verificationNote": "synthetic"
+    },
+    {
+      "key": "fx-19",
+      "work": {
+        "title": "Fixture Work 19",
+        "aliases": [],
+        "kind": "anime"
+      },
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "test fixture",
+      "rightsId": "own-001",
+      "prompt": "Fixture question 19?",
+      "options": [
+        {
+          "label": "Choice 19-0",
+          "correct": false
+        },
+        {
+          "label": "Choice 19-1",
+          "correct": false
+        },
+        {
+          "label": "Choice 19-2",
+          "correct": false
+        },
+        {
+          "label": "Choice 19-3",
+          "correct": true
+        }
+      ],
+      "verificationNote": "synthetic"
+    },
+    {
+      "key": "fx-20",
+      "work": {
+        "title": "Fixture Work 20",
+        "aliases": [],
+        "kind": "anime"
+      },
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "test fixture",
+      "rightsId": "own-001",
+      "prompt": "Fixture question 20?",
+      "options": [
+        {
+          "label": "Choice 20-0",
+          "correct": true
+        },
+        {
+          "label": "Choice 20-1",
+          "correct": false
+        },
+        {
+          "label": "Choice 20-2",
+          "correct": false
+        },
+        {
+          "label": "Choice 20-3",
+          "correct": false
+        }
+      ],
+      "verificationNote": "synthetic"
+    },
+    {
+      "key": "fx-21",
+      "work": {
+        "title": "Fixture Work 21",
+        "aliases": [],
+        "kind": "anime"
+      },
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "test fixture",
+      "rightsId": "own-001",
+      "prompt": "Fixture question 21?",
+      "options": [
+        {
+          "label": "Choice 21-0",
+          "correct": false
+        },
+        {
+          "label": "Choice 21-1",
+          "correct": true
+        },
+        {
+          "label": "Choice 21-2",
+          "correct": false
+        },
+        {
+          "label": "Choice 21-3",
+          "correct": false
+        }
+      ],
+      "verificationNote": "synthetic"
+    },
+    {
+      "key": "fx-22",
+      "work": {
+        "title": "Fixture Work 22",
+        "aliases": [],
+        "kind": "anime"
+      },
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "test fixture",
+      "rightsId": "own-001",
+      "prompt": "Fixture question 22?",
+      "options": [
+        {
+          "label": "Choice 22-0",
+          "correct": false
+        },
+        {
+          "label": "Choice 22-1",
+          "correct": false
+        },
+        {
+          "label": "Choice 22-2",
+          "correct": true
+        },
+        {
+          "label": "Choice 22-3",
+          "correct": false
+        }
+      ],
+      "verificationNote": "synthetic"
+    },
+    {
+      "key": "fx-23",
+      "work": {
+        "title": "Fixture Work 23",
+        "aliases": [],
+        "kind": "anime"
+      },
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "test fixture",
+      "rightsId": "own-001",
+      "prompt": "Fixture question 23?",
+      "options": [
+        {
+          "label": "Choice 23-0",
+          "correct": false
+        },
+        {
+          "label": "Choice 23-1",
+          "correct": false
+        },
+        {
+          "label": "Choice 23-2",
+          "correct": false
+        },
+        {
+          "label": "Choice 23-3",
+          "correct": true
+        }
+      ],
+      "verificationNote": "synthetic"
+    },
+    {
+      "key": "fx-24",
+      "work": {
+        "title": "Fixture Work 24",
+        "aliases": [],
+        "kind": "anime"
+      },
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "test fixture",
+      "rightsId": "own-001",
+      "prompt": "Fixture question 24?",
+      "options": [
+        {
+          "label": "Choice 24-0",
+          "correct": true
+        },
+        {
+          "label": "Choice 24-1",
+          "correct": false
+        },
+        {
+          "label": "Choice 24-2",
+          "correct": false
+        },
+        {
+          "label": "Choice 24-3",
+          "correct": false
+        }
+      ],
+      "verificationNote": "synthetic"
+    },
+    {
+      "key": "fx-25",
+      "work": {
+        "title": "Fixture Work 25",
+        "aliases": [],
+        "kind": "anime"
+      },
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "test fixture",
+      "rightsId": "own-001",
+      "prompt": "Fixture question 25?",
+      "options": [
+        {
+          "label": "Choice 25-0",
+          "correct": false
+        },
+        {
+          "label": "Choice 25-1",
+          "correct": true
+        },
+        {
+          "label": "Choice 25-2",
+          "correct": false
+        },
+        {
+          "label": "Choice 25-3",
+          "correct": false
+        }
+      ],
+      "verificationNote": "synthetic"
+    },
+    {
+      "key": "fx-26",
+      "work": {
+        "title": "Fixture Work 26",
+        "aliases": [],
+        "kind": "anime"
+      },
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "test fixture",
+      "rightsId": "own-001",
+      "prompt": "Fixture question 26?",
+      "options": [
+        {
+          "label": "Choice 26-0",
+          "correct": false
+        },
+        {
+          "label": "Choice 26-1",
+          "correct": false
+        },
+        {
+          "label": "Choice 26-2",
+          "correct": true
+        },
+        {
+          "label": "Choice 26-3",
+          "correct": false
+        }
+      ],
+      "verificationNote": "synthetic"
+    },
+    {
+      "key": "fx-27",
+      "work": {
+        "title": "Fixture Work 27",
+        "aliases": [],
+        "kind": "anime"
+      },
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "test fixture",
+      "rightsId": "own-001",
+      "prompt": "Fixture question 27?",
+      "options": [
+        {
+          "label": "Choice 27-0",
+          "correct": false
+        },
+        {
+          "label": "Choice 27-1",
+          "correct": false
+        },
+        {
+          "label": "Choice 27-2",
+          "correct": false
+        },
+        {
+          "label": "Choice 27-3",
+          "correct": true
+        }
+      ],
+      "verificationNote": "synthetic"
+    },
+    {
+      "key": "fx-28",
+      "work": {
+        "title": "Fixture Work 28",
+        "aliases": [],
+        "kind": "anime"
+      },
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "test fixture",
+      "rightsId": "own-001",
+      "prompt": "Fixture question 28?",
+      "options": [
+        {
+          "label": "Choice 28-0",
+          "correct": true
+        },
+        {
+          "label": "Choice 28-1",
+          "correct": false
+        },
+        {
+          "label": "Choice 28-2",
+          "correct": false
+        },
+        {
+          "label": "Choice 28-3",
+          "correct": false
+        }
+      ],
+      "verificationNote": "synthetic"
+    },
+    {
+      "key": "fx-29",
+      "work": {
+        "title": "Fixture Work 29",
+        "aliases": [],
+        "kind": "anime"
+      },
+      "language": "en",
+      "spoilerLevel": "none",
+      "source": "test fixture",
+      "rightsId": "own-001",
+      "prompt": "Fixture question 29?",
+      "options": [
+        {
+          "label": "Choice 29-0",
+          "correct": false
+        },
+        {
+          "label": "Choice 29-1",
+          "correct": true
+        },
+        {
+          "label": "Choice 29-2",
+          "correct": false
+        },
+        {
+          "label": "Choice 29-3",
+          "correct": false
+        }
+      ],
+      "verificationNote": "synthetic"
     }
-   ],
-   "verificationNote": "synthetic"
-  },
-  {
-   "key": "fx-02",
-   "work": {
-    "title": "Fixture Work 2",
-    "aliases": [],
-    "kind": "anime"
-   },
-   "language": "en",
-   "spoilerLevel": "none",
-   "source": "test fixture",
-   "rightsId": "own-001",
-   "prompt": "Fixture question 2?",
-   "options": [
-    {
-     "label": "Choice 2-0",
-     "correct": false
-    },
-    {
-     "label": "Choice 2-1",
-     "correct": false
-    },
-    {
-     "label": "Choice 2-2",
-     "correct": true
-    },
-    {
-     "label": "Choice 2-3",
-     "correct": false
-    }
-   ],
-   "verificationNote": "synthetic"
-  },
-  {
-   "key": "fx-03",
-   "work": {
-    "title": "Fixture Work 3",
-    "aliases": [],
-    "kind": "anime"
-   },
-   "language": "en",
-   "spoilerLevel": "none",
-   "source": "test fixture",
-   "rightsId": "own-001",
-   "prompt": "Fixture question 3?",
-   "options": [
-    {
-     "label": "Choice 3-0",
-     "correct": false
-    },
-    {
-     "label": "Choice 3-1",
-     "correct": false
-    },
-    {
-     "label": "Choice 3-2",
-     "correct": false
-    },
-    {
-     "label": "Choice 3-3",
-     "correct": true
-    }
-   ],
-   "verificationNote": "synthetic"
-  },
-  {
-   "key": "fx-04",
-   "work": {
-    "title": "Fixture Work 4",
-    "aliases": [],
-    "kind": "anime"
-   },
-   "language": "en",
-   "spoilerLevel": "none",
-   "source": "test fixture",
-   "rightsId": "own-001",
-   "prompt": "Fixture question 4?",
-   "options": [
-    {
-     "label": "Choice 4-0",
-     "correct": true
-    },
-    {
-     "label": "Choice 4-1",
-     "correct": false
-    },
-    {
-     "label": "Choice 4-2",
-     "correct": false
-    },
-    {
-     "label": "Choice 4-3",
-     "correct": false
-    }
-   ],
-   "verificationNote": "synthetic"
-  },
-  {
-   "key": "fx-05",
-   "work": {
-    "title": "Fixture Work 5",
-    "aliases": [],
-    "kind": "anime"
-   },
-   "language": "en",
-   "spoilerLevel": "none",
-   "source": "test fixture",
-   "rightsId": "own-001",
-   "prompt": "Fixture question 5?",
-   "options": [
-    {
-     "label": "Choice 5-0",
-     "correct": false
-    },
-    {
-     "label": "Choice 5-1",
-     "correct": true
-    },
-    {
-     "label": "Choice 5-2",
-     "correct": false
-    },
-    {
-     "label": "Choice 5-3",
-     "correct": false
-    }
-   ],
-   "verificationNote": "synthetic"
-  },
-  {
-   "key": "fx-06",
-   "work": {
-    "title": "Fixture Work 6",
-    "aliases": [],
-    "kind": "anime"
-   },
-   "language": "en",
-   "spoilerLevel": "none",
-   "source": "test fixture",
-   "rightsId": "own-001",
-   "prompt": "Fixture question 6?",
-   "options": [
-    {
-     "label": "Choice 6-0",
-     "correct": false
-    },
-    {
-     "label": "Choice 6-1",
-     "correct": false
-    },
-    {
-     "label": "Choice 6-2",
-     "correct": true
-    },
-    {
-     "label": "Choice 6-3",
-     "correct": false
-    }
-   ],
-   "verificationNote": "synthetic"
-  },
-  {
-   "key": "fx-07",
-   "work": {
-    "title": "Fixture Work 7",
-    "aliases": [],
-    "kind": "anime"
-   },
-   "language": "en",
-   "spoilerLevel": "none",
-   "source": "test fixture",
-   "rightsId": "own-001",
-   "prompt": "Fixture question 7?",
-   "options": [
-    {
-     "label": "Choice 7-0",
-     "correct": false
-    },
-    {
-     "label": "Choice 7-1",
-     "correct": false
-    },
-    {
-     "label": "Choice 7-2",
-     "correct": false
-    },
-    {
-     "label": "Choice 7-3",
-     "correct": true
-    }
-   ],
-   "verificationNote": "synthetic"
-  },
-  {
-   "key": "fx-08",
-   "work": {
-    "title": "Fixture Work 8",
-    "aliases": [],
-    "kind": "anime"
-   },
-   "language": "en",
-   "spoilerLevel": "none",
-   "source": "test fixture",
-   "rightsId": "own-001",
-   "prompt": "Fixture question 8?",
-   "options": [
-    {
-     "label": "Choice 8-0",
-     "correct": true
-    },
-    {
-     "label": "Choice 8-1",
-     "correct": false
-    },
-    {
-     "label": "Choice 8-2",
-     "correct": false
-    },
-    {
-     "label": "Choice 8-3",
-     "correct": false
-    }
-   ],
-   "verificationNote": "synthetic"
-  },
-  {
-   "key": "fx-09",
-   "work": {
-    "title": "Fixture Work 9",
-    "aliases": [],
-    "kind": "anime"
-   },
-   "language": "en",
-   "spoilerLevel": "none",
-   "source": "test fixture",
-   "rightsId": "own-001",
-   "prompt": "Fixture question 9?",
-   "options": [
-    {
-     "label": "Choice 9-0",
-     "correct": false
-    },
-    {
-     "label": "Choice 9-1",
-     "correct": true
-    },
-    {
-     "label": "Choice 9-2",
-     "correct": false
-    },
-    {
-     "label": "Choice 9-3",
-     "correct": false
-    }
-   ],
-   "verificationNote": "synthetic"
-  },
-  {
-   "key": "fx-10",
-   "work": {
-    "title": "Fixture Work 10",
-    "aliases": [],
-    "kind": "anime"
-   },
-   "language": "en",
-   "spoilerLevel": "none",
-   "source": "test fixture",
-   "rightsId": "own-001",
-   "prompt": "Fixture question 10?",
-   "options": [
-    {
-     "label": "Choice 10-0",
-     "correct": false
-    },
-    {
-     "label": "Choice 10-1",
-     "correct": false
-    },
-    {
-     "label": "Choice 10-2",
-     "correct": true
-    },
-    {
-     "label": "Choice 10-3",
-     "correct": false
-    }
-   ],
-   "verificationNote": "synthetic"
-  },
-  {
-   "key": "fx-11",
-   "work": {
-    "title": "Fixture Work 11",
-    "aliases": [],
-    "kind": "anime"
-   },
-   "language": "en",
-   "spoilerLevel": "none",
-   "source": "test fixture",
-   "rightsId": "own-001",
-   "prompt": "Fixture question 11?",
-   "options": [
-    {
-     "label": "Choice 11-0",
-     "correct": false
-    },
-    {
-     "label": "Choice 11-1",
-     "correct": false
-    },
-    {
-     "label": "Choice 11-2",
-     "correct": false
-    },
-    {
-     "label": "Choice 11-3",
-     "correct": true
-    }
-   ],
-   "verificationNote": "synthetic"
-  },
-  {
-   "key": "fx-12",
-   "work": {
-    "title": "Fixture Work 12",
-    "aliases": [],
-    "kind": "anime"
-   },
-   "language": "en",
-   "spoilerLevel": "none",
-   "source": "test fixture",
-   "rightsId": "own-001",
-   "prompt": "Fixture question 12?",
-   "options": [
-    {
-     "label": "Choice 12-0",
-     "correct": true
-    },
-    {
-     "label": "Choice 12-1",
-     "correct": false
-    },
-    {
-     "label": "Choice 12-2",
-     "correct": false
-    },
-    {
-     "label": "Choice 12-3",
-     "correct": false
-    }
-   ],
-   "verificationNote": "synthetic"
-  },
-  {
-   "key": "fx-13",
-   "work": {
-    "title": "Fixture Work 13",
-    "aliases": [],
-    "kind": "anime"
-   },
-   "language": "en",
-   "spoilerLevel": "none",
-   "source": "test fixture",
-   "rightsId": "own-001",
-   "prompt": "Fixture question 13?",
-   "options": [
-    {
-     "label": "Choice 13-0",
-     "correct": false
-    },
-    {
-     "label": "Choice 13-1",
-     "correct": true
-    },
-    {
-     "label": "Choice 13-2",
-     "correct": false
-    },
-    {
-     "label": "Choice 13-3",
-     "correct": false
-    }
-   ],
-   "verificationNote": "synthetic"
-  },
-  {
-   "key": "fx-14",
-   "work": {
-    "title": "Fixture Work 14",
-    "aliases": [],
-    "kind": "anime"
-   },
-   "language": "en",
-   "spoilerLevel": "none",
-   "source": "test fixture",
-   "rightsId": "own-001",
-   "prompt": "Fixture question 14?",
-   "options": [
-    {
-     "label": "Choice 14-0",
-     "correct": false
-    },
-    {
-     "label": "Choice 14-1",
-     "correct": false
-    },
-    {
-     "label": "Choice 14-2",
-     "correct": true
-    },
-    {
-     "label": "Choice 14-3",
-     "correct": false
-    }
-   ],
-   "verificationNote": "synthetic"
-  },
-  {
-   "key": "fx-15",
-   "work": {
-    "title": "Fixture Work 15",
-    "aliases": [],
-    "kind": "anime"
-   },
-   "language": "en",
-   "spoilerLevel": "none",
-   "source": "test fixture",
-   "rightsId": "own-001",
-   "prompt": "Fixture question 15?",
-   "options": [
-    {
-     "label": "Choice 15-0",
-     "correct": false
-    },
-    {
-     "label": "Choice 15-1",
-     "correct": false
-    },
-    {
-     "label": "Choice 15-2",
-     "correct": false
-    },
-    {
-     "label": "Choice 15-3",
-     "correct": true
-    }
-   ],
-   "verificationNote": "synthetic"
-  },
-  {
-   "key": "fx-16",
-   "work": {
-    "title": "Fixture Work 16",
-    "aliases": [],
-    "kind": "anime"
-   },
-   "language": "en",
-   "spoilerLevel": "none",
-   "source": "test fixture",
-   "rightsId": "own-001",
-   "prompt": "Fixture question 16?",
-   "options": [
-    {
-     "label": "Choice 16-0",
-     "correct": true
-    },
-    {
-     "label": "Choice 16-1",
-     "correct": false
-    },
-    {
-     "label": "Choice 16-2",
-     "correct": false
-    },
-    {
-     "label": "Choice 16-3",
-     "correct": false
-    }
-   ],
-   "verificationNote": "synthetic"
-  },
-  {
-   "key": "fx-17",
-   "work": {
-    "title": "Fixture Work 17",
-    "aliases": [],
-    "kind": "anime"
-   },
-   "language": "en",
-   "spoilerLevel": "none",
-   "source": "test fixture",
-   "rightsId": "own-001",
-   "prompt": "Fixture question 17?",
-   "options": [
-    {
-     "label": "Choice 17-0",
-     "correct": false
-    },
-    {
-     "label": "Choice 17-1",
-     "correct": true
-    },
-    {
-     "label": "Choice 17-2",
-     "correct": false
-    },
-    {
-     "label": "Choice 17-3",
-     "correct": false
-    }
-   ],
-   "verificationNote": "synthetic"
-  },
-  {
-   "key": "fx-18",
-   "work": {
-    "title": "Fixture Work 18",
-    "aliases": [],
-    "kind": "anime"
-   },
-   "language": "en",
-   "spoilerLevel": "none",
-   "source": "test fixture",
-   "rightsId": "own-001",
-   "prompt": "Fixture question 18?",
-   "options": [
-    {
-     "label": "Choice 18-0",
-     "correct": false
-    },
-    {
-     "label": "Choice 18-1",
-     "correct": false
-    },
-    {
-     "label": "Choice 18-2",
-     "correct": true
-    },
-    {
-     "label": "Choice 18-3",
-     "correct": false
-    }
-   ],
-   "verificationNote": "synthetic"
-  },
-  {
-   "key": "fx-19",
-   "work": {
-    "title": "Fixture Work 19",
-    "aliases": [],
-    "kind": "anime"
-   },
-   "language": "en",
-   "spoilerLevel": "none",
-   "source": "test fixture",
-   "rightsId": "own-001",
-   "prompt": "Fixture question 19?",
-   "options": [
-    {
-     "label": "Choice 19-0",
-     "correct": false
-    },
-    {
-     "label": "Choice 19-1",
-     "correct": false
-    },
-    {
-     "label": "Choice 19-2",
-     "correct": false
-    },
-    {
-     "label": "Choice 19-3",
-     "correct": true
-    }
-   ],
-   "verificationNote": "synthetic"
-  },
-  {
-   "key": "fx-20",
-   "work": {
-    "title": "Fixture Work 20",
-    "aliases": [],
-    "kind": "anime"
-   },
-   "language": "en",
-   "spoilerLevel": "none",
-   "source": "test fixture",
-   "rightsId": "own-001",
-   "prompt": "Fixture question 20?",
-   "options": [
-    {
-     "label": "Choice 20-0",
-     "correct": true
-    },
-    {
-     "label": "Choice 20-1",
-     "correct": false
-    },
-    {
-     "label": "Choice 20-2",
-     "correct": false
-    },
-    {
-     "label": "Choice 20-3",
-     "correct": false
-    }
-   ],
-   "verificationNote": "synthetic"
-  },
-  {
-   "key": "fx-21",
-   "work": {
-    "title": "Fixture Work 21",
-    "aliases": [],
-    "kind": "anime"
-   },
-   "language": "en",
-   "spoilerLevel": "none",
-   "source": "test fixture",
-   "rightsId": "own-001",
-   "prompt": "Fixture question 21?",
-   "options": [
-    {
-     "label": "Choice 21-0",
-     "correct": false
-    },
-    {
-     "label": "Choice 21-1",
-     "correct": true
-    },
-    {
-     "label": "Choice 21-2",
-     "correct": false
-    },
-    {
-     "label": "Choice 21-3",
-     "correct": false
-    }
-   ],
-   "verificationNote": "synthetic"
-  },
-  {
-   "key": "fx-22",
-   "work": {
-    "title": "Fixture Work 22",
-    "aliases": [],
-    "kind": "anime"
-   },
-   "language": "en",
-   "spoilerLevel": "none",
-   "source": "test fixture",
-   "rightsId": "own-001",
-   "prompt": "Fixture question 22?",
-   "options": [
-    {
-     "label": "Choice 22-0",
-     "correct": false
-    },
-    {
-     "label": "Choice 22-1",
-     "correct": false
-    },
-    {
-     "label": "Choice 22-2",
-     "correct": true
-    },
-    {
-     "label": "Choice 22-3",
-     "correct": false
-    }
-   ],
-   "verificationNote": "synthetic"
-  },
-  {
-   "key": "fx-23",
-   "work": {
-    "title": "Fixture Work 23",
-    "aliases": [],
-    "kind": "anime"
-   },
-   "language": "en",
-   "spoilerLevel": "none",
-   "source": "test fixture",
-   "rightsId": "own-001",
-   "prompt": "Fixture question 23?",
-   "options": [
-    {
-     "label": "Choice 23-0",
-     "correct": false
-    },
-    {
-     "label": "Choice 23-1",
-     "correct": false
-    },
-    {
-     "label": "Choice 23-2",
-     "correct": false
-    },
-    {
-     "label": "Choice 23-3",
-     "correct": true
-    }
-   ],
-   "verificationNote": "synthetic"
-  },
-  {
-   "key": "fx-24",
-   "work": {
-    "title": "Fixture Work 24",
-    "aliases": [],
-    "kind": "anime"
-   },
-   "language": "en",
-   "spoilerLevel": "none",
-   "source": "test fixture",
-   "rightsId": "own-001",
-   "prompt": "Fixture question 24?",
-   "options": [
-    {
-     "label": "Choice 24-0",
-     "correct": true
-    },
-    {
-     "label": "Choice 24-1",
-     "correct": false
-    },
-    {
-     "label": "Choice 24-2",
-     "correct": false
-    },
-    {
-     "label": "Choice 24-3",
-     "correct": false
-    }
-   ],
-   "verificationNote": "synthetic"
-  },
-  {
-   "key": "fx-25",
-   "work": {
-    "title": "Fixture Work 25",
-    "aliases": [],
-    "kind": "anime"
-   },
-   "language": "en",
-   "spoilerLevel": "none",
-   "source": "test fixture",
-   "rightsId": "own-001",
-   "prompt": "Fixture question 25?",
-   "options": [
-    {
-     "label": "Choice 25-0",
-     "correct": false
-    },
-    {
-     "label": "Choice 25-1",
-     "correct": true
-    },
-    {
-     "label": "Choice 25-2",
-     "correct": false
-    },
-    {
-     "label": "Choice 25-3",
-     "correct": false
-    }
-   ],
-   "verificationNote": "synthetic"
-  },
-  {
-   "key": "fx-26",
-   "work": {
-    "title": "Fixture Work 26",
-    "aliases": [],
-    "kind": "anime"
-   },
-   "language": "en",
-   "spoilerLevel": "none",
-   "source": "test fixture",
-   "rightsId": "own-001",
-   "prompt": "Fixture question 26?",
-   "options": [
-    {
-     "label": "Choice 26-0",
-     "correct": false
-    },
-    {
-     "label": "Choice 26-1",
-     "correct": false
-    },
-    {
-     "label": "Choice 26-2",
-     "correct": true
-    },
-    {
-     "label": "Choice 26-3",
-     "correct": false
-    }
-   ],
-   "verificationNote": "synthetic"
-  },
-  {
-   "key": "fx-27",
-   "work": {
-    "title": "Fixture Work 27",
-    "aliases": [],
-    "kind": "anime"
-   },
-   "language": "en",
-   "spoilerLevel": "none",
-   "source": "test fixture",
-   "rightsId": "own-001",
-   "prompt": "Fixture question 27?",
-   "options": [
-    {
-     "label": "Choice 27-0",
-     "correct": false
-    },
-    {
-     "label": "Choice 27-1",
-     "correct": false
-    },
-    {
-     "label": "Choice 27-2",
-     "correct": false
-    },
-    {
-     "label": "Choice 27-3",
-     "correct": true
-    }
-   ],
-   "verificationNote": "synthetic"
-  },
-  {
-   "key": "fx-28",
-   "work": {
-    "title": "Fixture Work 28",
-    "aliases": [],
-    "kind": "anime"
-   },
-   "language": "en",
-   "spoilerLevel": "none",
-   "source": "test fixture",
-   "rightsId": "own-001",
-   "prompt": "Fixture question 28?",
-   "options": [
-    {
-     "label": "Choice 28-0",
-     "correct": true
-    },
-    {
-     "label": "Choice 28-1",
-     "correct": false
-    },
-    {
-     "label": "Choice 28-2",
-     "correct": false
-    },
-    {
-     "label": "Choice 28-3",
-     "correct": false
-    }
-   ],
-   "verificationNote": "synthetic"
-  },
-  {
-   "key": "fx-29",
-   "work": {
-    "title": "Fixture Work 29",
-    "aliases": [],
-    "kind": "anime"
-   },
-   "language": "en",
-   "spoilerLevel": "none",
-   "source": "test fixture",
-   "rightsId": "own-001",
-   "prompt": "Fixture question 29?",
-   "options": [
-    {
-     "label": "Choice 29-0",
-     "correct": false
-    },
-    {
-     "label": "Choice 29-1",
-     "correct": true
-    },
-    {
-     "label": "Choice 29-2",
-     "correct": false
-    },
-    {
-     "label": "Choice 29-3",
-     "correct": false
-    }
-   ],
-   "verificationNote": "synthetic"
-  }
- ]
+  ]
 }

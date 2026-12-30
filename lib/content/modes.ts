@@ -23,32 +23,3 @@ export const promptSchema = z.discriminatedUnion("kind", [
   basePrompt.extend({ kind: z.literal("test-only"), text: z.string().min(1) }),
 ]);
 export type Prompt = z.infer<typeof promptSchema>;
-
-export type ModeDefinition = {
-  kind: PromptKind;
-  label: string;
-  optional: boolean;
-  validate: (prompt: unknown) => prompt is Prompt;
-};
-
-const definition = (kind: PromptKind, label: string, optional: boolean): ModeDefinition => ({
-  kind,
-  label,
-  optional,
-  validate: (prompt): prompt is Prompt => promptSchema.safeParse(prompt).success && (prompt as { kind: PromptKind }).kind === kind,
-});
-
-/** Every renderer and publisher uses this registry. Adding a mode never changes lobby or scoring. */
-export const modeRegistry = {
-  text: definition("text", "Anime & Series Quiz", false),
-  audio: definition("audio", "OP Battle", true),
-  image: definition("image", "Image prompts", true),
-  dialogue: definition("dialogue", "Who’s Talking?", true),
-  voice: definition("voice", "Who’s Talking?", true),
-  "test-only": definition("test-only", "Adapter test prompt", true),
-} as const satisfies Record<PromptKind, ModeDefinition>;
-
-export function parsePrompt(input: unknown): Prompt | null {
-  const parsed = promptSchema.safeParse(input);
-  return parsed.success ? parsed.data : null;
-}

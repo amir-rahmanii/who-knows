@@ -16,7 +16,13 @@ export function JoinRoomForm() {
   const [error, setError] = useState<RoomFailure | null>(null);
   const attempt = useRef(createAttempt());
   const inFlight = useRef(false);
-  const { register, handleSubmit, setValue, watch, formState: { errors, isSubmitting } } = useForm<JoinRoomForm>({ resolver: zodResolver(joinRoomFormSchema), defaultValues: { code: "", nickname: "" } });
+  const {
+    register,
+    handleSubmit,
+    setValue,
+    watch,
+    formState: { errors, isSubmitting },
+  } = useForm<JoinRoomForm>({ resolver: zodResolver(joinRoomFormSchema), defaultValues: { code: "", nickname: "" } });
   const code = watch("code");
   const nickname = watch("nickname");
   const submit = handleSubmit(async ({ code, nickname: rawName }) => {
@@ -26,14 +32,56 @@ export function JoinRoomForm() {
     const name = rawName.trim();
     const result = await joinRoom(attempt.current.idFor(`${code}:${name}`), code, name);
     inFlight.current = false;
-    if (result.ok) { attempt.current.settle(); router.push(`/room/${result.roomId}`); return; }
+    if (result.ok) {
+      attempt.current.settle();
+      router.push(`/room/${result.roomId}`);
+      return;
+    }
     if (!["timeout", "unknown", "offline"].includes(result.kind)) attempt.current.settle();
     setError(result);
   });
-  return <form className="space-y-5" onSubmit={(event) => void submit(event)}>
-    <TextField autoComplete="off" error={errors.code?.message ?? error?.message} label="Room code" hint="Six digits from the host." id="join-code" inputMode="numeric" maxLength={6} value={code} onChange={(event) => setValue("code", normalizeCode(event.target.value), { shouldValidate: true, shouldDirty: true })} onPaste={(event) => { event.preventDefault(); setValue("code", normalizeCode(event.clipboardData.getData("text")), { shouldValidate: true, shouldDirty: true }); }} pattern="[0-9]{6}" placeholder="000000" />
-    <TextField autoComplete="nickname" error={errors.nickname?.message} id="join-nickname" label="Nickname" maxLength={24} placeholder="Choose a nickname" {...register("nickname")} />
-    <Button className="w-full" disabled={isSubmitting || code.length !== 6 || nickname.trim().length < 2} type="submit" variant="secondary">{isSubmitting ? "Joining…" : "Join a room"}</Button>
-    {error?.retryAfter ? <p className="text-xs text-zinc-500">Try again in about {error.retryAfter}s.</p> : null}
-  </form>;
+  return (
+    <form className="space-y-5" onSubmit={(event) => void submit(event)}>
+      <TextField
+        autoComplete="off"
+        error={errors.code?.message ?? error?.message}
+        label="Room code"
+        hint="Six digits from the host."
+        id="join-code"
+        inputMode="numeric"
+        maxLength={6}
+        value={code}
+        onChange={(event) =>
+          setValue("code", normalizeCode(event.target.value), { shouldValidate: true, shouldDirty: true })
+        }
+        onPaste={(event) => {
+          event.preventDefault();
+          setValue("code", normalizeCode(event.clipboardData.getData("text")), {
+            shouldValidate: true,
+            shouldDirty: true,
+          });
+        }}
+        pattern="[0-9]{6}"
+        placeholder="000000"
+      />
+      <TextField
+        autoComplete="nickname"
+        error={errors.nickname?.message}
+        id="join-nickname"
+        label="Nickname"
+        maxLength={24}
+        placeholder="Choose a nickname"
+        {...register("nickname")}
+      />
+      <Button
+        className="w-full"
+        disabled={isSubmitting || code.length !== 6 || nickname.trim().length < 2}
+        type="submit"
+        variant="secondary"
+      >
+        {isSubmitting ? "Joining…" : "Join a room"}
+      </Button>
+      {error?.retryAfter ? <p className="text-xs text-zinc-500">Try again in about {error.retryAfter}s.</p> : null}
+    </form>
+  );
 }

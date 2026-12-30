@@ -16,7 +16,9 @@
     "content:animethemes": "node scripts/import-animethemes.mts",
     "supabase:start": "supabase start",
     "supabase:stop": "supabase stop",
-    "supabase:reset": "supabase db reset --local"
+    "supabase:reset": "supabase db reset --local",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.40",
@@ -40,6 +42,7 @@
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
+    "prettier": "^3.10.3",
     "supabase": "2.122.1",
     "tailwindcss": "4.3.3",
     "typescript": "^5",
