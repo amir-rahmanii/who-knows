@@ -2,6 +2,7 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { readPublicEnvironment } from "@/lib/env";
 
 let client: SupabaseClient | null = null;
+let guestSessionPromise: Promise<void> | null = null;
 
 /** Browser client. Persists the anonymous guest session so refresh keeps the same identity. */
 export function getSupabase(): SupabaseClient {
@@ -15,8 +16,12 @@ export function getSupabase(): SupabaseClient {
 }
 
 export async function ensureGuestSession(supabase: SupabaseClient): Promise<void> {
-  const { data } = await supabase.auth.getSession();
-  if (data.session) return;
-  const { error } = await supabase.auth.signInAnonymously();
-  if (error) throw error;
+  if (guestSessionPromise) return guestSessionPromise;
+  guestSessionPromise = (async () => {
+    const { data } = await supabase.auth.getSession();
+    if (data.session) return;
+    const { error } = await supabase.auth.signInAnonymously();
+    if (error) throw error;
+  })();
+  try { await guestSessionPromise; } finally { guestSessionPromise = null; }
 }
