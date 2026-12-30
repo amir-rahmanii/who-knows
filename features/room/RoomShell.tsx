@@ -8,11 +8,11 @@ import { StatePanel } from "@/features/ui/StatePanel";
 import { StatusBanner } from "@/features/ui/StatusBanner";
 import { GameView } from "@/features/room/GameView";
 import { useServerClock } from "@/features/room/useServerClock";
+import { useRoomRealtime } from "@/features/room/useRoomRealtime";
 import { createAttempt, lobbyView, maxPlayers, minPlayers, type LobbySnapshot, type MatchView, type RoomFailure } from "@/lib/room/commands";
 import { advanceMatch, fetchSnapshot, heartbeat, leaveRoom, setReady, startMatch, submitAnswer } from "@/lib/room/gateway";
 
 const heartbeatMs = 10_000;
-const pollMs = 2_000;
 
 export function RoomShell({ roomId }: { roomId: string }) {
   const router = useRouter();
@@ -52,28 +52,16 @@ export function RoomShell({ roomId }: { roomId: string }) {
     }
   }, [roomId, clock]);
 
+  useRoomRealtime({ roomId, revision: snapshot?.revision, terminal: gone, refresh });
+
   useEffect(() => {
     mounted.current = true;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- initial load from server snapshot
     void refresh();
     const beat = window.setInterval(() => void heartbeat(roomId), heartbeatMs);
-    const poll = window.setInterval(() => {
-      if (document.visibilityState === "visible") void refresh();
-    }, pollMs);
-    const wake = () => {
-      void heartbeat(roomId);
-      void refresh();
-    };
-    document.addEventListener("visibilitychange", wake);
-    window.addEventListener("focus", wake);
-    window.addEventListener("online", wake);
     return () => {
       mounted.current = false;
       window.clearInterval(beat);
-      window.clearInterval(poll);
-      document.removeEventListener("visibilitychange", wake);
-      window.removeEventListener("focus", wake);
-      window.removeEventListener("online", wake);
     };
   }, [refresh, roomId]);
 
