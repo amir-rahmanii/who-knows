@@ -42,3 +42,18 @@ describe("media readiness", () => {
     expect(shouldVoidForDeliveryFailure("unavailable", 2)).toBe(true);
   });
 });
+
+import { modeIssues, promptFromQuestion } from "@/lib/content/mode-content";
+describe("mode adapters", () => {
+  it("builds isolated prompts for every registered mode", () => {
+    expect(promptFromQuestion({ mode: "audio", prompt: "", mediaKey: "pack/op-01" })).toMatchObject({ kind: "audio", mediaKey: "pack/op-01" });
+    expect(promptFromQuestion({ mode: "dialogue", prompt: "", mediaKey: "pack/voice-01", transcript: "Who said this?" })).toMatchObject({ kind: "dialogue" });
+    expect(promptFromQuestion({ mode: "image", prompt: "", mediaKey: "pack/still-01", mediaAlt: "A city skyline" })).toMatchObject({ kind: "image", alt: "A city skyline" });
+    expect(promptFromQuestion({ mode: "test-only", prompt: "[test] fixture" })).toMatchObject({ kind: "test-only" });
+  });
+
+  it("rejects unsafe or incomplete mode fixtures", () => {
+    expect(modeIssues({ mode: "image", prompt: "", mediaKey: "x" })).toContain("image mode needs neutral mediaAlt");
+    expect(modeIssues({ mode: "test-only", prompt: "fixture" })).toContain("test-only prompts must be explicitly marked [test]");
+  });
+});

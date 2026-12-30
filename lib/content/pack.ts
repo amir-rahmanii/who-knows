@@ -1,5 +1,6 @@
 import { z } from "zod";
-import { promptKindSchema } from "@/lib/content/modes";
+import { promptKindSchema } from "./modes.ts";
+import { modeIssues } from "./mode-content.ts";
 
 export const spoilerLevels = ["none", "mild", "major"] as const;
 
@@ -76,8 +77,7 @@ export function lintPack(input: unknown, today = new Date().toISOString().slice(
 
   for (const q of pack.questions) {
     const at = `question.${q.key}`;
-    if (q.mode !== "text" && q.mode !== "test-only" && !q.mediaKey) add(at, "media mode needs an opaque mediaKey");
-    if (q.mode === "image" && !q.mediaAlt) add(at, "image mode needs neutral mediaAlt");
+    for (const issue of modeIssues(q)) add(at, issue);
     if (keys.has(q.key)) add(at, "duplicate question key");
     keys.add(q.key);
 

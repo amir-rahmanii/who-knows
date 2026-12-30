@@ -89,8 +89,22 @@ begin
     returning id into v_work_id;
 
     insert into question_versions (work_id, question_type, prompt, status, rights_reviewed_at, version, pack_key, content_hash, rights_id, reviewed_by, spoiler_level, language, source)
-    values (v_work_id, 'multiple-choice-trivia',
-      jsonb_build_object('text', q->>'prompt', 'verificationNote', q->>'verificationNote'),
+    values (v_work_id,
+      case q->>'mode'
+        when 'audio' then 'audio-recognition'
+        when 'image' then 'image-recognition'
+        when 'dialogue' then 'dialogue-recognition'
+        when 'voice' then 'voice-recognition'
+        else 'multiple-choice-trivia'
+      end,
+      case q->>'mode'
+        when 'audio' then jsonb_build_object('kind', 'audio', 'mediaKey', q->>'mediaKey')
+        when 'image' then jsonb_build_object('kind', 'image', 'mediaKey', q->>'mediaKey', 'alt', q->>'mediaAlt')
+        when 'dialogue' then jsonb_build_object('kind', 'dialogue', 'mediaKey', q->>'mediaKey', 'transcript', q->>'transcript')
+        when 'voice' then jsonb_build_object('kind', 'voice', 'mediaKey', q->>'mediaKey', 'transcript', q->>'transcript')
+        when 'test-only' then jsonb_build_object('kind', 'test-only', 'text', q->>'prompt')
+        else jsonb_build_object('kind', 'text', 'text', q->>'prompt', 'verificationNote', q->>'verificationNote')
+      end,
       case when p_publish then 'published' else 'draft' end,
       case when p_publish then now() end,
       v_version, q->>'key', v_hash, v_rights_id,

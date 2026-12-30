@@ -269,7 +269,7 @@ begin
     select exists (select 1 from private.question_versions where id = v_r.question_version_id and status = 'suspended') into v_suspended;
 
     if not v_suspended and v_m.phase in ('answering', 'reveal') then
-      select jsonb_build_object('text', qv.prompt->>'text') into v_prompt from private.question_versions qv where qv.id = v_r.question_version_id;
+      select qv.prompt into v_prompt from private.question_versions qv where qv.id = v_r.question_version_id;
       select jsonb_agg(jsonb_build_object('id', o.id, 'label', o.label) order by o.position) into v_options
         from private.question_options o where o.question_version_id = v_r.question_version_id;
       if v_m.phase = 'reveal' then
