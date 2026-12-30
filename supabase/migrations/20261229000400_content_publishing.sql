@@ -98,7 +98,7 @@ begin
         else 'multiple-choice-trivia'
       end,
       case q->>'mode'
-        when 'audio' then jsonb_build_object('kind', 'audio', 'mediaKey', q->>'mediaKey')
+        when 'audio' then jsonb_build_object('kind', 'audio', 'mediaKey', q->>'mediaKey', 'provider', case when q->>'mediaProvider' = 'soundcloud' then 'soundcloud' end, 'mediaUrl', q->>'mediaUrl')
         when 'image' then jsonb_build_object('kind', 'image', 'mediaKey', q->>'mediaKey', 'alt', q->>'mediaAlt')
         when 'dialogue' then jsonb_build_object('kind', 'dialogue', 'mediaKey', q->>'mediaKey', 'transcript', q->>'transcript')
         when 'voice' then jsonb_build_object('kind', 'voice', 'mediaKey', q->>'mediaKey', 'transcript', q->>'transcript')

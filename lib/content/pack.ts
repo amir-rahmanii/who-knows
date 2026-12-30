@@ -33,6 +33,8 @@ export const questionDraftSchema = z.object({
   mode: promptKindSchema.default("text"),
   mediaKey: z.string().min(1).optional(),
   mediaAlt: z.string().min(1).optional(),
+  mediaProvider: z.enum(["private", "soundcloud"]).default("private"),
+  mediaUrl: z.string().url().optional(),
   options: z.array(z.object({ label: z.string().min(1), correct: z.boolean().default(false) })),
   verificationNote: z.string().min(1),
 });

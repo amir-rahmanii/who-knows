@@ -57,3 +57,14 @@ describe("mode adapters", () => {
     expect(modeIssues({ mode: "test-only", prompt: "fixture" })).toContain("test-only prompts must be explicitly marked [test]");
   });
 });
+
+describe("SoundCloud mode", () => {
+  it("requires and preserves an authorized SoundCloud URL", () => {
+    const question = { mode: "audio" as const, prompt: "Identify the opening", mediaKey: "sc/001", mediaProvider: "soundcloud" as const, mediaUrl: "https://soundcloud.com/example/track" };
+    expect(modeIssues(question)).toEqual([]);
+    expect(promptFromQuestion(question)).toMatchObject({ kind: "audio", provider: "soundcloud", mediaUrl: question.mediaUrl });
+  });
+  it("rejects non-SoundCloud URLs", () => {
+    expect(modeIssues({ mode: "audio", prompt: "Identify", mediaKey: "sc/001", mediaProvider: "soundcloud", mediaUrl: "https://example.com/song" })).toContain("SoundCloud mode needs a SoundCloud track URL");
+  });
+});
