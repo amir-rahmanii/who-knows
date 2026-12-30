@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { promptKindSchema } from "@/lib/content/modes";
 
 export const spoilerLevels = ["none", "mild", "major"] as const;
 
@@ -28,6 +29,9 @@ export const questionDraftSchema = z.object({
   source: z.string().min(1),
   rightsId: z.string().min(1),
   prompt: z.string().min(1),
+  mode: promptKindSchema.default("text"),
+  mediaKey: z.string().min(1).optional(),
+  mediaAlt: z.string().min(1).optional(),
   options: z.array(z.object({ label: z.string().min(1), correct: z.boolean().default(false) })),
   verificationNote: z.string().min(1),
 });
@@ -72,6 +76,8 @@ export function lintPack(input: unknown, today = new Date().toISOString().slice(
 
   for (const q of pack.questions) {
     const at = `question.${q.key}`;
+    if (q.mode !== "text" && q.mode !== "test-only" && !q.mediaKey) add(at, "media mode needs an opaque mediaKey");
+    if (q.mode === "image" && !q.mediaAlt) add(at, "image mode needs neutral mediaAlt");
     if (keys.has(q.key)) add(at, "duplicate question key");
     keys.add(q.key);
 

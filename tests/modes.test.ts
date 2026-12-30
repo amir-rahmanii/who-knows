@@ -20,3 +20,11 @@ describe("mode registry", () => {
     expect(modeRegistry["test-only"].validate({ kind: "test-only", text: "fixture" })).toBe(true);
   });
 });
+
+import { lintPack } from "@/lib/content/pack";
+describe("mode content validation", () => {
+  it("requires opaque media references for media modes", () => {
+    const base = { packVersion: 1, name: "m", rights: [{ id: "r", owner: "o", provenance: "original", evidence: "e", permittedUses: ["gameplay"], territories: ["worldwide"], credit: "o", reviewedAt: "2026-01-01", reviewExpiresAt: "2099-01-01" }], questions: [{ key: "q", work: { title: "W", aliases: [], kind: "anime" }, characters: [], language: "en", spoilerLevel: "none", source: "s", rightsId: "r", prompt: "p", options: [{ label: "a", correct: true }, { label: "b" }, { label: "c" }, { label: "d" }], verificationNote: "v", mode: "audio" }] };
+    expect(lintPack(base).some((issue) => issue.message.includes("opaque mediaKey"))).toBe(true);
+  });
+});

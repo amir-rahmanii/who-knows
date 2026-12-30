@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Button } from "@/features/ui/Button";
 import { ScoreRow } from "@/features/ui/ScoreRow";
 import { countdownLabel, remainingMs } from "@/lib/room/clock";
+import { ModePrompt } from "@/features/room/ModePrompt";
 import type { LobbySnapshot, MatchView } from "@/lib/room/commands";
 
 type Props = {
@@ -77,7 +78,7 @@ export function GameView({ snapshot, serverNow, onAnswer, onLeave }: Props) {
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-zinc-500">Round {m.round} of {m.totalRounds}</p>
             <h1 className="mt-1 text-xl font-semibold" id="round-heading">
-              {m.phase === "countdown" ? "Get ready" : m.phase === "reveal" ? "Answer" : "Anime & Series Quiz"}
+              {m.phase === "countdown" ? "Get ready" : m.phase === "reveal" ? "Answer" : m.prompt?.kind === "audio" ? "OP Battle" : m.prompt?.kind === "dialogue" || m.prompt?.kind === "voice" ? "Who’s Talking?" : m.prompt?.kind === "image" ? "Image prompts" : "Anime & Series Quiz"}
             </h1>
           </div>
           <div aria-label={`${countdownLabel(left)} seconds remaining`} className="rounded-lg bg-indigo-50 px-3 py-2 text-right">
@@ -88,7 +89,7 @@ export function GameView({ snapshot, serverNow, onAnswer, onLeave }: Props) {
 
         {m.prompt ? (
           <>
-            <p aria-live="polite" className="py-8 text-center text-2xl font-semibold tracking-tight sm:py-10">{m.prompt.text}</p>
+            <ModePrompt prompt={m.prompt} />
             <div aria-label="Answer choices" className="grid gap-3 sm:grid-cols-2" role="group">
               {m.options?.map((o, i) => {
                 const isKey = m.correctOptionId === o.id;

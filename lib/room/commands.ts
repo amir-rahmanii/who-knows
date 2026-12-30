@@ -79,7 +79,10 @@ export const matchSchema = z.object({
   totalRounds: z.number(),
   phaseStartedAt: z.string(),
   phaseDeadlineAt: z.string(),
-  prompt: promptSchema.nullable(),
+  prompt: z.preprocess((value) => {
+    if (value && typeof value === "object" && "text" in value && !("kind" in value)) return { kind: "text", text: (value as { text: string }).text };
+    return value;
+  }, promptSchema).nullable(),
   options: z.array(z.object({ id: z.string(), label: z.string() })).nullable(),
   correctOptionId: z.string().nullable(),
   mine: z.object({ optionId: z.string() }).nullable(),
