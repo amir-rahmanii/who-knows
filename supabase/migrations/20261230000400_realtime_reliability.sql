@@ -8,7 +8,7 @@ using (
   and exists (
     select 1 from public.room_seats s
     where s.user_id = auth.uid()
-      and s.room_id = split_part(realtime.topic(), ':', 2)::uuid
+      and s.room_id = case when split_part(realtime.topic(), ':', 2) ~* '^[0-9a-f-]{36}$' then split_part(realtime.topic(), ':', 2)::uuid end
       and s.status in ('active', 'disconnected')
   )
 );
