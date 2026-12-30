@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useRef } from "react";
+import { parseISO } from "date-fns";
 import { estimateOffset, serverNow, type ClockSample } from "@/lib/room/clock";
 
 /**
@@ -12,7 +13,7 @@ export function useServerClock() {
   const offset = useRef<number | null>(null);
 
   const record = useCallback((sentAt: number, receivedAt: number, serverTimeIso: string) => {
-    samples.current = [...samples.current, { serverTimeMs: Date.parse(serverTimeIso), sentAt, receivedAt }].slice(-3);
+    samples.current = [...samples.current, { serverTimeMs: parseISO(serverTimeIso).getTime(), sentAt, receivedAt }].slice(-3);
     const est = estimateOffset(samples.current);
     if (est) offset.current = est.offsetMs;
   }, []);

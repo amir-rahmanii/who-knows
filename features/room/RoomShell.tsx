@@ -9,6 +9,7 @@ import { StatusBanner } from "@/features/ui/StatusBanner";
 import { GameView } from "@/features/room/GameView";
 import { useServerClock } from "@/features/room/useServerClock";
 import { useRoomRealtime } from "@/features/room/useRoomRealtime";
+import { useRoomStore } from "@/lib/room/store";
 import { createAttempt, lobbyView, maxPlayers, minPlayers, type LobbySnapshot, type MatchView, type RoomFailure } from "@/lib/room/commands";
 import { advanceMatch, fetchSnapshot, heartbeat, leaveRoom, setReady, startMatch, submitAnswer } from "@/lib/room/gateway";
 
@@ -21,6 +22,7 @@ export function RoomShell({ roomId }: { roomId: string }) {
   const [busy, setBusy] = useState(false);
   const [gone, setGone] = useState(false);
   const [startError, setStartError] = useState<string | null>(null);
+  const setStoredSnapshot = useRoomStore((state) => state.setSnapshot);
   const clock = useServerClock();
   const startAttempt = useRef(createAttempt());
   const answerAttempt = useRef(createAttempt());
@@ -37,6 +39,7 @@ export function RoomShell({ roomId }: { roomId: string }) {
     if (result.ok) {
       clock.record(result.sentAt, result.receivedAt, result.snapshot.serverTime);
       latest.current = result.snapshot;
+      setStoredSnapshot(result.snapshot);
       // serverTime changes every call; skip re-render when nothing else did.
       setSnapshot((prev) => {
         const { serverTime: a, ...next } = result.snapshot;
@@ -50,7 +53,7 @@ export function RoomShell({ roomId }: { roomId: string }) {
       setError(result);
       if (result.kind === "unavailable") setGone(true);
     }
-  }, [roomId, clock]);
+  }, [roomId, clock, setStoredSnapshot]);
 
   useRoomRealtime({ roomId, revision: snapshot?.revision, terminal: gone, refresh });
 

@@ -3,12 +3,15 @@
 import { useEffect, useRef, useState } from "react";
 import { getSupabase } from "@/lib/supabase/client";
 import { reconcileRevision, retryDelay, revisionHintSchema } from "@/lib/room/reliability";
+import { useRoomStore } from "@/lib/room/store";
+import { createRoomSocket } from "@/lib/room/socket";
 
 type Props = { roomId: string; revision: number | undefined; terminal: boolean; refresh: () => void };
 
 /** Subscribes before the first fetch, ignores stale hints, and falls back to bounded polling. */
 export function useRoomRealtime({ roomId, revision, terminal, refresh }: Props) {
   const [healthy, setHealthy] = useState(false);
+  const setConnection = useRoomStore((state) => state.setConnection);
   const current = useRef(revision ?? 0);
   const refreshRef = useRef(refresh);
   useEffect(() => {
@@ -24,6 +27,14 @@ export function useRoomRealtime({ roomId, revision, terminal, refresh }: Props) 
       if (!cancelled && document.visibilityState === "visible") refreshRef.current();
       if (!cancelled) fallback = window.setTimeout(poll, retryDelay(2));
     };
+    const auxiliarySocket = process.env.NEXT_PUBLIC_ROOM_SOCKET_URL
+      ? createRoomSocket(`${process.env.NEXT_PUBLIC_ROOM_SOCKET_URL}?roomId=${encodeURIComponent(roomId)}`, (event) => {
+          try {
+            const hint = revisionHintSchema.safeParse(JSON.parse(event.data as string));
+            if (hint.success && hint.data.roomId === roomId && reconcileRevision(current.current, hint.data.revision) !== "ignore") refreshRef.current();
+          } catch { /* malformed auxiliary messages are ignored */ }
+        })
+      : null;
     const channel = getSupabase()
       .channel(`room:${roomId}`, { config: { private: true } })
       .on("broadcast", { event: "revision" }, (message) => {
@@ -38,6 +49,7 @@ export function useRoomRealtime({ roomId, revision, terminal, refresh }: Props) 
         if (cancelled) return;
         const connected = status === "SUBSCRIBED";
         setHealthy(connected);
+        setConnection(connected ? "connected" : "degraded");
         if (connected) {
           if (fallback) window.clearTimeout(fallback);
           fallback = undefined;
@@ -54,7 +66,8 @@ export function useRoomRealtime({ roomId, revision, terminal, refresh }: Props) 
       window.removeEventListener("focus", wake);
       document.removeEventListener("visibilitychange", wake);
       void getSupabase().removeChannel(channel);
+      auxiliarySocket?.close();
     };
-  }, [roomId, terminal]);
+  }, [roomId, terminal, setConnection]);
   return { healthy };
 }
