@@ -35,15 +35,20 @@ export function useRoomRealtime({ roomId, revision, terminal, refresh }: Props) 
           } catch { /* malformed auxiliary messages are ignored */ }
         })
       : null;
+    const handleHint = (input: unknown) => {
+      const hint = revisionHintSchema.safeParse(input);
+      if (!hint.success || hint.data.roomId !== roomId) return;
+      const action = reconcileRevision(current.current, hint.data.revision);
+      if (action === "ignore") return;
+      current.current = hint.data.revision;
+      refreshRef.current();
+    };
     const channel = getSupabase()
       .channel(`room:${roomId}`, { config: { private: true } })
-      .on("broadcast", { event: "revision" }, (message) => {
-        const hint = revisionHintSchema.safeParse(message.payload);
-        if (!hint.success || hint.data.roomId !== roomId) return;
-        const action = reconcileRevision(current.current, hint.data.revision);
-        if (action === "ignore") return;
-        current.current = hint.data.revision;
-        refreshRef.current();
+      .on("broadcast", { event: "revision" }, (message) => handleHint(message.payload))
+      .on("postgres_changes", { event: "UPDATE", schema: "public", table: "rooms", filter: `id=eq.${roomId}` }, (payload) => {
+        const row = payload.new as { id?: unknown; revision?: unknown };
+        handleHint({ roomId: row.id, revision: row.revision });
       })
       .subscribe((status) => {
         if (cancelled) return;

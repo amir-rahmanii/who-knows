@@ -32,3 +32,13 @@ create or replace function private.room_revision_hint(p_room_id uuid, p_revision
 returns jsonb language sql immutable set search_path = '' as $$
   select jsonb_build_object('roomId', p_room_id, 'revision', p_revision);
 $$;
+
+
+-- Realtime clients also consume room UPDATE events. RLS on public.rooms limits these
+-- changes to current room members, and only revision changes cause an app refresh.
+do $$
+begin
+  if not exists (select 1 from pg_publication_tables where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = 'rooms') then
+    alter publication supabase_realtime add table public.rooms;
+  end if;
+end $$;
