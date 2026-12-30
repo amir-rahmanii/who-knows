@@ -1,9 +1,10 @@
+import { AudioPreview } from "@/features/room/AudioPreview";
 import type { Prompt } from "@/lib/content/modes";
 
-type Props = { prompt: Prompt };
+type Props = { prompt: Prompt; roundKey: string };
 
 /** Renders a registered prompt kind without exposing answer-bearing metadata. */
-export function ModePrompt({ prompt }: Props) {
+export function ModePrompt({ prompt, roundKey }: Props) {
   switch (prompt.kind) {
     case "text":
     case "test-only":
@@ -44,17 +45,13 @@ export function ModePrompt({ prompt }: Props) {
               src={`https://w.soundcloud.com/player/?url=${encodeURIComponent(prompt.mediaUrl)}&auto_play=false&hide_related=true&show_comments=false&show_user=true&visual=false`}
             />
           ) : prompt.mediaUrl ? (
-            <audio
-              autoPlay
-              className="mx-auto w-full"
-              controls
-              key={prompt.mediaUrl}
-              preload="metadata"
+            <AudioPreview
+              endTime={prompt.endTime}
+              key={`${roundKey}:${prompt.mediaUrl}`}
               src={prompt.mediaUrl}
+              startTime={prompt.startTime}
             />
           ) : null}
-          <p className="text-sm text-zinc-500">Audio item {prompt.mediaKey}</p>
-          <p className="text-xs text-zinc-500">Playback is enabled only after the room gesture and readiness checks.</p>
         </div>
       );
     case "dialogue":

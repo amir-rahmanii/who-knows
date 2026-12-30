@@ -125,7 +125,7 @@ export function GameView({ snapshot, serverNow, onAnswer, onLeave }: Props) {
 
         {m.prompt ? (
           <>
-            <ModePrompt prompt={m.prompt} />
+            <ModePrompt prompt={m.prompt} roundKey={`${m.id}:${m.round}`} />
             <div aria-label="Answer choices" className="grid gap-3 sm:grid-cols-2" role="group">
               {m.options?.map((o, i) => {
                 const isKey = m.correctOptionId === o.id;

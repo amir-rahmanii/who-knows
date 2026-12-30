@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { minTrackSeconds } from "./preview.ts";
 import { promptKindSchema } from "./modes.ts";
 import { modeIssues } from "./mode-content.ts";
 
@@ -51,6 +52,7 @@ export const externalMediaSchema = z.object({
   videoMime: z.string().min(1).optional(),
   videoResolution: z.number().int().positive().nullable().optional(),
   sourceUrl: z.string().url(),
+  durationSeconds: z.number().positive(),
   rightsId: z.string().min(1),
 });
 
@@ -93,6 +95,7 @@ export function lintPack(input: unknown, today = new Date().toISOString().slice(
   for (const m of pack.media) {
     if (media.has(m.key)) add(`media.${m.key}`, "duplicate media key");
     media.add(m.key);
+    if (m.durationSeconds < minTrackSeconds) add(`media.${m.key}`, "track too short for a clip");
     if (!rights.has(m.rightsId)) add(`media.${m.key}`, `missing rights grant ${m.rightsId}`);
   }
 

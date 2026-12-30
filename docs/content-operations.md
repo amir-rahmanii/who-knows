@@ -49,6 +49,8 @@ Limits:
 
 - No license is held. Rights use `provenance: "third-party-stream"`. The review expires after 90 days.
 - AnimeThemes forbids commercial use beyond hosting costs, can deny access at any time, and asks high-traffic projects to self-host ([guidelines](https://api-docs.animethemes.moe/graphql/intro/guidelines/)). Self-hosting would copy copyrighted files and needs permission.
+- Each audio round plays a random 15s clip that the server picks and stores on the round. A track needs `durationSeconds` of at least 16.
+- The browser gets the full track URL, so a player with developer tools can hear the whole song.
 - The media URL contains the anime name. A player can read it in browser developer tools.
 - Clips are Ogg Opus. Safari needs version 18.4 or later.
 - Takedown: `suspend_content('animethemes-stream', null, reason, actor)`.

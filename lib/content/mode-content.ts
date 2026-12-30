@@ -21,7 +21,11 @@ export function modeIssues(question: ModeQuestion): string[] {
     if (!question.mediaAlt) add("image mode needs neutral mediaAlt");
   } else if (["audio", "dialogue", "voice"].includes(question.mode)) {
     if (!question.mediaKey) add(`${question.mode} mode needs an opaque mediaKey`);
-    if (question.mediaProvider === "soundcloud" && (!question.mediaUrl || !question.mediaUrl.startsWith("https://soundcloud.com/"))) add("SoundCloud mode needs a SoundCloud track URL");
+    if (
+      question.mediaProvider === "soundcloud" &&
+      (!question.mediaUrl || !question.mediaUrl.startsWith("https://soundcloud.com/"))
+    )
+      add("SoundCloud mode needs a SoundCloud track URL");
   } else if (question.mode === "test-only" && !question.prompt.startsWith("[test]")) {
     add("test-only prompts must be explicitly marked [test]");
   }
