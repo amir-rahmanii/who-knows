@@ -14,10 +14,10 @@ export type PromptKind = z.infer<typeof promptKindSchema>;
 const basePrompt = z.object({ kind: promptKindSchema });
 export const promptSchema = z.discriminatedUnion("kind", [
   basePrompt.extend({ kind: z.literal("text"), text: z.string().min(1) }),
-  basePrompt.extend({ kind: z.literal("audio"), mediaKey: z.string().min(1), durationSeconds: z.number().positive().optional() }),
-  basePrompt.extend({ kind: z.literal("image"), mediaKey: z.string().min(1), alt: z.string().min(1) }),
-  basePrompt.extend({ kind: z.literal("dialogue"), mediaKey: z.string().min(1), transcript: z.string().min(1).optional() }),
-  basePrompt.extend({ kind: z.literal("voice"), mediaKey: z.string().min(1), transcript: z.string().min(1).optional() }),
+  basePrompt.extend({ kind: z.literal("audio"), mediaKey: z.string().min(1), mediaUrl: z.string().url().optional(), durationSeconds: z.number().positive().optional() }),
+  basePrompt.extend({ kind: z.literal("image"), mediaKey: z.string().min(1), mediaUrl: z.string().url().optional(), alt: z.string().min(1) }),
+  basePrompt.extend({ kind: z.literal("dialogue"), mediaKey: z.string().min(1), mediaUrl: z.string().url().optional(), transcript: z.string().min(1).optional() }),
+  basePrompt.extend({ kind: z.literal("voice"), mediaKey: z.string().min(1), mediaUrl: z.string().url().optional(), transcript: z.string().min(1).optional() }),
   basePrompt.extend({ kind: z.literal("test-only"), text: z.string().min(1) }),
 ]);
 export type Prompt = z.infer<typeof promptSchema>;
