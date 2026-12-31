@@ -2,104 +2,76 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/features/ui/Button";
-import { clipSeconds, serverClip } from "@/lib/content/preview";
+import { clipSeconds } from "@/lib/content/preview";
+import { createClipPlayer, type ClipStatus } from "@/lib/media/clip-player";
+import { sharedAudio } from "@/lib/media/shared-audio";
+import { getSupabase } from "@/lib/supabase/client";
 
-type Props = { src: string; startTime?: number; endTime?: number };
-type Status = "loading" | "idle" | "buffering" | "playing" | "error";
+/** `live` is true only while answers are open; the clip must not run into the answer screen. */
+type Props = { roomId: string; roundKey: string; live: boolean };
 
-/** Plays the clip the server chose for this round. Mount with a new key for each question. */
-export function AudioPreview({ src, startTime, endTime }: Props) {
-  const [status, setStatus] = useState<Status>("loading");
+/** Streams the live round's clip, cut on our server. Mount with a new key for each question. */
+export function AudioPreview({ roomId, roundKey, live }: Props) {
+  const [status, setStatus] = useState<ClipStatus>("loading");
   const [elapsed, setElapsed] = useState(0);
+  const [attempt, setAttempt] = useState(0);
   const playRef = useRef<() => void>(() => {});
 
   useEffect(() => {
-    const clip = serverClip(startTime, endTime);
-    if (!clip) return;
-    const audio = new Audio();
-    let ready = false;
-    let frame = 0;
-    let disposed = false;
-
-    const update = () => {
-      if (audio.paused || audio.seeking) return;
-      // A browser that ignored the seek would otherwise play the track from the top.
-      if (audio.currentTime < clip.start - 0.5) {
-        setStatus("error");
-        return audio.pause();
-      }
-      setElapsed(Math.max(0, Math.min(audio.currentTime, clip.end) - clip.start));
-      if (audio.currentTime >= clip.end) audio.pause();
-    };
-    // Animation frames give a precise stop; "timeupdate" still fires when the tab is hidden.
-    const tick = () => {
-      update();
-      if (!audio.paused) frame = requestAnimationFrame(tick);
-    };
-    const play = () => {
-      if (!ready) return;
-      cancelAnimationFrame(frame);
-      audio.currentTime = clip.start;
-      setElapsed(0);
-      // Rejected when the browser blocks sound before a click. The play button covers that.
-      audio.play().then(
-        () => {
-          if (!disposed) frame = requestAnimationFrame(tick);
-        },
-        () => {
-          if (!disposed) setStatus((s) => (s === "error" ? s : "idle"));
-        },
-      );
-    };
-    playRef.current = play;
-
-    audio.onloadedmetadata = () => {
-      // Never play a shorter clip silently.
-      if (audio.duration < clip.end - 0.1) return setStatus("error");
-      ready = true;
-      setStatus("idle");
-      play();
-    };
-    audio.onplaying = () => setStatus("playing");
-    audio.onwaiting = () => setStatus("buffering");
-    audio.onpause = () => setStatus((s) => (s === "error" ? s : "idle"));
-    audio.ontimeupdate = update;
-    audio.onerror = () => setStatus("error");
-    audio.preload = "metadata";
-    audio.src = src;
-
+    if (!live) return;
+    const path = `/api/rooms/${roomId}/clip`;
+    const player = createClipPlayer({
+      audio: sharedAudio(),
+      seconds: clipSeconds,
+      async prepare() {
+        const { data } = await getSupabase().auth.getSession();
+        if (!data.session) throw new Error("no session");
+        const secure = location.protocol === "https:" ? "; Secure" : "";
+        document.cookie = `clip_token=${data.session.access_token}; Path=${path}; SameSite=Strict; Max-Age=60${secure}`;
+        return `${path}?round=${encodeURIComponent(roundKey)}`;
+      },
+      onStatus: setStatus,
+      onElapsed: setElapsed,
+      requestFrame: (callback) => requestAnimationFrame(callback),
+      cancelFrame: (handle) => cancelAnimationFrame(handle),
+    });
+    playRef.current = () => void player.play();
+    void player.play();
     return () => {
-      disposed = true;
-      cancelAnimationFrame(frame);
-      audio.onloadedmetadata =
-        audio.onplaying =
-        audio.onwaiting =
-        audio.onpause =
-        audio.ontimeupdate =
-        audio.onerror =
-          null;
-      audio.pause();
-      audio.removeAttribute("src");
-      audio.load(); // stops the download
+      playRef.current = () => {};
+      player.dispose();
     };
-  }, [src, startTime, endTime]);
+  }, [roomId, roundKey, attempt, live]);
 
-  if (status === "error" || !serverClip(startTime, endTime)) {
+  if (live && status === "error") {
     return (
-      <p className="text-sm text-red-700" role="alert">
-        This clip could not be played in your browser.
-      </p>
+      <div className="flex flex-col items-center gap-3">
+        <p className="text-sm text-red-700" role="alert">
+          This clip could not be played.
+        </p>
+        <Button
+          onClick={() => {
+            setStatus("loading");
+            setAttempt((n) => n + 1);
+          }}
+          variant="secondary"
+        >
+          Try again
+        </Button>
+      </div>
     );
   }
   return (
     <div className="mx-auto flex w-full max-w-xl flex-col items-center gap-3">
       <progress aria-label="Clip progress" className="h-2 w-full accent-indigo-700" max={clipSeconds} value={elapsed} />
-      <Button disabled={status === "loading"} onClick={() => playRef.current()} variant="secondary">
-        {status === "loading" || status === "buffering"
-          ? "Loading clip…"
-          : status === "playing"
-            ? "Restart clip"
-            : "Play clip"}
+      <Button disabled={!live || status === "loading"} onClick={() => playRef.current()} variant="secondary">
+        {!live
+          ? "Clip ended"
+          : status === "loading"
+            ? "Loading clip…"
+            : status === "playing"
+              ? "Restart clip"
+              : "Play clip"}
       </Button>
     </div>
   );

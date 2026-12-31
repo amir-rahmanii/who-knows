@@ -1,10 +1,10 @@
 import { AudioPreview } from "@/features/room/AudioPreview";
 import type { Prompt } from "@/lib/content/modes";
 
-type Props = { prompt: Prompt; roundKey: string };
+type Props = { prompt: Prompt; roomId: string; roundKey: string; live: boolean };
 
 /** Renders a registered prompt kind without exposing answer-bearing metadata. */
-export function ModePrompt({ prompt, roundKey }: Props) {
+export function ModePrompt({ prompt, roomId, roundKey, live }: Props) {
   switch (prompt.kind) {
     case "text":
     case "test-only":
@@ -45,12 +45,7 @@ export function ModePrompt({ prompt, roundKey }: Props) {
               src={`https://w.soundcloud.com/player/?url=${encodeURIComponent(prompt.mediaUrl)}&auto_play=false&hide_related=true&show_comments=false&show_user=true&visual=false`}
             />
           ) : prompt.mediaUrl ? (
-            <AudioPreview
-              endTime={prompt.endTime}
-              key={`${roundKey}:${prompt.mediaUrl}`}
-              src={prompt.mediaUrl}
-              startTime={prompt.startTime}
-            />
+            <AudioPreview key={roundKey} live={live} roomId={roomId} roundKey={roundKey} />
           ) : null}
         </div>
       );

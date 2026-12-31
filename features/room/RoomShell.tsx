@@ -28,6 +28,7 @@ import {
   startMatch,
   submitAnswer,
 } from "@/lib/room/gateway";
+import { unlockAudio } from "@/lib/media/shared-audio";
 
 const heartbeatMs = 10_000;
 
@@ -106,6 +107,7 @@ export function RoomShell({ roomId }: { roomId: string }) {
   }, [matchPhase, matchRevision, deadlineIso, roomId, clock, refresh]);
 
   async function start() {
+    unlockAudio();
     if (!snapshot || busy) return;
     setBusy(true);
     setStartError(null);
@@ -139,6 +141,7 @@ export function RoomShell({ roomId }: { roomId: string }) {
 
   async function toggleReady() {
     if (!snapshot || busy) return;
+    unlockAudio(); // must run inside the tap, before any await
     const me = lobbyView(snapshot).self;
     setBusy(true);
     const failed = await setReady(roomId, !me?.ready, snapshot.revision);

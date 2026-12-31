@@ -50,7 +50,10 @@ Limits:
 - No license is held. Rights use `provenance: "third-party-stream"`. The review expires after 90 days.
 - AnimeThemes forbids commercial use beyond hosting costs, can deny access at any time, and asks high-traffic projects to self-host ([guidelines](https://api-docs.animethemes.moe/graphql/intro/guidelines/)). Self-hosting would copy copyrighted files and needs permission.
 - Each audio round plays a random 15s clip that the server picks and stores on the round. A track needs `durationSeconds` of at least 16.
-- The browser gets the full track URL, so a player with developer tools can hear the whole song.
+- `app/api/rooms/[roomId]/clip` cuts the clip and streams it as it downloads, so the browser downloads about 600 KB, not the whole track. Audio passes through the app server.
+- One audio element is unlocked by the lobby buttons and reused every round, so phones can play without another tap. Track headers are cached after the first clip.
+- The clip route shares one download between players, answers `Range` requests, and allows each player 40 requests a minute. These limits live in server memory, so they apply per server process.
+- The room snapshot still contains the track URL, so a player with developer tools can hear the whole song.
 - The media URL contains the anime name. A player can read it in browser developer tools.
 - Clips are Ogg Opus. Safari needs version 18.4 or later.
 - Takedown: `suspend_content('animethemes-stream', null, reason, actor)`.
