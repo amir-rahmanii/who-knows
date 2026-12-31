@@ -1,8 +1,19 @@
+import { buttonClasses } from "@/features/ui/Button";
+import Link from "next/link";
+import { StatePanel } from "@/features/ui/StatePanel";
 export default function RoomNotFound() {
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-3xl flex-col justify-center gap-3 px-6 py-12">
-      <h1 className="text-2xl font-semibold">Room not found</h1>
-      <p className="text-zinc-600">Check the room link or ask the host for a new code.</p>
+    <main className="grid min-h-svh place-items-center p-4">
+      <StatePanel
+        title="Room not found"
+        action={
+          <Link className={buttonClasses()} href="/">
+            Back home
+          </Link>
+        }
+      >
+        Check the room link or ask the host for a new code.
+      </StatePanel>
     </main>
   );
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Button } from "@/features/ui/Button";
+import { ClipVisualizer } from "./ClipVisualizer";
 import { clipSeconds } from "@/lib/content/preview";
 import { createClipPlayer, type ClipStatus } from "@/lib/media/clip-player";
 import { sharedAudio } from "@/lib/media/shared-audio";
@@ -35,7 +35,7 @@ export function AudioPreview({ roomId, roundKey, live }: Props) {
       requestFrame: (callback) => requestAnimationFrame(callback),
       cancelFrame: (handle) => cancelAnimationFrame(handle),
     });
-    playRef.current = () => void player.play();
+    playRef.current = () => void player.resume();
     void player.play();
     return () => {
       playRef.current = () => {};
@@ -43,36 +43,17 @@ export function AudioPreview({ roomId, roundKey, live }: Props) {
     };
   }, [roomId, roundKey, attempt, live]);
 
-  if (live && status === "error") {
-    return (
-      <div className="flex flex-col items-center gap-3">
-        <p className="text-sm text-red-700" role="alert">
-          This clip could not be played.
-        </p>
-        <Button
-          onClick={() => {
-            setStatus("loading");
-            setAttempt((n) => n + 1);
-          }}
-          variant="secondary"
-        >
-          Try again
-        </Button>
-      </div>
-    );
-  }
   return (
-    <div className="mx-auto flex w-full max-w-xl flex-col items-center gap-3">
-      <progress aria-label="Clip progress" className="h-2 w-full accent-indigo-700" max={clipSeconds} value={elapsed} />
-      <Button disabled={!live || status === "loading"} onClick={() => playRef.current()} variant="secondary">
-        {!live
-          ? "Clip ended"
-          : status === "loading"
-            ? "Loading clip…"
-            : status === "playing"
-              ? "Restart clip"
-              : "Play clip"}
-      </Button>
-    </div>
+    <ClipVisualizer
+      native
+      live={live}
+      elapsed={elapsed}
+      status={status}
+      play={() => {
+        setStatus("loading");
+        if (status === "error") setAttempt((n) => n + 1);
+        else playRef.current();
+      }}
+    />
   );
 }

@@ -1,5 +1,5 @@
 /** Playback lifecycle of one round's clip, kept apart from React so it can be tested. */
-export type ClipStatus = "loading" | "idle" | "playing" | "error";
+export type ClipStatus = "loading" | "idle" | "ended" | "playing" | "error";
 
 export type ClipAudio = {
   src: string;
@@ -32,6 +32,7 @@ export function createClipPlayer(options: Options) {
   const { audio, seconds, onStatus, onElapsed } = options;
   let disposed = false;
   let failed = false;
+  let ended = false;
   let frame = 0;
   let run = 0;
 
@@ -52,14 +53,33 @@ export function createClipPlayer(options: Options) {
 
   audio.onplaying = () => onStatus("playing");
   audio.onwaiting = () => onStatus("loading");
-  audio.onpause = audio.onended = () => {
-    if (!failed) onStatus("idle");
+  audio.onpause = () => {
+    if (!failed) onStatus(ended || audio.currentTime >= seconds ? "ended" : "idle");
+  };
+  audio.onended = () => {
+    if (failed) return;
+    ended = true;
+    // Opus pre-skip can leave the decoded endpoint a few milliseconds short.
+    onElapsed(audio.currentTime >= seconds - 0.05 ? seconds : audio.currentTime);
+    onStatus("ended");
   };
   audio.ontimeupdate = update;
   audio.onerror = fail;
 
+  async function resume() {
+    if (disposed || failed || ended || audio.currentTime >= seconds) return;
+    const mine = run;
+    options.cancelFrame(frame);
+    try {
+      await audio.play();
+      if (!disposed && mine === run) frame = options.requestFrame(tick);
+    } catch {
+      if (!disposed && mine === run && !failed) onStatus("idle");
+    }
+  }
   return {
-    /** Starts, or restarts from the beginning. Only the latest call takes effect. */
+    resume,
+    /** Prepare the authorized source. Only the latest call takes effect. */
     async play() {
       const mine = ++run;
       const stale = () => disposed || mine !== run;
@@ -74,15 +94,9 @@ export function createClipPlayer(options: Options) {
       }
       if (stale()) return;
       failed = false;
-      // Loading again restarts the stream from its beginning, which a streamed source cannot seek to.
+      ended = false;
       audio.src = src;
-      try {
-        await audio.play();
-        if (!stale()) frame = options.requestFrame(tick);
-      } catch {
-        // Sound is blocked before a click, which the play button covers. Load errors arrive via onerror.
-        if (!stale() && !failed) onStatus("idle");
-      }
+      await resume();
     },
     dispose() {
       disposed = true;

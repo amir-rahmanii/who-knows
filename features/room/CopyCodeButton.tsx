@@ -1,28 +1,38 @@
 "use client";
-
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { StatusBanner } from "@/features/ui/StatusBanner";
 import { Button } from "@/features/ui/Button";
-
+import { Icon } from "@/features/ui/Icon";
 export function CopyCodeButton({ code }: { code: string }) {
-  const [copied, setCopied] = useState(false);
-
+  const [notice, setNotice] = useState("");
+  useEffect(() => {
+    if (!notice) return;
+    const timer = setTimeout(() => setNotice(""), 2500);
+    return () => clearTimeout(timer);
+  }, [notice]);
   async function copyCode() {
-    await navigator.clipboard.writeText(code);
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1800);
+    try {
+      await navigator.clipboard.writeText(code);
+      setNotice("Room code copied");
+    } catch {
+      setNotice("Select the code to copy it manually.");
+    }
   }
-
   return (
-    <div className="flex items-center gap-2">
-      <code className="rounded bg-zinc-100 px-2.5 py-2 font-mono text-lg font-bold tracking-[0.18em] text-zinc-950">
+    <div className="relative mx-auto mt-4 mb-5 flex items-center justify-center gap-4 arena:mt-5.5 arena:mb-9 arena:justify-start">
+      <code className="font-display text-code leading-none font-normal tracking-[.06em] text-gold text-shadow-code select-all">
         {code}
       </code>
-      <Button aria-label={`Copy room code ${code}`} onClick={copyCode} variant="secondary">
-        {copied ? "Copied" : "Copy"}
+      <Button className="p-2.5" variant="secondary" aria-label="Copy room code" onClick={copyCode}>
+        <Icon name={notice === "Room code copied" ? "check" : "copy"} />
       </Button>
-      <span aria-live="polite" className="sr-only">
-        {copied ? "Room code copied" : ""}
-      </span>
+      <div role="status" className="pointer-events-none absolute bottom-full">
+        {notice && (
+          <StatusBanner className="shadow-panel" tone="success" live="off">
+            {notice}
+          </StatusBanner>
+        )}
+      </div>
     </div>
   );
 }

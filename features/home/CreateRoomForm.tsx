@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { useRouter } from "next/navigation";
 import { Button } from "@/features/ui/Button";
 import { TextField } from "@/features/ui/TextField";
@@ -10,7 +10,7 @@ import { createAttempt, type RoomFailure } from "@/lib/room/commands";
 import { createRoom } from "@/lib/room/gateway";
 import { nicknameFormSchema, type NicknameForm } from "@/lib/home/forms";
 
-export function CreateRoomForm() {
+export function CreateRoomForm({ onEnter }: { onEnter: () => void }) {
   const router = useRouter();
   const [error, setError] = useState<RoomFailure | null>(null);
   const attempt = useRef(createAttempt());
@@ -19,11 +19,11 @@ export function CreateRoomForm() {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
-    watch,
+    control,
   } = useForm<NicknameForm>({ resolver: zodResolver(nicknameFormSchema), defaultValues: { nickname: "" } });
-  const nickname = watch("nickname");
+  const nickname = useWatch({ control, name: "nickname" });
 
-  const submit = handleSubmit(async ({ nickname: rawName }) => {
+  async function submit({ nickname: rawName }: NicknameForm) {
     if (inFlight.current) return;
     inFlight.current = true;
     setError(null);
@@ -32,15 +32,16 @@ export function CreateRoomForm() {
     inFlight.current = false;
     if (result.ok) {
       attempt.current.settle();
+      onEnter();
       router.push(`/room/${result.roomId}`);
       return;
     }
     if (!["timeout", "unknown", "offline"].includes(result.kind)) attempt.current.settle();
     setError(result);
-  });
+  }
 
   return (
-    <form className="space-y-5" onSubmit={(event) => void submit(event)}>
+    <form className="space-y-5" onSubmit={(event) => void handleSubmit(submit)(event)}>
       <TextField
         autoComplete="nickname"
         error={errors.nickname?.message ?? error?.message}
@@ -52,9 +53,9 @@ export function CreateRoomForm() {
         {...register("nickname")}
       />
       <Button className="w-full" disabled={isSubmitting || nickname.trim().length < 2} type="submit">
-        {isSubmitting ? "Creating…" : error?.kind === "timeout" ? "Retry" : "Create a private room"}
+        {isSubmitting ? "Creating…" : error?.kind === "timeout" ? "Retry" : "Create room"}
       </Button>
-      {error?.retryAfter ? <p className="text-xs text-zinc-500">Try again in about {error.retryAfter}s.</p> : null}
+      {error?.retryAfter ? <p className="text-xs text-muted">Try again in about {error.retryAfter}s.</p> : null}
     </form>
   );
 }

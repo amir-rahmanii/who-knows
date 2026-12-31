@@ -1,3 +1,5 @@
+import { notFound } from "next/navigation";
+import { z } from "zod";
 import { RoomShell } from "@/features/room/RoomShell";
 
 type RoomPageProps = {
@@ -6,5 +8,6 @@ type RoomPageProps = {
 
 export default async function RoomPage({ params }: RoomPageProps) {
   const { roomId } = await params;
+  if (!z.uuid().safeParse(roomId).success) notFound();
   return <RoomShell roomId={roomId} />;
 }
