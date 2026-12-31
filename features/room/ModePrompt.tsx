@@ -1,63 +1,78 @@
-import { AudioPreview } from "@/features/room/AudioPreview";
+import Image from "next/image";
+import { useState } from "react";
+import { SoundCloudPreview } from "./SoundCloudPreview";
+import { AudioPreview } from "./AudioPreview";
 import type { Prompt } from "@/lib/content/modes";
 
+const promptLayout =
+  "grid grid-cols-1 content-center justify-items-center text-center font-black leading-tight min-h-[145px] gap-2.5 py-4 choices:min-h-[clamp(175px,30vh,310px)] choices:gap-3.5 choices:py-5.5 compact:min-h-[110px] compact:gap-2 compact:py-2.5";
+export const textPrompt = promptLayout + " text-prompt text-balance";
+const audioPrompt = promptLayout + " text-caption";
 type Props = { prompt: Prompt; roomId: string; roundKey: string; live: boolean };
 
-/** Renders a registered prompt kind without exposing answer-bearing metadata. */
 export function ModePrompt({ prompt, roomId, roundKey, live }: Props) {
+  const [failed, setFailed] = useState(false);
   switch (prompt.kind) {
     case "text":
     case "test-only":
       return (
-        <p aria-live="polite" className="py-8 text-center text-2xl font-semibold tracking-tight sm:py-10">
+        <p className={textPrompt} aria-live="polite">
           {prompt.text}
         </p>
       );
     case "image":
       return (
-        <figure className="space-y-3 py-6 text-center">
-          {prompt.mediaUrl ? (
-            <img
-              alt={prompt.alt}
-              className="mx-auto max-h-72 rounded-lg object-contain"
-              height={288}
-              src={prompt.mediaUrl}
-              width={512}
-            />
-          ) : null}
-          {!prompt.mediaUrl ? (
-            <div className="mx-auto flex min-h-40 items-center justify-center rounded-lg bg-zinc-100 px-4 text-sm text-zinc-600">
-              Approved image prompt · {prompt.mediaKey}
-            </div>
-          ) : null}
-          <figcaption className="text-sm text-zinc-600">{prompt.alt}</figcaption>
+        <figure className={promptLayout + " text-lg"}>
+          <div className="grid h-[clamp(135px,24svh,260px)] w-full place-items-center overflow-hidden rounded-control bg-frame choices:h-[clamp(145px,32svh,360px)] compact:h-[20svh]">
+            {prompt.mediaUrl && !failed ? (
+              <Image
+                className="size-full min-h-0 object-contain"
+                unoptimized
+                loading="eager"
+                alt={prompt.alt}
+                onError={() => setFailed(true)}
+                src={prompt.mediaUrl}
+                width={640}
+                height={360}
+              />
+            ) : (
+              <span role="alert">Image unavailable</span>
+            )}
+          </div>
+          <figcaption>{prompt.alt}</figcaption>
         </figure>
       );
     case "audio":
       return (
-        <div className="space-y-4 py-8 text-center">
-          <p className="text-lg font-semibold">{prompt.text ?? "Listen and choose the matching work."}</p>
-          {prompt.provider === "soundcloud" && prompt.mediaUrl ? (
-            <iframe
-              allow="autoplay"
-              className="mx-auto h-166 w-full max-w-xl rounded-lg border-0"
-              title="SoundCloud audio prompt"
-              src={`https://w.soundcloud.com/player/?url=${encodeURIComponent(prompt.mediaUrl)}&auto_play=false&hide_related=true&show_comments=false&show_user=true&visual=false`}
-            />
-          ) : prompt.mediaUrl ? (
+        <div className={audioPrompt}>
+          <p>{prompt.text ?? "Listen and choose the matching show."}</p>
+          {!prompt.mediaUrl ? (
+            <span>Clip unavailable</span>
+          ) : prompt.provider === "soundcloud" ? (
+            <SoundCloudPreview url={prompt.mediaUrl} live={live} />
+          ) : (
             <AudioPreview key={roundKey} live={live} roomId={roomId} roundKey={roundKey} />
-          ) : null}
+          )}
         </div>
       );
     case "dialogue":
     case "voice":
       return (
-        <div className="space-y-4 py-8 text-center">
-          <p className="text-lg font-semibold">Who is talking?</p>
-          {prompt.mediaUrl ? (
-            <audio className="mx-auto w-full" controls preload="metadata" src={prompt.mediaUrl} />
-          ) : null}
-          <p className="text-sm text-zinc-500">Voice item {prompt.mediaKey}</p>
+        <div className={audioPrompt}>
+          <p>Who is talking?</p>
+          {!live ? (
+            "Clip ended"
+          ) : prompt.mediaUrl && !failed ? (
+            <audio
+              className="max-w-full"
+              controls
+              preload="metadata"
+              onError={() => setFailed(true)}
+              src={prompt.mediaUrl}
+            />
+          ) : (
+            "Clip unavailable"
+          )}
         </div>
       );
   }

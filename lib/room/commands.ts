@@ -90,11 +90,11 @@ export type Player = {
 export const matchSchema = z.object({
   id: z.string(),
   phase: z.enum(["countdown", "answering", "reveal", "finished", "void"]),
-  revision: z.number(),
-  round: z.number(),
-  totalRounds: z.number(),
-  phaseStartedAt: z.string(),
-  phaseDeadlineAt: z.string(),
+  revision: z.int().nonnegative(),
+  round: z.int().positive(),
+  totalRounds: z.int().positive(),
+  phaseStartedAt: z.iso.datetime({ offset: true }),
+  phaseDeadlineAt: z.iso.datetime({ offset: true }),
   prompt: z
     .preprocess((value) => {
       if (value && typeof value === "object" && "text" in value && !("kind" in value))
@@ -110,31 +110,41 @@ export const matchSchema = z.object({
 });
 export type MatchView = z.infer<typeof matchSchema>;
 
-export const snapshotSchema = z.object({
-  roomId: z.string().uuid(),
-  code: z.string(),
-  phase: z.enum(["lobby", "playing", "finished", "expired"]),
-  revision: z.number(),
-  serverTime: z.string(),
-  hostSeatId: z.string().uuid(),
-  players: z.array(
-    z.object({
-      seatId: z.string(),
-      nickname: z.string(),
-      role: z.enum(["host", "guest"]),
-      ready: z.boolean(),
-      connected: z.boolean(),
-      isSelf: z.boolean(),
+export const snapshotSchema = z
+  .object({
+    roomId: z.string().uuid(),
+    code: z.string().regex(/^\d{6}$/),
+    phase: z.enum(["lobby", "playing", "finished", "expired"]),
+    revision: z.int().nonnegative(),
+    serverTime: z.iso.datetime({ offset: true }),
+    hostSeatId: z.string().uuid(),
+    players: z.array(
+      z.object({
+        seatId: z.string(),
+        nickname: z.string(),
+        role: z.enum(["host", "guest"]),
+        ready: z.boolean(),
+        connected: z.boolean(),
+        isSelf: z.boolean(),
+      }),
+    ),
+    settings: z.object({
+      mode: z.string(),
+      rounds: z.number(),
+      secondsPerQuestion: z.number(),
+      choicesPerQuestion: z.number(),
     }),
-  ),
-  settings: z.object({
-    mode: z.string(),
-    rounds: z.number(),
-    secondsPerQuestion: z.number(),
-    choicesPerQuestion: z.number(),
-  }),
-  match: matchSchema.nullish(),
-});
+    match: matchSchema.nullish(),
+  })
+  .refine(
+    (s) =>
+      s.players.filter((p) => p.isSelf).length === 1 &&
+      ((s.phase !== "playing" && s.phase !== "finished") || !!s.match) &&
+      (s.phase !== "lobby" || !s.match) &&
+      (!s.match ||
+        (s.match.round <= s.match.totalRounds &&
+          Date.parse(s.match.phaseDeadlineAt) >= Date.parse(s.match.phaseStartedAt))),
+  );
 export type LobbySnapshot = z.infer<typeof snapshotSchema>;
 
 export const minPlayers = 2;
@@ -145,6 +155,9 @@ export function lobbyView(s: LobbySnapshot) {
   const self = s.players.find((p) => p.isSelf);
   const isHost = self?.seatId === s.hostSeatId;
   const startReady =
-    s.players.length >= minPlayers && s.players.length <= maxPlayers && readyCount === s.players.length;
+    s.players.length >= minPlayers &&
+    s.players.length <= maxPlayers &&
+    readyCount === s.players.length &&
+    s.players.every((p) => p.connected);
   return { readyCount, self, isHost, canStart: isHost && startReady, showStart: isHost };
 }

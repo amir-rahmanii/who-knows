@@ -15,10 +15,27 @@ export function getSupabase(): SupabaseClient {
   return client;
 }
 
+// Timing out a caller must not start a second anonymous sign-in. Keep the
+// underlying attempt shared until the SDK settles it.
 export async function ensureGuestSession(supabase: SupabaseClient): Promise<void> {
+  let timeout: ReturnType<typeof setTimeout> | undefined;
+  try {
+    await Promise.race([
+      resolveGuestSession(supabase),
+      new Promise<never>((_, reject) => {
+        timeout = setTimeout(() => reject(new Error("Session timeout")), 10000);
+      }),
+    ]);
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+async function resolveGuestSession(supabase: SupabaseClient): Promise<void> {
   if (guestSessionPromise) return guestSessionPromise;
   guestSessionPromise = (async () => {
-    const { data } = await supabase.auth.getSession();
+    const { data, error: sessionError } = await supabase.auth.getSession();
+    if (sessionError) throw sessionError;
     if (data.session) return;
     const { error } = await supabase.auth.signInAnonymously();
     if (error) throw error;

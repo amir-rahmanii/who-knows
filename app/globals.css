@@ -1,50 +1,165 @@
 @import "tailwindcss";
 
-:root {
-  --background: #f7f8fc;
-  --foreground: #192339;
-  --surface: #ffffff;
-  --surface-muted: #f0efff;
-  --ink-muted: #53627a;
-  --action: #5143bd;
-  --action-hover: #4335a3;
-  --focus: #c9c4ff;
-  --success: #087f5b;
-  --warning: #a15c00;
-  --danger: #b42345;
-  --radius-card: 0.75rem;
-  --radius-control: 0.5rem;
-  --space-unit: 0.25rem;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--body), sans-serif;
+  --font-display: var(--display), sans-serif;
+  --shadow-button: 0 5px var(--edge), 0 8px 0 2px #10072e, 0 13px 22px #09022155, inset 0 2px #fff3;
 }
 
-* {
-  box-sizing: border-box;
-}
-html {
-  min-width: 320px;
-}
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
+@theme {
+  --color-logo-ink: #17093c;
+  --color-gold-edge: #ed9415;
+  --color-purple-edge: #4822a5;
+  --color-night: #0d082b;
+  --color-panel: #201843;
+  --color-raised: #342861;
+  --color-overlay: #08031abf;
+  --color-line: #ffffff26;
+  --color-muted: #c8c0e8;
+  --color-violet: #8453ff;
+  --color-lilac: #c1abff;
+  --color-secondary: #241950cc;
+  --color-ink: #25163d;
+  --color-field: #100b2e;
+  --color-field-edge: #50447e;
+  --color-placeholder: #aea5ce;
+  --color-success: #63efba;
+  --color-danger: #ff93a8;
+  --color-focus: #83efff;
+  --color-avatar-purple: #bc9aff;
+  --color-avatar-yellow: #ffd36b;
+  --color-avatar-blue: #81dfed;
+  --color-avatar-pink: #ff9fbb;
+  --color-avatar-green: #83e8bc;
 
-:focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 3px;
-}
+  --text-title: clamp(1.6rem, 4vw, 2.4rem);
+  --text-heading: clamp(1.3rem, 3vw, 1.65rem);
+  --text-round: clamp(1.15rem, 4vw, 1.7rem);
+  --text-prompt: clamp(1.35rem, 3vw, 2rem);
+  --text-caption: clamp(1.15rem, 3vw, 1.6rem);
+  --text-countdown: clamp(6rem, 16vw, 9rem);
+  --text-code: clamp(2rem, 9vw, 3.2rem);
+  --text-logo: min(9.3vw, 13.7svh, 144px);
+  --text-action: clamp(1.2rem, 1.8vw, 1.6rem);
+  --text-tagline: clamp(1.1rem, 1.8vw, 1.65rem);
+  --text-brand: clamp(1rem, 2vw, 1.45rem);
+  --font-weight-body: 650;
+  --font-weight-emphasis: 850;
+  --font-weight-heavy: 950;
+  --spacing-action: clamp(54px, 8vh, 76px);
+  --spacing-panel: clamp(18px, 3vw, 32px);
+  --spacing-page: clamp(8px, 2vh, 28px);
+  --radius-action: 18px;
+  --radius-control: 15px;
+  --radius-panel: 24px;
+  --breakpoint-nav: 32.5625rem;
+  --breakpoint-choices: 35.625rem;
+  --breakpoint-arena: 55rem;
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
+  --background-image-wash: linear-gradient(145deg, #2c2057, #191435);
+  --background-image-golden: linear-gradient(#ffeb62, #ffcd24);
+  --background-image-purple: linear-gradient(#9465ff, #7039eb);
+  --background-image-frame: radial-gradient(ellipse, #3f316e, #0c0921);
+  --background-image-shimmer: linear-gradient(
+    95deg,
+    var(--color-raised) 30%,
+    var(--color-violet),
+    var(--color-raised) 70%
+  );
+  --background-image-room: linear-gradient(#100834d9, #100834ef), url("/night.webp");
+  --background-image-scene: linear-gradient(90deg, #09052a66, transparent 58%), url("/night.webp");
+  --background-image-tall:
+    linear-gradient(#0d072b80, transparent 24%, transparent 55%, var(--color-night) 99%), url("/night.webp");
+
+  --inset-shadow-control: 0 1px #ffffff14;
+  --text-shadow-action: 0 2px #34147b99;
+  --text-shadow-logo-top: 0 0.045em #c6b8ff;
+  --text-shadow-logo-bottom: 0 0.047em #ef8621;
+  --drop-shadow-logo: 0 0.055em var(--color-logo-ink), 0 0.05em #13073288;
+  --shadow-panel: 0 12px 40px #09032355, inset 0 1px #ffffff12;
+  --shadow-avatar: inset 0 -4px #16083029, inset 0 0 0 2px #fff4;
+  --text-shadow-scene: 0 2px 6px #100431, 0 1px 3px #100431;
+  --text-shadow-code: 0 3px #ab491b;
+  --text-shadow-count: 0 7px #ea8621;
+
+  --ease-game: cubic-bezier(0.2, 0.8, 0.25, 1);
+  --animate-enter: enter 0.23s var(--ease-game);
+  --animate-page: enter 0.32s var(--ease-game);
+  --animate-pop: pop 0.25s var(--ease-game);
+  --animate-shine: shine 3s ease-in-out infinite alternate;
+  --animate-load: shimmer 1.5s linear infinite;
+  @keyframes enter {
+    from {
+      opacity: 0;
+      transform: translateY(9px);
+    }
   }
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: scale(0.84);
+    }
+  }
+  @keyframes shine {
+    from {
+      opacity: 0.15;
+      transform: scale(0.6);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1.3);
+    }
+  }
+  @keyframes shimmer {
+    to {
+      background-position: -170% 0;
+    }
+  }
+}
+
+@custom-variant ultrawide (@media (min-aspect-ratio:2/1));
+@custom-variant compact (@media (max-height:680px) and (width < 35.625rem));
+@custom-variant short (@media (max-height:540px) and (orientation:landscape));
+@custom-variant tall {
+  @media (max-width: 760px) and (orientation: portrait), (max-aspect-ratio: 9/10) {
+    @slot;
+  }
+}
+@custom-variant square-screen (@media (min-width:761px) and (max-aspect-ratio:6/5) and (aspect-ratio > 9/10));
+
+@layer base {
+  h1,
+  h2 {
+    @apply font-display font-normal leading-[1.15];
+  }
+  h1 {
+    @apply text-title;
+  }
+  h2 {
+    @apply text-heading;
+  }
+  :focus-visible {
+    @apply outline-3 outline-offset-4 outline-focus;
+  }
+}
+
+@utility game-panel {
+  @apply min-w-0 rounded-panel border border-line bg-wash p-panel shadow-panel;
+}
+@utility room-layout {
+  @apply mx-auto grid w-[92%] max-w-[1060px] items-start gap-4 pt-page pb-10.5 choices:gap-6 motion-safe:animate-page;
+}
+@utility player-row {
+  @apply flex items-center gap-2 border-t border-line py-3 choices:gap-3 motion-safe:animate-enter;
+}
+@utility player-name {
+  @apply min-w-0 flex-1 leading-tight font-black wrap-anywhere;
+}
+
+/* Canvas reads these gradient stops from the computed theme. */
+@theme static {
+  --color-gold: #ffdf49;
+  --color-wave: #9976fa;
+  --color-coral: #ff9174;
+  --color-orchid: #f27bff;
 }

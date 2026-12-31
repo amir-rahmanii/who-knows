@@ -1,24 +1,26 @@
 import type { ReactNode } from "react";
-
-type StatusTone = "neutral" | "success" | "warning" | "error";
-const tones: Record<StatusTone, string> = {
-  neutral: "border-indigo-200 bg-indigo-50 text-indigo-950",
-  success: "border-emerald-200 bg-emerald-50 text-emerald-950",
-  warning: "border-amber-200 bg-amber-50 text-amber-950",
-  error: "border-red-200 bg-red-50 text-red-950",
-};
-
+import { cn } from "@/lib/ui";
+const tones = { neutral: "text-white", success: "text-success", warning: "text-gold", error: "text-danger" };
 export function StatusBanner({
   children,
   tone = "neutral",
   live = "polite",
+  className,
 }: {
   children: ReactNode;
-  tone?: StatusTone;
+  tone?: keyof typeof tones;
   live?: "polite" | "assertive" | "off";
+  className?: string;
 }) {
   return (
-    <div aria-live={live} className={`rounded-lg border px-4 py-3 text-sm ${tones[tone]}`}>
+    <div
+      aria-live={live}
+      className={cn(
+        "rounded-control border border-current bg-panel px-4.5 py-3 text-sm motion-safe:animate-enter",
+        tones[tone],
+        className,
+      )}
+    >
       {children}
     </div>
   );

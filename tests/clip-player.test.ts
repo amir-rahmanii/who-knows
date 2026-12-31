@@ -3,9 +3,16 @@ import { createClipPlayer, type ClipAudio, type ClipStatus } from "@/lib/media/c
 
 function setup({ prepare = async () => "/clip", blocked = false } = {}) {
   let paused = true;
+  let src = "";
   let frame: (() => void) | null = null;
   const audio = {
-    src: "",
+    get src(): string {
+      return src;
+    },
+    set src(value: string) {
+      src = value;
+      audio.currentTime = 0;
+    },
     currentTime: 0,
     get paused() {
       return paused;
@@ -13,7 +20,7 @@ function setup({ prepare = async () => "/clip", blocked = false } = {}) {
     play: vi.fn(async () => {
       if (blocked) throw new Error("NotAllowedError");
       paused = false;
-      audio.currentTime = 0;
+      // Native play resumes at the existing position. Only replacing src resets it.
     }),
     pause: vi.fn(() => {
       paused = true;
@@ -69,6 +76,36 @@ describe("clip player", () => {
     const { audio, player } = setup();
     await Promise.all([player.play(), player.play()]);
     expect(audio.play).toHaveBeenCalledTimes(1);
+  });
+
+  it("resumes a paused clip at the same position without requesting another segment", async () => {
+    const prepare = vi.fn(async () => "/clip");
+    const { audio, player, at, statuses, elapsed } = setup({ prepare });
+    await player.play();
+    emit(audio.onplaying);
+    at(5);
+    emit(audio.onwaiting);
+    audio.pause();
+    emit(audio.onpause);
+    await player.resume();
+    expect(audio.currentTime).toBe(5);
+    expect(prepare).toHaveBeenCalledTimes(1);
+    emit(audio.onplaying);
+    at(6);
+    expect(elapsed.at(-1)).toBe(6);
+    expect(statuses).toEqual(["playing", "loading", "idle", "playing"]);
+  });
+
+  it("finishes a decoded Opus clip just below the cutoff without offering a restart", async () => {
+    const { audio, player, at, statuses, elapsed } = setup();
+    await player.play();
+    at(14.9935);
+    emit(audio.onended);
+    emit(audio.onpause);
+    await player.resume();
+    expect(audio.play).toHaveBeenCalledTimes(1);
+    expect(elapsed.at(-1)).toBe(15);
+    expect(statuses.at(-1)).toBe("ended");
   });
 
   it("reports a load error and keeps it through the pause that follows", async () => {
