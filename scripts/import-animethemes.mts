@@ -219,10 +219,25 @@ if (args.includes("--verify")) {
   }
 }
 
+// The last Ogg page holds the total sample count; Opus always counts at 48 kHz. One small ranged request.
+async function trackSeconds(url: string): Promise<number> {
+  const res = await fetch(url, {
+    headers: { "user-agent": "content-importer", range: "bytes=-65536" },
+    signal: AbortSignal.timeout(30_000),
+  });
+  if (!res.ok) throw new Error(`${url} HTTP ${res.status}`);
+  const tail = Buffer.from(await res.arrayBuffer());
+  const page = tail.lastIndexOf("OggS");
+  if (page < 0) throw new Error(`no Ogg page at the end of ${url}`);
+  return Math.floor(Number(tail.readBigUInt64LE(page + 6)) / 48) / 1000;
+}
+const durations: number[] = [];
+for (const p of picked) durations.push(await trackSeconds(p.audio.link));
+
 const kinds = ["anime", "anime", "anime", "song", "artist", "season"] as const;
 const rightsId = "animethemes-stream";
 
-const media = picked.map((p) => ({
+const media = picked.map((p, i) => ({
   key: `at/${p.theme.id}`,
   url: p.audio.link,
   mime: p.audio.mimetype,
@@ -230,6 +245,7 @@ const media = picked.map((p) => ({
   videoMime: p.video.mimetype,
   videoResolution: p.video.resolution,
   sourceUrl: p.anime.siteUrl,
+  durationSeconds: durations[i],
   rightsId,
 }));
 

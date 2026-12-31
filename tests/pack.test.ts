@@ -97,6 +97,7 @@ describe("external media", () => {
     key,
     url: `https://a.example/${key}.ogg`,
     mime: "audio/ogg",
+    durationSeconds: 90,
     sourceUrl: "https://example.com",
     rightsId: "r",
   });
@@ -111,6 +112,12 @@ describe("external media", () => {
         questions: [question("a"), question("b")],
       }),
     ).toEqual([]);
+  });
+
+  it("rejects a track too short for a clip", () => {
+    const short = { ...media("a"), durationSeconds: 12 };
+    const issues = lintPack({ packVersion: 1, name: "m", rights, media: [short], questions: [question("a")] });
+    expect(issues.map((i) => i.message)).toContain("track too short for a clip");
   });
 
   it("rejects a question whose media entry is missing", () => {

@@ -3,7 +3,7 @@
 next-env.d.ts
 pnpm-lock.yaml
 AGENTS.md
-content
+/content
 
 # hand-built roadmap page
 docs/whoknows-roadmap.html
