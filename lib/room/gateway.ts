@@ -74,14 +74,18 @@ export async function setReady(roomId: string, ready: boolean, revision: number)
   return error ?? (receipt.safeParse(data).success ? null : failure("unknown"));
 }
 
-export async function heartbeat(roomId: string) {
+export async function heartbeat(roomId: string): Promise<{ error: RoomFailure | null; revision?: number }> {
   const { data, error } = await call("heartbeat_room", { p_request_id: crypto.randomUUID(), p_room_id: roomId });
   const receipt = z.object({
     roomId: z.literal(roomId),
     seatId: z.uuid(),
     serverTime: z.iso.datetime({ offset: true }),
+    // Optional so a client deployed ahead of its migration keeps its lease without errors.
+    revision: z.int().nonnegative().optional(),
   });
-  return error ?? (receipt.safeParse(data).success ? null : failure("unknown"));
+  if (error) return { error };
+  const parsed = receipt.safeParse(data);
+  return parsed.success ? { error: null, revision: parsed.data.revision } : { error: failure("unknown") };
 }
 
 export async function leaveRoom(roomId: string, requestId: string) {

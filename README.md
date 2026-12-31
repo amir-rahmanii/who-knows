@@ -30,3 +30,9 @@ pnpm supabase:stop
 ```
 
 The local stack requires the Docker engine to be healthy. If Docker cannot create container leases, the CLI cannot start the stack even though the migration files remain valid and can be applied to a connected project.
+
+## Room synchronization
+
+Private Broadcast revision hints are the primary signal. The 10s heartbeat returns the room revision and triggers a read when a hint was missed. A healthy tab also polls every 30s; an unsubscribed tab polls about every 2s.
+
+An answer does not change the room revision, because only its owner can see it. The submitting tab shows it at once. Another tab of the same player shows it after it is focused, after its next poll (up to 30s), or at the reveal. Until then that tab may still offer the choices; the server rejects a second answer with `already_answered`.

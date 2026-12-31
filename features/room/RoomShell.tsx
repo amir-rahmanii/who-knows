@@ -43,11 +43,13 @@ export function RoomShell({ roomId }: { roomId: string }) {
   const mounted = useRef(true);
   const loading = useRef<Promise<void> | null>(null);
   const queued = useRef(false);
+  const onReadRef = useRef(() => {});
   const currentSnapshot = useCallback(() => latest.current, []);
   const read = useCallback(async () => {
     const result = await fetchSnapshot(roomId);
     if (!mounted.current) return;
     if (result.ok) {
+      onReadRef.current();
       if (result.snapshot.revision < (latest.current?.revision ?? -1)) return;
       record(result.sentAt, result.receivedAt, result.snapshot.serverTime);
       latest.current = result.snapshot;
@@ -78,6 +80,8 @@ export function RoomShell({ roomId }: { roomId: string }) {
     }
     loading.current = (async () => {
       try {
+        // Triggers from the same tick share the first read.
+        await Promise.resolve();
         do {
           queued.current = false;
           await read();
@@ -93,7 +97,14 @@ export function RoomShell({ roomId }: { roomId: string }) {
   const terminal = matchPhase === "finished" || matchPhase === "void";
   const stopped = gone || terminal;
   const seatId = snapshot?.players.find((p) => p.isSelf)?.seatId;
-  const { connection, absent } = useRoomRealtime({ roomId, seatId, currentSnapshot, terminal: stopped, refresh });
+  const { connection, absent } = useRoomRealtime({
+    roomId,
+    seatId,
+    currentSnapshot,
+    onReadRef,
+    terminal: stopped,
+    refresh,
+  });
 
   useEffect(() => {
     mounted.current = true;
@@ -110,12 +121,15 @@ export function RoomShell({ roomId }: { roomId: string }) {
     const beat = async () => {
       if (pending || leaving.current) return;
       pending = true;
-      const failure = await heartbeat(roomId);
+      const { error: failure, revision } = await heartbeat(roomId);
       pending = false;
       if (cancelled) return;
       if (failure) setError(failure);
+      // Compare after the await: a read may have caught up while the beat was in flight.
+      const missed = revision !== undefined && revision > (latest.current?.revision ?? -1);
       if (failure?.kind === "unavailable" || latest.current?.players.some((p) => p.isSelf && !p.connected))
         void refresh();
+      else if (missed) void refresh();
     };
     void beat();
     const timer = window.setInterval(beat, heartbeatMs);

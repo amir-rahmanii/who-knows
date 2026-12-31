@@ -45,3 +45,4 @@ answer="public.submit_answer('bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb','$room',1::s
 race 2 "$answer" 2 "$answer"
 pg_ctl -D "$DIR/data" -m fast -l "$DIR/log" -w restart >/dev/null
 $P -v room="$room" -f supabase/tests/recovery.sql
+$P -f supabase/tests/sync.sql

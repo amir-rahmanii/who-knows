@@ -303,7 +303,11 @@ test("queues wakeups during reads, rejects stale snapshots and retries a missed 
       },
     });
   });
-  const wake = () => page.evaluate(() => window.dispatchEvent(new Event("focus")));
+  // Wakes closer together than the hook's dedupe window count as one.
+  const wake = async () => {
+    await page.waitForTimeout(600);
+    await page.evaluate(() => window.dispatchEvent(new Event("focus")));
+  };
   await page.goto("/room/" + roomId);
   await expect(page.getByText("Round 1 / 10")).toBeVisible();
   block = true;

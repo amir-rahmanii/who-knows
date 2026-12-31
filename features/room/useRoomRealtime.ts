@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type RefObject } from "react";
 import type { LobbySnapshot } from "@/lib/room/commands";
 import type { RealtimeChannel } from "@supabase/supabase-js";
 import { ensureGuestSession, getSupabase } from "@/lib/supabase/client";
@@ -19,11 +19,17 @@ type Props = {
   terminal: boolean;
   refresh: () => Promise<void>;
   currentSnapshot: () => LobbySnapshot | null;
+  /** Called by the owner after every successful read; postpones the next poll. */
+  onReadRef: RefObject<() => void>;
 };
 type Connection = "connecting" | "connected" | "degraded" | "offline";
 
 // The SDK reuses a channel by topic until unsubscribe completes.
 const closing = new Map<string, Promise<void>>();
+// Broadcast and the heartbeat revision cover missed changes; this is the last resort.
+const healthyPollMs = 30_000;
+// Returning to a tab fires both focus and visibilitychange.
+const wakeDedupeMs = 500;
 function release(topic: string, channel: RealtimeChannel) {
   // Send untrack before leave, without delaying navigation for its ack.
   if (channel.state === "joined") void channel.untrack().catch(() => console.warn("Room untrack failed"));
@@ -41,7 +47,7 @@ function release(topic: string, channel: RealtimeChannel) {
   closing.set(topic, done);
 }
 
-export function useRoomRealtime({ roomId, seatId, currentSnapshot, terminal, refresh }: Props) {
+export function useRoomRealtime({ roomId, seatId, currentSnapshot, onReadRef, terminal, refresh }: Props) {
   const [connection, setConnection] = useState<Connection>("connecting");
   const [absent, setAbsent] = useState<ReadonlySet<string>>(() => new Set());
   useEffect(() => {
@@ -56,6 +62,7 @@ export function useRoomRealtime({ roomId, seatId, currentSnapshot, terminal, ref
     const topic = `room:${roomId}`;
     const seen = new Set<string>();
     let pendingRevision = -1;
+    let wokeAt = -Infinity;
     const wake = () => {
       if (!cancelled && document.visibilityState === "visible") return refresh();
     };
@@ -66,8 +73,13 @@ export function useRoomRealtime({ roomId, seatId, currentSnapshot, terminal, ref
           await wake();
           if (!cancelled) schedulePoll();
         },
-        healthy ? 5000 : retryDelay(2),
+        healthy ? healthyPollMs : retryDelay(2),
       );
+    };
+    const reveal = () => {
+      if (document.visibilityState !== "visible" || performance.now() - wokeAt < wakeDedupeMs) return;
+      wokeAt = performance.now();
+      void wake();
     };
     const degrade = () => {
       if (healthy) {
@@ -161,22 +173,24 @@ export function useRoomRealtime({ roomId, seatId, currentSnapshot, terminal, ref
       wake();
       if (channel && !healthy) retrySetup(retryDelay(0));
     };
+    onReadRef.current = schedulePoll;
     schedulePoll();
     if (seatId) void setup(seatId);
     window.addEventListener("offline", degrade);
     window.addEventListener("online", online);
-    window.addEventListener("focus", wake);
-    document.addEventListener("visibilitychange", wake);
+    window.addEventListener("focus", reveal);
+    document.addEventListener("visibilitychange", reveal);
     return () => {
       cancelled = true;
       window.clearTimeout(poll);
       window.clearTimeout(retry);
       window.removeEventListener("offline", degrade);
       window.removeEventListener("online", online);
-      window.removeEventListener("focus", wake);
-      document.removeEventListener("visibilitychange", wake);
+      window.removeEventListener("focus", reveal);
+      document.removeEventListener("visibilitychange", reveal);
+      onReadRef.current = () => {};
       if (channel) release(topic, channel);
     };
-  }, [roomId, seatId, currentSnapshot, terminal, refresh]);
+  }, [roomId, seatId, currentSnapshot, onReadRef, terminal, refresh]);
   return { connection, absent };
 }
