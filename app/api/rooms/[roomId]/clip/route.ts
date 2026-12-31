@@ -49,6 +49,30 @@ export async function GET(request: Request, { params }: { params: Promise<{ room
     auth: { persistSession: false },
     global: { headers: { Authorization: `Bearer ${token}` } },
   });
+  const requestedRound = new URL(request.url).searchParams.get("round");
+  const preload = new URL(request.url).searchParams.get("preload") === "1";
+  if (preload) {
+    const [matchId, roundText] = requestedRound?.split(":") ?? [];
+    const roundNumber = Number(roundText);
+    if (!matchId || !Number.isInteger(roundNumber)) return fail(404);
+    const { data, error } = await supabase.rpc("room_clip_preload", {
+      p_room_id: roomId,
+      p_round: roundNumber,
+    });
+    const clip = data as {
+      matchId?: string;
+      round?: number;
+      mediaUrl?: string;
+      startTime?: number;
+      endTime?: number;
+    } | null;
+    if (error || !clip || clip.matchId !== matchId || clip.round !== roundNumber) return fail(404);
+    if (!clip.mediaUrl?.startsWith(mediaHost)) return fail(404);
+    const window = serverClip(clip.startTime, clip.endTime);
+    if (!window) return fail(404);
+    return streamResponse(request, clip.mediaUrl, window);
+  }
+
   const { data, error } = await supabase.rpc("room_snapshot", { p_room_id: roomId });
   if (error) return fail(403);
 
@@ -59,7 +83,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ room
   if (tooMany) return fail(429, { "retry-after": String(tooMany) });
 
   const match = snapshot?.match;
-  const round = new URL(request.url).searchParams.get("round");
+  const round = requestedRound;
   if (
     snapshot?.roomId !== roomId ||
     match?.phase !== "answering" ||
@@ -73,6 +97,10 @@ export async function GET(request: Request, { params }: { params: Promise<{ room
   if (!window) return fail(404);
 
   const mediaUrl = prompt.mediaUrl;
+  return streamResponse(request, mediaUrl, window);
+}
+
+async function streamResponse(request: Request, mediaUrl: string, window: { start: number; end: number }) {
   const key = `${mediaUrl}#${window.start}`;
   const rangeHeader = request.headers.get("range");
   const finished = hub.finished(key);

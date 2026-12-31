@@ -86,11 +86,14 @@ export type Player = {
   ready: boolean;
   connected: boolean;
   isSelf: boolean;
+  audioState?: "downloading" | "ready" | "failed" | null;
+  audioStateRound?: number | null;
 };
 export const matchSchema = z.object({
   id: z.string(),
   phase: z.enum(["countdown", "answering", "reveal", "finished", "void"]),
   revision: z.int().nonnegative(),
+  audio: z.boolean().optional(),
   round: z.int().positive(),
   totalRounds: z.int().positive(),
   phaseStartedAt: z.iso.datetime({ offset: true }),
@@ -126,6 +129,8 @@ export const snapshotSchema = z
         ready: z.boolean(),
         connected: z.boolean(),
         isSelf: z.boolean(),
+        audioState: z.enum(["downloading", "ready", "failed"]).nullable().optional(),
+        audioStateRound: z.int().nullable().optional(),
       }),
     ),
     settings: z.object({

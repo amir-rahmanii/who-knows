@@ -131,6 +131,26 @@ export async function advanceMatch(roomId: string, matchRevision: number) {
   return error ?? (advanceReceipt.safeParse(data).success ? null : failure("unknown"));
 }
 
+export async function markAudioReady(roomId: string, round: number) {
+  const { data, error } = await call("update_audio_state", {
+    p_room_id: roomId,
+    p_round: round,
+    p_state: "ready",
+  });
+  if (error) return error;
+  return z.object({ ok: z.literal(true), round: z.literal(round), state: z.literal("ready") }).safeParse(data).success
+    ? null
+    : failure("unknown");
+}
+
+export async function markAudioState(roomId: string, round: number, state: "downloading" | "failed") {
+  const { data, error } = await call("update_audio_state", { p_room_id: roomId, p_round: round, p_state: state });
+  if (error) return error;
+  return z.object({ ok: z.literal(true), round: z.literal(round), state: z.literal(state) }).safeParse(data).success
+    ? null
+    : failure("unknown");
+}
+
 export type AnswerResult = { ok: true } | { ok: false; code: string };
 export async function submitAnswer(
   requestId: string,

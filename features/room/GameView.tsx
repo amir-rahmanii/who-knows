@@ -8,6 +8,11 @@ import { countdownLabel, remainingMs } from "@/lib/room/clock";
 import { cn } from "@/lib/ui";
 import { ModePrompt, textPrompt } from "./ModePrompt";
 import type { LobbySnapshot, MatchView } from "@/lib/room/commands";
+import { getSupabase } from "@/lib/supabase/client";
+import { preloadClip } from "@/lib/media/clip-preloader";
+import { markAudioReady, markAudioState } from "@/lib/room/gateway";
+import { AudioPreparation } from "./AudioPreparation";
+import { RoundTransition } from "./RoundTransition";
 
 const answers = {
   right: { button: "border-success bg-success/15 inset-ring-1 inset-ring-success", badge: "bg-success text-night" },
@@ -89,6 +94,28 @@ function Round({ snapshot, serverNow, onAnswer }: Props) {
   const countdown = m.phase === "countdown";
   const reveal = m.phase === "reveal";
   const live = m.phase === "answering" && left > 0;
+  const transition = countdown && now - Date.parse(m.phaseStartedAt) < 1200;
+  const [preloadAttempt, setPreloadAttempt] = useState(0);
+  useEffect(() => {
+    if (m.phase !== "countdown" || transition) return;
+    let cancelled = false;
+    const path = `/api/rooms/${snapshot.roomId}/clip`;
+    void getSupabase()
+      .auth.getSession()
+      .then(({ data }) => {
+        if (cancelled || !data.session) return;
+        const current = `${m.id}:${m.round}`;
+        const download = markAudioState(snapshot.roomId, m.round, "downloading").then(() =>
+          preloadClip(path, current, data.session.access_token),
+        );
+        void download
+          .then(() => (m.phase === "countdown" ? markAudioReady(snapshot.roomId, m.round) : null))
+          .catch(() => (m.phase === "countdown" ? markAudioState(snapshot.roomId, m.round, "failed") : null));
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [m.id, m.round, m.phase, snapshot.roomId, preloadAttempt, transition]);
   const [pending, setPending] = useState<string | null>(null);
   const [accepted, setAccepted] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -159,15 +186,28 @@ function Round({ snapshot, serverNow, onAnswer }: Props) {
         />
       </svg>
       {countdown ? (
-        <div className="flex min-h-[360px] flex-col items-center justify-center gap-6">
-          <strong
-            className="font-display text-countdown leading-none font-normal text-gold text-shadow-count motion-safe:animate-pop"
-            key={seconds}
-          >
-            {seconds || "Go!"}
-          </strong>
-          <p>Get ready to pick your answer</p>
-        </div>
+        transition ? (
+          <RoundTransition round={m.round} totalRounds={m.totalRounds} />
+        ) : m.audio ? (
+          <AudioPreparation
+            onRetry={() => setPreloadAttempt((attempt) => attempt + 1)}
+            path={`/api/rooms/${snapshot.roomId}/clip`}
+            players={snapshot.players}
+            round={m.round}
+            roundKey={`${m.id}:${m.round}`}
+            countdownSeconds={seconds}
+          />
+        ) : (
+          <div className="flex min-h-[360px] flex-col items-center justify-center gap-6">
+            <strong
+              className="font-display text-countdown leading-none font-normal text-gold text-shadow-count motion-safe:animate-pop"
+              key={seconds}
+            >
+              {seconds || "Go!"}
+            </strong>
+            <p>Get ready to pick your answer</p>
+          </div>
+        )
       ) : m.prompt ? (
         <div className="wrap-anywhere motion-safe:animate-enter">
           <ModePrompt live={live} prompt={m.prompt} roomId={snapshot.roomId} roundKey={m.id + ":" + m.round} />

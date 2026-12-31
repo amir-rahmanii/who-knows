@@ -6,6 +6,7 @@ import { clipSeconds } from "@/lib/content/preview";
 import { createClipPlayer, type ClipStatus } from "@/lib/media/clip-player";
 import { sharedAudio } from "@/lib/media/shared-audio";
 import { getSupabase } from "@/lib/supabase/client";
+import { cancelPreload, releaseClip, takeReadyClip } from "@/lib/media/clip-preloader";
 
 /** `live` is true only while answers are open; the clip must not run into the answer screen. */
 type Props = { roomId: string; roundKey: string; live: boolean };
@@ -16,6 +17,7 @@ export function AudioPreview({ roomId, roundKey, live }: Props) {
   const [elapsed, setElapsed] = useState(0);
   const [attempt, setAttempt] = useState(0);
   const playRef = useRef<() => void>(() => {});
+  const sourceRef = useRef<string | null>(null);
 
   useEffect(() => {
     if (!live) return;
@@ -28,6 +30,12 @@ export function AudioPreview({ roomId, roundKey, live }: Props) {
         if (!data.session) throw new Error("no session");
         const secure = location.protocol === "https:" ? "; Secure" : "";
         document.cookie = `clip_token=${data.session.access_token}; Path=${path}; SameSite=Strict; Max-Age=60${secure}`;
+        const preloaded = takeReadyClip(path, roundKey);
+        if (preloaded) {
+          sourceRef.current = await preloaded;
+          return sourceRef.current;
+        }
+        cancelPreload(path, roundKey);
         return `${path}?round=${encodeURIComponent(roundKey)}`;
       },
       onStatus: setStatus,
@@ -40,6 +48,8 @@ export function AudioPreview({ roomId, roundKey, live }: Props) {
     return () => {
       playRef.current = () => {};
       player.dispose();
+      if (sourceRef.current) releaseClip(sourceRef.current);
+      sourceRef.current = null;
     };
   }, [roomId, roundKey, attempt, live]);
 
