@@ -45,11 +45,18 @@ test("host can ready up, start, lock one answer, see the reveal and finish", asy
     if (rpc === "create_room")
       return route.fulfill({ json: { ok: true, roomId, code: "004207", seatId: hostSeatId, revision: 0 } });
     if (rpc === "set_ready") players[0].ready = true;
-    if (rpc === "start_match") playing = true;
+    if (rpc === "start_match") {
+      playing = true;
+      return route.fulfill({ json: { ok: true, matchId: match.id } });
+    }
     if (rpc === "submit_answer") {
       answers++;
       match.mine = { optionId: route.request().postDataJSON().p_option_id };
+      return route.fulfill({ json: { ok: true, round: match.round, optionId: match.mine.optionId } });
     }
+    if (rpc === "heartbeat_room")
+      return route.fulfill({ json: { roomId, seatId: hostSeatId, serverTime: new Date().toISOString() } });
+    if (rpc === "set_ready") return route.fulfill({ json: { roomId, ready: true, revision: 1 } });
     if (rpc === "room_snapshot") {
       const serverTime = new Date().toISOString();
       return route.fulfill({
@@ -178,8 +185,9 @@ test("host can ready up, start, lock one answer, see the reveal and finish", asy
   expect(gradientErrors).toEqual([]);
   expect(requests).toBe(2);
 
+  await page.context().setOffline(true);
   match.phase = "finished";
-  await refresh();
+  await page.context().setOffline(false);
   await check("Final results");
   await expect(page.getByText("800", { exact: true })).toBeVisible();
   await expect(page.getByText("Winner · Alex")).toBeVisible();
@@ -202,6 +210,9 @@ test("guests can retry a code, join and ready up without host controls", async (
             : { ok: false, code: "unavailable" },
       });
     if (rpc === "set_ready") ready = true;
+    if (rpc === "heartbeat_room")
+      return route.fulfill({ json: { roomId, seatId: hostSeatId, serverTime: new Date().toISOString() } });
+    if (rpc === "set_ready") return route.fulfill({ json: { roomId, ready: true, revision: 1 } });
     if (rpc === "room_snapshot")
       return route.fulfill({
         json: {
@@ -234,4 +245,83 @@ test("guests can retry a code, join and ready up without host controls", async (
   await expect(page.getByRole("listitem").filter({ hasText: "Alex" })).toContainText("Reconnecting");
   await page.getByText("I’m ready").click();
   await expect(page.getByText("Waiting for the host to start…")).toBeVisible();
+});
+
+test("queues wakeups during reads, rejects stale snapshots and retries a missed deadline", async ({ page }) => {
+  const roomId = crypto.randomUUID(),
+    hostSeatId = crypto.randomUUID(),
+    id = crypto.randomUUID();
+  let revision = 1,
+    advances = 0,
+    reads = 0;
+  const blocked = Promise.withResolvers<void>();
+  let block = false;
+  const deadline = new Date(Date.now() + 60000).toISOString();
+  await page.route("**/rest/v1/rpc/**", async (route) => {
+    const rpc = route.request().url().split("/").pop();
+    if (rpc === "advance_match") {
+      advances++;
+      if (advances === 1) return route.fulfill({ json: { ok: true, advanced: false, reason: "early" } });
+      revision = 4;
+      return route.fulfill({ json: { ok: true, advanced: true } });
+    }
+    if (rpc === "heartbeat_room")
+      return route.fulfill({ json: { roomId, seatId: hostSeatId, serverTime: new Date().toISOString() } });
+    if (rpc !== "room_snapshot") return route.fulfill({ json: { ok: true } });
+    reads++;
+    const rev = revision,
+      time = new Date().toISOString();
+    if (block) {
+      block = false;
+      await blocked.promise;
+    }
+    return route.fulfill({
+      json: {
+        roomId,
+        hostSeatId,
+        code: "123456",
+        revision: rev,
+        phase: "playing",
+        serverTime: time,
+        players: [{ seatId: hostSeatId, role: "host", isSelf: true, nickname: "Alex", ready: true, connected: true }],
+        settings: { mode: "anime-series-quiz", rounds: 10, secondsPerQuestion: 15, choicesPerQuestion: 4 },
+        match: {
+          id,
+          round: rev,
+          totalRounds: 10,
+          revision: rev,
+          phase: "countdown",
+          phaseStartedAt: rev === 3 ? new Date(Date.now() - 3000).toISOString() : time,
+          phaseDeadlineAt: rev === 3 ? time : deadline,
+          prompt: null,
+          options: null,
+          mine: null,
+          award: null,
+          correctOptionId: null,
+          standings: [],
+        },
+      },
+    });
+  });
+  const wake = () => page.evaluate(() => window.dispatchEvent(new Event("focus")));
+  await page.goto("/room/" + roomId);
+  await expect(page.getByText("Round 1 / 10")).toBeVisible();
+  block = true;
+  const initial = reads;
+  await wake();
+  await expect.poll(() => reads).toBeGreaterThan(initial);
+  revision = 2;
+  await wake();
+  blocked.resolve();
+  await expect(page.getByText("Round 2 / 10")).toBeVisible({ timeout: 1200 });
+  revision = 1;
+  await Promise.all([page.waitForResponse(/room_snapshot/), wake()]);
+  await page.waitForTimeout(100);
+  await expect(page.getByText("Round 2 / 10")).toBeVisible({ timeout: 300 });
+  revision = 3;
+  await wake();
+  await expect(page.getByText("Round 4 / 10")).toBeVisible();
+  expect(advances).toBe(2);
+  await page.reload();
+  await expect(page.getByText("Round 4 / 10")).toBeVisible();
 });

@@ -24,8 +24,8 @@ function snapshot(seat: string, startTime = round) {
       revision: 1,
       round: 1,
       totalRounds: 10,
-      phaseStartedAt: "",
-      phaseDeadlineAt: "",
+      phaseStartedAt: new Date().toISOString(),
+      phaseDeadlineAt: new Date(Date.now() + 15000).toISOString(),
       prompt: {
         kind: "audio",
         mediaKey: "at/1",
@@ -44,9 +44,12 @@ function snapshot(seat: string, startTime = round) {
 
 async function get(headers: Record<string, string> = {}, signal?: AbortSignal) {
   const { GET } = await import("@/app/api/rooms/[roomId]/clip/route");
-  return GET(new Request("http://test/clip", { headers: { cookie: "clip_token=a.b.c", ...headers }, signal }), {
-    params: Promise.resolve({ roomId }),
-  });
+  return GET(
+    new Request(`http://test/clip?round=${roomId}:1`, { headers: { cookie: "clip_token=a.b.c", ...headers }, signal }),
+    {
+      params: Promise.resolve({ roomId }),
+    },
+  );
 }
 
 /** An upstream download the test releases piece by piece. */
@@ -88,6 +91,18 @@ describe("clip route", () => {
     expect((await get({ cookie: "" })).status).toBe(401);
     rpc.mockResolvedValue({ data: null, error: { code: "42501" } });
     expect((await get()).status).toBe(403);
+    expect(streamClip).not.toHaveBeenCalled();
+  });
+
+  it("rejects stale round requests and expired clips before downloading", async () => {
+    const data = snapshot("seat-1");
+    data.match.round = 2;
+    rpc.mockResolvedValue({ data, error: null });
+    expect((await get()).status).toBe(404);
+    data.match.round = 1;
+    data.match.phaseDeadlineAt = data.serverTime;
+    data.match.phaseStartedAt = new Date(Date.now() - 15000).toISOString();
+    expect((await get()).status).toBe(404);
     expect(streamClip).not.toHaveBeenCalled();
   });
 

@@ -9,12 +9,13 @@ import { lobbyView, maxPlayers, minPlayers, type LobbySnapshot } from "@/lib/roo
 
 type Props = {
   snapshot: LobbySnapshot;
+  absent: ReadonlySet<string>;
   busy: boolean;
   startError: string | null;
   start: () => void;
   toggleReady: () => void;
 };
-export function Lobby({ snapshot, busy, startError, start, toggleReady }: Props) {
+export function Lobby({ absent, snapshot, busy, startError, start, toggleReady }: Props) {
   const view = lobbyView(snapshot);
   const total = snapshot.players.length;
   const settings = snapshot.settings;
@@ -62,10 +63,10 @@ export function Lobby({ snapshot, busy, startError, start, toggleReady }: Props)
               <span
                 className={cn(
                   "flex items-center gap-1 text-xs font-extrabold choices:text-sm",
-                  !p.connected ? "text-gold" : p.ready ? "text-success" : "text-muted",
+                  !p.connected || absent.has(p.seatId) ? "text-gold" : p.ready ? "text-success" : "text-muted",
                 )}
               >
-                {!p.connected ? (
+                {!p.connected || absent.has(p.seatId) ? (
                   "Reconnecting…"
                 ) : p.ready ? (
                   <>

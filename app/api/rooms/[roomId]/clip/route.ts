@@ -58,7 +58,16 @@ export async function GET(request: Request, { params }: { params: Promise<{ room
   const tooMany = perPlayer.hit(seat);
   if (tooMany) return fail(429, { "retry-after": String(tooMany) });
 
-  const prompt = snapshot?.match?.prompt;
+  const match = snapshot?.match;
+  const round = new URL(request.url).searchParams.get("round");
+  if (
+    snapshot?.roomId !== roomId ||
+    match?.phase !== "answering" ||
+    Date.parse(snapshot.serverTime) >= Date.parse(match.phaseDeadlineAt) ||
+    round !== match.id + ":" + match.round
+  )
+    return fail(404);
+  const prompt = match.prompt;
   if (prompt?.kind !== "audio" || !prompt.mediaUrl?.startsWith(mediaHost)) return fail(404);
   const window = serverClip(prompt.startTime, prompt.endTime);
   if (!window) return fail(404);

@@ -11,7 +11,6 @@ import { StatusBanner } from "@/features/ui/StatusBanner";
 import { GameView } from "@/features/room/GameView";
 import { useServerClock } from "@/features/room/useServerClock";
 import { useRoomRealtime } from "@/features/room/useRoomRealtime";
-import { useRoomStore } from "@/lib/room/store";
 import { createAttempt, lobbyView, type LobbySnapshot, type MatchView, type RoomFailure } from "@/lib/room/commands";
 import {
   advanceMatch,
@@ -34,24 +33,25 @@ export function RoomShell({ roomId }: { roomId: string }) {
   const [busy, setBusy] = useState(false);
   const [gone, setGone] = useState(false);
   const [startError, setStartError] = useState<string | null>(null);
-  const setStoredSnapshot = useRoomStore((state) => state.setSnapshot);
+
   const { record, now } = useServerClock();
+  const leaveAttempt = useRef(createAttempt());
+  const leaving = useRef(false);
   const startAttempt = useRef(createAttempt());
   const answerAttempt = useRef(createAttempt());
   const latest = useRef<LobbySnapshot | null>(null);
   const mounted = useRef(true);
-  const loading = useRef(false);
-
-  const refresh = useCallback(async () => {
-    if (loading.current) return; // never overlap requests
-    loading.current = true;
+  const loading = useRef<Promise<void> | null>(null);
+  const queued = useRef(false);
+  const currentSnapshot = useCallback(() => latest.current, []);
+  const read = useCallback(async () => {
     const result = await fetchSnapshot(roomId);
-    loading.current = false;
     if (!mounted.current) return;
     if (result.ok) {
+      if (result.snapshot.revision < (latest.current?.revision ?? -1)) return;
       record(result.sentAt, result.receivedAt, result.snapshot.serverTime);
       latest.current = result.snapshot;
-      setStoredSnapshot(result.snapshot);
+
       // serverTime changes every call; skip re-render when nothing else did.
       setSnapshot((prev) => {
         const { serverTime: a, ...next } = result.snapshot;
@@ -66,45 +66,95 @@ export function RoomShell({ roomId }: { roomId: string }) {
       setError(result);
       if (result.kind === "unavailable") setGone(true);
     }
-  }, [roomId, record, setStoredSnapshot]);
+  }, [roomId, record]);
 
-  const connection = useRoomStore((state) => state.connection);
-  useRoomRealtime({ roomId, revision: snapshot?.revision, terminal: gone, refresh });
+  // Collapse a burst into one trailing read. A command awaiting refresh
+  // must see the read that started after its acknowledgement.
+  const refresh = useCallback((): Promise<void> => {
+    if (!mounted.current) return Promise.resolve();
+    if (loading.current) {
+      queued.current = true;
+      return loading.current;
+    }
+    loading.current = (async () => {
+      try {
+        do {
+          queued.current = false;
+          await read();
+        } while (mounted.current && queued.current);
+      } finally {
+        loading.current = null;
+      }
+    })();
+    return loading.current;
+  }, [read]);
+
+  const matchPhase = snapshot?.match?.phase;
+  const terminal = matchPhase === "finished" || matchPhase === "void";
+  const stopped = gone || terminal;
+  const seatId = snapshot?.players.find((p) => p.isSelf)?.seatId;
+  const { connection, absent } = useRoomRealtime({ roomId, seatId, currentSnapshot, terminal: stopped, refresh });
 
   useEffect(() => {
     mounted.current = true;
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- initial load from server snapshot
     void refresh();
-    const beat = window.setInterval(() => void heartbeat(roomId), heartbeatMs);
     return () => {
       mounted.current = false;
-      window.clearInterval(beat);
     };
-  }, [refresh, roomId]);
+  }, [refresh]);
+
+  useEffect(() => {
+    if (stopped || !seatId) return;
+    let cancelled = false;
+    let pending = false;
+    const beat = async () => {
+      if (pending || leaving.current) return;
+      pending = true;
+      const failure = await heartbeat(roomId);
+      pending = false;
+      if (cancelled) return;
+      if (failure) setError(failure);
+      if (failure?.kind === "unavailable" || latest.current?.players.some((p) => p.isSelf && !p.connected))
+        void refresh();
+    };
+    void beat();
+    const timer = window.setInterval(beat, heartbeatMs);
+    window.addEventListener("online", beat);
+    return () => {
+      cancelled = true;
+      window.clearInterval(timer);
+      window.removeEventListener("online", beat);
+    };
+  }, [roomId, seatId, stopped, refresh]);
 
   // Phase driver: any seat wakes at the server deadline and asks to advance. Server decides if it is due.
-  const matchPhase = snapshot?.match?.phase;
-  const audioDone = gone || matchPhase === "finished" || matchPhase === "void";
   useEffect(() => {
-    if (!audioDone) return releaseSpectrum;
-  }, [audioDone]);
+    if (!stopped) return releaseSpectrum;
+  }, [stopped]);
   const matchRevision = snapshot?.match?.revision;
   const deadlineIso = snapshot?.match?.phaseDeadlineAt;
   useEffect(() => {
-    if (matchPhase === undefined || matchRevision === undefined || !deadlineIso) return;
-    if (matchPhase === "finished" || matchPhase === "void") return; // finished games stop asking
+    if (stopped || matchRevision === undefined || !deadlineIso) return;
     let cancelled = false;
-    const wait = Math.max(0, Date.parse(deadlineIso) - now()) + 150;
-    const timer = window.setTimeout(async () => {
+    let timer: number;
+    let retries = 0;
+    const advance = async () => {
       if (cancelled) return;
-      await advanceMatch(roomId, matchRevision);
-      if (!cancelled) void refresh();
-    }, wait);
+      const failure = await advanceMatch(roomId, matchRevision);
+      if (cancelled) return;
+      if (failure) setError(failure);
+      await refresh();
+      if (!cancelled && latest.current?.match?.revision === matchRevision) {
+        // Early by clock skew, a failed RPC, or a lost snapshot.
+        timer = window.setTimeout(advance, Math.min(4000, 500 * 2 ** retries++));
+      }
+    };
+    timer = window.setTimeout(advance, Math.max(0, Date.parse(deadlineIso) - now()) + 150);
     return () => {
       cancelled = true;
       window.clearTimeout(timer);
     };
-  }, [matchPhase, matchRevision, deadlineIso, roomId, now, refresh]);
+  }, [stopped, matchRevision, deadlineIso, roomId, now, refresh]);
 
   async function start() {
     unlockAudio();
@@ -116,6 +166,7 @@ export function RoomShell({ roomId }: { roomId: string }) {
       roomId,
       snapshot.revision,
     );
+    if (!mounted.current) return;
     setBusy(false);
     if (!result.ok) {
       if (result.code !== "timeout" && result.code !== "offline") startAttempt.current.settle();
@@ -125,8 +176,8 @@ export function RoomShell({ roomId }: { roomId: string }) {
   }
 
   async function answer(optionId: string) {
-    const match = latest.current?.match;
-    if (!match) return false;
+    const match = snapshot?.match;
+    if (match?.phase !== "answering" || match.revision !== latest.current?.match?.revision) return false;
     const result = await submitAnswer(
       answerAttempt.current.idFor(`${match.round}:${optionId}`),
       roomId,
@@ -135,8 +186,10 @@ export function RoomShell({ roomId }: { roomId: string }) {
     );
     // A lost acknowledgement reconciles from the next snapshot, which carries our own receipt.
     await refresh();
-    if (result.ok) answerAttempt.current.settle();
-    return result.ok || result.code === "already_answered";
+    const current = latest.current?.match;
+    const confirmed = current?.id === match.id && current.round === match.round && !!current.mine;
+    if (result.ok || confirmed) answerAttempt.current.settle();
+    return result.ok || confirmed;
   }
 
   async function toggleReady() {
@@ -145,13 +198,22 @@ export function RoomShell({ roomId }: { roomId: string }) {
     const me = lobbyView(snapshot).self;
     setBusy(true);
     const failed = await setReady(roomId, !me?.ready, snapshot.revision);
+    await refresh();
+    if (!mounted.current) return;
     setBusy(false);
     if (failed) setError(failed);
-    await refresh();
   }
 
   async function leave() {
-    await leaveRoom(roomId);
+    if (leaving.current) return;
+    leaving.current = true;
+    const failure = terminal ? null : await leaveRoom(roomId, leaveAttempt.current.idFor(roomId));
+    if (!mounted.current) return;
+    if (failure && failure.kind !== "unavailable") {
+      leaving.current = false;
+      setError(failure);
+      return;
+    }
     router.push("/");
   }
 
@@ -196,7 +258,6 @@ export function RoomShell({ roomId }: { roomId: string }) {
     );
   }
 
-  const terminal = snapshot.match?.phase === "finished" || snapshot.match?.phase === "void";
   return (
     <>
       <Navigation>
@@ -229,7 +290,14 @@ export function RoomShell({ roomId }: { roomId: string }) {
           snapshot={snapshot as LobbySnapshot & { match: MatchView }}
         />
       ) : (
-        <Lobby snapshot={snapshot} start={start} busy={busy} toggleReady={toggleReady} startError={startError} />
+        <Lobby
+          absent={absent}
+          snapshot={snapshot}
+          start={start}
+          busy={busy}
+          toggleReady={toggleReady}
+          startError={startError}
+        />
       )}
     </>
   );

@@ -1,3 +1,4 @@
+import { z } from "zod";
 import {
   classifyError,
   parseEntry,
@@ -9,6 +10,7 @@ import {
 } from "@/lib/room/commands";
 import { ensureGuestSession, getSupabase } from "@/lib/supabase/client";
 
+const rejection = z.object({ ok: z.literal(false), code: z.string(), retryAfter: z.number().nonnegative().optional() });
 const timeoutMs = 10_000;
 const settings = { mode: "anime-series-quiz", rounds: 10, secondsPerQuestion: 15, choicesPerQuestion: 4 };
 
@@ -22,7 +24,11 @@ async function call(fn: string, args: Record<string, unknown>): Promise<{ data: 
     const timer = setTimeout(() => controller.abort(), timeoutMs);
     try {
       const { data, error } = await supabase.rpc(fn, args).abortSignal(controller.signal);
-      return error ? { data: null, error: classifyError(error) } : { data, error: null };
+      if (controller.signal.aborted) return { data: null, error: failure("timeout") };
+      if (error) return { data: null, error: classifyError(error) };
+      const rejected = rejection.safeParse(data).data;
+      if (rejected?.code === "rate_limited") return { data: null, error: failure("rate_limited", rejected.retryAfter) };
+      return { data, error: null };
     } finally {
       clearTimeout(timer);
     }
@@ -52,29 +58,42 @@ export async function fetchSnapshot(roomId: string): Promise<FetchedSnapshot | R
   const receivedAt = performance.now();
   if (error) return error;
   const parsed = snapshotSchema.safeParse(data);
-  return parsed.success ? { ok: true, snapshot: parsed.data, sentAt, receivedAt } : failure("unknown");
+  return parsed.success && parsed.data.roomId === roomId
+    ? { ok: true, snapshot: parsed.data, sentAt, receivedAt }
+    : failure("unknown");
 }
 
 export async function setReady(roomId: string, ready: boolean, revision: number) {
-  const { error } = await call("set_ready", {
+  const { data, error } = await call("set_ready", {
     p_request_id: crypto.randomUUID(),
     p_room_id: roomId,
     p_ready: ready,
     p_expected_revision: revision,
   });
-  return error;
+  const receipt = z.object({ roomId: z.literal(roomId), ready: z.literal(ready), revision: z.int().nonnegative() });
+  return error ?? (receipt.safeParse(data).success ? null : failure("unknown"));
 }
 
 export async function heartbeat(roomId: string) {
-  const { error } = await call("heartbeat_room", { p_request_id: crypto.randomUUID(), p_room_id: roomId });
-  return error;
+  const { data, error } = await call("heartbeat_room", { p_request_id: crypto.randomUUID(), p_room_id: roomId });
+  const receipt = z.object({
+    roomId: z.literal(roomId),
+    seatId: z.uuid(),
+    serverTime: z.iso.datetime({ offset: true }),
+  });
+  return error ?? (receipt.safeParse(data).success ? null : failure("unknown"));
 }
 
-export async function leaveRoom(roomId: string) {
-  const { error } = await call("leave_room", { p_request_id: crypto.randomUUID(), p_room_id: roomId });
-  return error;
+export async function leaveRoom(roomId: string, requestId: string) {
+  const { data, error } = await call("leave_room", { p_request_id: requestId, p_room_id: roomId });
+  return (
+    error ??
+    (z.object({ ok: z.literal(true), roomId: z.literal(roomId) }).safeParse(data).success ? null : failure("unknown"))
+  );
 }
 
+const startReceipt = z.discriminatedUnion("ok", [z.object({ ok: z.literal(true), matchId: z.uuid() }), rejection]);
+const advanceReceipt = z.object({ ok: z.literal(true), advanced: z.boolean() });
 export type StartResult = { ok: true } | { ok: false; code: string; message: string };
 const startMessages: Record<string, string> = {
   not_ready: "Everyone must be ready.",
@@ -93,15 +112,19 @@ export async function startMatch(requestId: string, roomId: string, revision: nu
     p_expected_revision: revision,
   });
   if (error) return { ok: false, code: error.kind, message: error.message };
-  const d = data as { ok?: boolean; code?: string } | null;
+  const d = startReceipt.safeParse(data).data;
   if (d?.ok) return { ok: true };
   const code = d?.code ?? "unknown";
-  return { ok: false, code, message: startMessages[code] ?? "Could not start the game." };
+  return {
+    ok: false,
+    code,
+    message: Object.hasOwn(startMessages, code) ? startMessages[code] : "Could not start the game.",
+  };
 }
 
 export async function advanceMatch(roomId: string, matchRevision: number) {
-  const { error } = await call("advance_match", { p_room_id: roomId, p_expected_revision: matchRevision });
-  return error;
+  const { data, error } = await call("advance_match", { p_room_id: roomId, p_expected_revision: matchRevision });
+  return error ?? (advanceReceipt.safeParse(data).success ? null : failure("unknown"));
 }
 
 export type AnswerResult = { ok: true } | { ok: false; code: string };
@@ -118,6 +141,11 @@ export async function submitAnswer(
     p_option_id: optionId,
   });
   if (error) return { ok: false, code: error.kind };
-  const d = data as { ok?: boolean; code?: string } | null;
+  const d = z
+    .discriminatedUnion("ok", [
+      z.object({ ok: z.literal(true), round: z.literal(round), optionId: z.literal(optionId) }),
+      rejection,
+    ])
+    .safeParse(data).data;
   return d?.ok ? { ok: true } : { ok: false, code: d?.code ?? "unknown" };
 }

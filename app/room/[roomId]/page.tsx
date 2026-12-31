@@ -9,5 +9,5 @@ type RoomPageProps = {
 export default async function RoomPage({ params }: RoomPageProps) {
   const { roomId } = await params;
   if (!z.uuid().safeParse(roomId).success) notFound();
-  return <RoomShell roomId={roomId} />;
+  return <RoomShell key={roomId} roomId={roomId} />;
 }

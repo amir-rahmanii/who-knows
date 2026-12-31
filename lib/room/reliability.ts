@@ -1,6 +1,31 @@
 import { z } from "zod";
 
-export const revisionHintSchema = z.object({ roomId: z.string().uuid(), revision: z.number().int().nonnegative() });
+export const revisionEvent = "revision";
+export const revisionHintSchema = z
+  .object({
+    roomId: z.uuid(),
+    gameId: z.uuid().nullable(),
+    revision: z.int().nonnegative(),
+    eventId: z.string(),
+    eventType: z.literal(revisionEvent),
+    timestamp: z.iso.datetime({ offset: true }),
+  })
+  .refine((h) => h.eventId === h.roomId + ":" + h.revision);
+
+const presenceSchema = z.object({ seatId: z.uuid() });
+export type SeatPresence = z.infer<typeof presenceSchema>;
+
+/** Presence is advisory. Merge all tabs and never manufacture a roster entry. */
+export function presentSeats(state: Record<string, unknown[]>): Set<string> {
+  const seats = new Set<string>();
+  for (const metas of Object.values(state)) {
+    for (const meta of metas) {
+      const parsed = presenceSchema.safeParse(meta);
+      if (parsed.success) seats.add(parsed.data.seatId);
+    }
+  }
+  return seats;
+}
 export type RevisionHint = z.infer<typeof revisionHintSchema>;
 
 /** Keeps snapshots monotonic. A gap forces a full snapshot refresh. */

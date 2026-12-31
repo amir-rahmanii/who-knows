@@ -1,116 +1,182 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
+import type { LobbySnapshot } from "@/lib/room/commands";
+import type { RealtimeChannel } from "@supabase/supabase-js";
 import { ensureGuestSession, getSupabase } from "@/lib/supabase/client";
-import { reconcileRevision, retryDelay, revisionHintSchema } from "@/lib/room/reliability";
-import { useRoomStore } from "@/lib/room/store";
-import { createRoomSocket } from "@/lib/room/socket";
+import {
+  presentSeats,
+  reconcileRevision,
+  retryDelay,
+  revisionEvent,
+  revisionHintSchema,
+  type SeatPresence,
+} from "@/lib/room/reliability";
 
-type Props = { roomId: string; revision: number | undefined; terminal: boolean; refresh: () => void };
+type Props = {
+  roomId: string;
+  seatId?: string;
+  terminal: boolean;
+  refresh: () => Promise<void>;
+  currentSnapshot: () => LobbySnapshot | null;
+};
+type Connection = "connecting" | "connected" | "degraded" | "offline";
 
-/** Authenticates before subscribing, ignores stale hints, and falls back to bounded polling. */
-export function useRoomRealtime({ roomId, revision, terminal, refresh }: Props) {
-  const [healthy, setHealthy] = useState(false);
-  const setConnection = useRoomStore((state) => state.setConnection);
-  const current = useRef(revision ?? 0);
-  const refreshRef = useRef(refresh);
-  useEffect(() => {
-    refreshRef.current = refresh;
-    current.current = Math.max(current.current, revision ?? 0);
-  }, [refresh, revision]);
+// The SDK reuses a channel by topic until unsubscribe completes.
+const closing = new Map<string, Promise<void>>();
+function release(topic: string, channel: RealtimeChannel) {
+  // Send untrack before leave, without delaying navigation for its ack.
+  if (channel.state === "joined") void channel.untrack().catch(() => console.warn("Room untrack failed"));
+  const done = getSupabase()
+    .removeChannel(channel)
+    .then(
+      (status) => {
+        if (status !== "ok") console.warn("Room channel cleanup incomplete", status);
+      },
+      () => console.warn("Room channel cleanup failed"),
+    )
+    .finally(() => {
+      if (closing.get(topic) === done) closing.delete(topic);
+    });
+  closing.set(topic, done);
+}
 
+export function useRoomRealtime({ roomId, seatId, currentSnapshot, terminal, refresh }: Props) {
+  const [connection, setConnection] = useState<Connection>("connecting");
+  const [absent, setAbsent] = useState<ReadonlySet<string>>(() => new Set());
   useEffect(() => {
     if (terminal) return;
     let cancelled = false;
-    let fallback: number | undefined;
-    let watchdog: number | undefined;
-    let channel: ReturnType<ReturnType<typeof getSupabase>["channel"]> | null = null;
-    let auxiliarySocket: ReturnType<typeof createRoomSocket> | null = null;
-    const supabase = getSupabase();
-    const poll = () => {
-      if (!cancelled && document.visibilityState === "visible") refreshRef.current();
-      if (!cancelled) fallback = window.setTimeout(poll, retryDelay(2));
+    let healthy = false;
+    let attempt = 0;
+    let retry: number | undefined;
+    let poll: number | undefined;
+    let channel: RealtimeChannel | undefined;
+    let join = 0;
+    const topic = `room:${roomId}`;
+    const seen = new Set<string>();
+    let pendingRevision = -1;
+    const wake = () => {
+      if (!cancelled && document.visibilityState === "visible") return refresh();
     };
-    const scheduleFallback = (attempt = 0) => {
-      if (!fallback && !cancelled) fallback = window.setTimeout(poll, retryDelay(attempt));
+    const schedulePoll = () => {
+      window.clearTimeout(poll);
+      poll = window.setTimeout(
+        async () => {
+          await wake();
+          if (!cancelled) schedulePoll();
+        },
+        healthy ? 5000 : retryDelay(2),
+      );
     };
-    const handleHint = (input: unknown) => {
-      const hint = revisionHintSchema.safeParse(input);
-      if (!hint.success || hint.data.roomId !== roomId) return;
-      const action = reconcileRevision(current.current, hint.data.revision);
-      if (action === "ignore") return;
-      current.current = hint.data.revision;
-      refreshRef.current();
+    const degrade = () => {
+      if (healthy) {
+        healthy = false;
+        schedulePoll();
+      }
+      setConnection(navigator.onLine ? "degraded" : "offline");
+      setAbsent(new Set());
     };
-    const wake = () => refreshRef.current();
-    const setup = async () => {
+    const retrySetup = (delay: number) => {
+      if (cancelled || retry !== undefined || !seatId) return;
+      retry = window.setTimeout(() => {
+        retry = undefined;
+        const old = channel;
+        channel = undefined;
+        if (old) release(topic, old);
+        void setup(seatId);
+      }, delay);
+    };
+    async function setup(self: string) {
       try {
-        // Auth must exist before a private channel is joined. Anonymous sign-in is async.
+        const supabase = getSupabase();
         await ensureGuestSession(supabase);
         if (cancelled) return;
-        auxiliarySocket = process.env.NEXT_PUBLIC_ROOM_SOCKET_URL
-          ? createRoomSocket(
-              `${process.env.NEXT_PUBLIC_ROOM_SOCKET_URL}?roomId=${encodeURIComponent(roomId)}`,
-              (event) => {
-                try {
-                  handleHint(JSON.parse(event.data as string));
-                } catch {
-                  /* malformed messages are ignored */
-                }
-              },
-            )
-          : null;
-        channel = supabase
-          .channel(`room:${roomId}`, { config: { private: true } })
-          .on("broadcast", { event: "revision" }, (message) => handleHint(message.payload))
-          .on(
-            "postgres_changes",
-            { event: "UPDATE", schema: "public", table: "rooms", filter: `id=eq.${roomId}` },
-            (payload) => {
-              const row = payload.new as { id?: unknown; revision?: unknown };
-              handleHint({ roomId: row.id, revision: row.revision });
-            },
-          )
-          .subscribe((status) => {
-            if (cancelled) return;
-            const connected = status === "SUBSCRIBED";
-            setHealthy(connected);
-            setConnection(connected ? "connected" : "degraded");
-            if (connected) {
-              if (fallback) window.clearTimeout(fallback);
-              fallback = undefined;
-            } else scheduleFallback();
+        await supabase.realtime.setAuth();
+        await closing.get(topic);
+        if (cancelled) return;
+        const next = supabase.channel(topic, { config: { private: true, presence: { enabled: true } } });
+        channel = next;
+        const active = () => !cancelled && channel === next;
+        next
+          .on("broadcast", { event: revisionEvent }, ({ payload }) => {
+            if (!active()) return;
+            const hint = revisionHintSchema.safeParse(payload);
+            if (!hint.success || hint.data.roomId !== roomId) return;
+            const snapshot = currentSnapshot();
+            if (snapshot?.match && snapshot.match.id !== hint.data.gameId) return;
+            const revision = hint.data.revision;
+            if (revision <= pendingRevision || reconcileRevision(snapshot?.revision ?? -1, revision) === "ignore")
+              return;
+            pendingRevision = revision;
+            void refresh().finally(() => {
+              if (pendingRevision === revision) pendingRevision = -1;
+            });
+          })
+          .on("presence", { event: "sync" }, () => {
+            if (!active()) return;
+            const online = presentSeats(next.presenceState<SeatPresence>());
+            const roster = new Set(currentSnapshot()?.players.map((p) => p.seatId));
+            for (const seat of seen) if (!roster.has(seat)) seen.delete(seat);
+            for (const seat of online) if (roster.has(seat)) seen.add(seat);
+            // Never override a disconnected lease or trust client claims for authorization.
+            setAbsent(new Set([...seen].filter((id) => id !== self && !online.has(id))));
+          })
+          .subscribe((status, error) => {
+            if (!active()) return;
+            const current = ++join;
+            if (status !== "SUBSCRIBED") {
+              if (error) console.warn("Room subscription failed", status, error.name);
+              degrade();
+              // The SDK handles socket reconnect and channel rejoin. Replace
+              // closed channels or recover if the SDK stalls.
+              retrySetup(status === "CLOSED" ? retryDelay(attempt++) : 15000);
+              return;
+            }
+            window.clearTimeout(retry);
+            retry = undefined;
+            void refresh();
+            const trackingFailed = () => {
+              if (!active() || current !== join) return;
+              console.warn("Room presence tracking failed");
+              degrade();
+              retrySetup(retryDelay(attempt++));
+            };
+            void next.track({ seatId: self } satisfies SeatPresence).then((result) => {
+              if (!active() || current !== join) return;
+              if (result !== "ok") return trackingFailed();
+              attempt = 0;
+              healthy = true;
+              setConnection("connected");
+              schedulePoll();
+            }, trackingFailed);
           });
-        // A slow or silent socket gets a low-frequency safety refresh.
-        const safetyRefresh = () => {
-          if (!cancelled && document.visibilityState === "visible") refreshRef.current();
-          if (!cancelled) watchdog = window.setTimeout(safetyRefresh, 15_000);
-        };
-        watchdog = window.setTimeout(safetyRefresh, 15_000);
       } catch {
-        if (!cancelled) {
-          setHealthy(false);
-          setConnection("degraded");
-          scheduleFallback();
-        }
+        if (cancelled) return;
+        degrade();
+        retrySetup(retryDelay(attempt++));
       }
+    }
+    const online = () => {
+      wake();
+      if (channel && !healthy) retrySetup(retryDelay(0));
     };
-    void setup();
-    window.addEventListener("online", wake);
+    schedulePoll();
+    if (seatId) void setup(seatId);
+    window.addEventListener("offline", degrade);
+    window.addEventListener("online", online);
     window.addEventListener("focus", wake);
     document.addEventListener("visibilitychange", wake);
     return () => {
       cancelled = true;
-      if (fallback) window.clearTimeout(fallback);
-      if (watchdog) window.clearTimeout(watchdog);
-      window.removeEventListener("online", wake);
+      window.clearTimeout(poll);
+      window.clearTimeout(retry);
+      window.removeEventListener("offline", degrade);
+      window.removeEventListener("online", online);
       window.removeEventListener("focus", wake);
       document.removeEventListener("visibilitychange", wake);
-      if (channel) {
-        void supabase.removeChannel(channel);
-        auxiliarySocket?.close();
-      }
+      if (channel) release(topic, channel);
     };
-  }, [roomId, terminal, setConnection]);
-  return { healthy };
+  }, [roomId, seatId, currentSnapshot, terminal, refresh]);
+  return { connection, absent };
 }

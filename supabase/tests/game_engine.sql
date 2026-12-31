@@ -1,4 +1,4 @@
-\set ON_ERROR_STOP 0
+\set ON_ERROR_STOP 1
 \pset tuples_only on
 \pset format unaligned
 create or replace function pg_temp.u(n int) returns void language sql as $$ select set_config('app.uid','00000000-0000-0000-0000-00000000000'||n,false) $$;
@@ -32,6 +32,7 @@ select set_config('t.code', code, false) from public.rooms;
 select pg_temp.u(2); select 'join2 '||(private.join_room(gen_random_uuid(), current_setting('t.code'), 'Two')->>'ok');
 select pg_temp.u(3); select 'join3 '||(private.join_room(gen_random_uuid(), current_setting('t.code'), 'Three')->>'ok');
 update public.room_seats set ready = true;
+\ir reliability.sql
 select pg_temp.u(1);
 select 'start '||(private.start_match(gen_random_uuid(), current_setting('t.room')::uuid, (select revision from public.rooms))->>'ok');
 
@@ -65,3 +66,11 @@ select 'standings '||((private.room_snapshot(current_setting('t.room')::uuid))->
 select 'ledger_rows '||count(*)||' (expect 30)' from private.awards;
 select 'no_active_controls: submit after finish='||(private.submit_answer(gen_random_uuid(), current_setting('t.room')::uuid, 10::smallint, pg_temp.opt(10,true))->>'code');
 select 'retired_mid_game_snapshot_ok';
+alter table private.answers enable trigger answers_immutable;
+do $$
+begin
+  assert (select count(*)=30 from private.awards);
+  assert (select status='finished' from public.rooms);
+  assert (select array_agg(final_score order by final_score desc) from private.match_players)=array[8000,7200,0];
+  assert (select count(distinct question_version_id)=10 from private.match_rounds);
+end $$;
